@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
-<!-- 太空保衛戰 第4節：BOSS 登場 教學步驟 v1.6 · 2026-11-24 · 大橋國小 資訊課 · 四年級（打擊外星人課程＋北極接水晶改版） -->
+<!-- 太空保衛戰 第4節：BOSS 登場 教學步驟 v1.7 · 2026-12-01 · 大橋國小 資訊課 · 四年級（打擊外星人課程＋北極接水晶改版） -->
 <title>太空保衛戰 第4節</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -323,13 +323,14 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
   <div class="cols">
     <div class="how stack">
       <ol>
-        <li><span>還是在 <b>BOSS</b>，拼另一段新程式：先拖 <b>當綠旗被點擊</b>。</span></li>
+        <li><span>還是在 <b>BOSS</b>，拼另一段新程式：先拖 <b>當綠旗被點擊</b>，接學過的 <b>變數 得分 設為 0</b>。</span></li>
         <li><span><span class="cat c-control">控制</span> 拖出 <b>等待直到 ◇</b><span class="nb">新</span> 接上。</span></li>
         <li><span>六角形放學過的 <b>（ ）>（ ）</b>：左邊 <b>得分</b>，右邊 <b class="mono">19</b>。</span></li>
         <li><span><span class="cat c-event">事件</span> 拖出 <b>廣播訊息（ ）</b><span class="nb">新</span> 接在下面。</span></li>
         <li><span>點下拉選單 → <span class="ui">新的訊息</span>，名字打 <b class="mono">boss</b>。</span></li>
       </ol>
       <div class="note tip"><b class="h">等待直到 和 重複直到</b>「重複直到」是一邊做一邊等；「等待直到」是<b>什麼都不做，乾等</b>，等到條件成立才往下。</div>
+      <div class="note warn"><b class="h">為什麼要先把得分設為 0？</b>變數會記住上一局的分數。上一局打到 20 分以上，再按綠旗時，BOSS 可能比戰鬥機先跑，一看「得分 > 19」就馬上出來了。<b>自己先歸零再開始等</b>，就不會一開始就冒出 BOSS。</div>
       <div class="note check"><b class="h">為什麼是 > 19，不是 = 20？</b>快外星人一次加 2 分，得分可能從 19 直接跳到 21，<b>永遠不會剛好等於 20</b>！用「> 19」就不會錯過。</div>
     </div>
     <div class="fig"><figure class="blocks" data-who="boss"><div data-script="rkBoss"></div><figcaption>BOSS ②：等到 20 分，廣播 boss</figcaption></figure>
@@ -402,6 +403,7 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
       <tr><td>打到 20 分 BOSS 沒出來</td><td>廣播和收到的訊息名字不一樣；或寫成 = 20</td><td>兩邊都選 boss；用 > 19</td></tr>
       <tr><td>BOSS 出來了但不會動</td><td>移動沒放進重複無限次</td><td>放進嘴巴裡</td></tr>
       <tr><td>一發子彈扣好多血</td><td>打中後沒有「等待 0.5 秒」</td><td>照步驟 4 加上</td></tr>
+      <tr><td>一按綠旗 BOSS 就出現</td><td>上一局分數還在，BOSS ② 沒有先把得分設為 0</td><td>當綠旗被點擊 下面接 得分 設為 0</td></tr>
       <tr><td>BOSS 一下就衝到底，來不及打</td><td>移動的數字太大</td><td>改回 移動 0.5</td></tr>
       <tr><td>BOSS 往旁邊飛，不會往下</td><td>少了「面朝 180 度」</td><td>接在定位到下面</td></tr>
       <tr><td>BOSS 碰到地板線沒有輸</td><td>如果 碰到 選成別的角色</td><td>下拉選 地板線</td></tr>
@@ -456,7 +458,7 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
   <section class="blk"><div class="shead"><span class="num re">全</span><h2>到目前為止學會的全部積木</h2></div><div class="filters" id="filters" role="group" aria-label="依課次篩選"></div><div id="allCats"></div></section>
   <section class="blk"><div class="shead"><span class="num re">技</span><h2>全部操作技能與觀念</h2></div><div class="two"><div class="list"><h3>操作技能</h3><ul id="allOps"></ul></div><div class="list"><h3>重要觀念</h3><ul id="allIdeas"></ul></div></div></section>
 </div>
-<footer><span>太空保衛戰 第4節：BOSS 登場 教學步驟 · v1.6 · 2026-11-24</span><span>整合自 Cona 老師「打擊外星人」課程，改編自北極接水晶</span></footer>
+<footer><span>太空保衛戰 第4節：BOSS 登場 教學步驟 · v1.7 · 2026-12-01</span><span>整合自 Cona 老師「打擊外星人」課程，改編自北極接水晶</span></footer>
 </div>
 <div class="pbar" id="pbar" hidden>
   <button class="btn" id="prev" type="button">← 上一步</button>
@@ -506,7 +508,7 @@ const NW=LESSON;   // 這一節的新積木才加黃框
 const rkGame=n=>[HAT,BD(n>=5?'星球':'Galaxy'),SET('得分',0)].concat(n===1?[SET('時間',30),FOREVER([WAIT(1),CHG('時間',-1),IF(EQ('時間',0),[SAY,STOP])])]:[SET('血量',5)]);
 const rkMove=[HAT,ROT,FOREVER([IF(KEY('向右'),[FACE(90),MOVE(10)]),IF(KEY('向左'),[FACE(-90),MOVE(10)])])];
 const rkLose=n=>[HAT,FOREVER([IF(n===1?EQ('得分',-3):EQ('血量',0),[BD('你輸了'),STOP])])];
-const rkBoss=[HAT,{t:'s',c:'control',hl:NW===4?1:0,p:['等待直到',GT('得分',19)]},{t:'s',c:'event',hl:NW===4?1:0,p:['廣播訊息',{dd:'boss'}]}];
+const rkBoss=[HAT,SET('得分',0),{t:'s',c:'control',hl:NW===4?1:0,p:['等待直到',GT('得分',19)]},{t:'s',c:'event',hl:NW===4?1:0,p:['廣播訊息',{dd:'boss'}]}];
 const robot=[HAT,ROT,FOREVER([MOVE(4),BOUNCE])];
 const buHide=[HAT,HIDE];
 const shot=(s='發射')=>[GOTO('戰鬥機'),SHOW,SOUND(s),UNTIL(TOUCH('天花板線'),[MOVE(12)]),HIDE];
