@@ -1,4 +1,4 @@
-/* ilc-upload.js v1.0 · 2026-12-01：「登入並上傳到宜蘭 Scratch」分頁教學（圖：Cona 老師截圖，個資已遮）
+/* ilc-upload.js v1.1 · 2026-12-01（網址常駐顯示、每一步都附連結）；v1.0 · 2026-12-01：「登入並上傳到宜蘭 Scratch」分頁教學（圖：Cona 老師截圖，個資已遮）
    用法：<div id="ilcGuide"></div> ＋ <script src="assets/ilc-upload.js"></script>，或呼叫 ILCGuide.render(元素) */
 (function(){
 const URL='https://s3.ilc.edu.tw/curriculum/login';
@@ -53,12 +53,13 @@ const CSS=`.ilc{--ilc:#3d6fd8}
 .ilc .ilc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .ilc .ilc-nav button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 18px;background:var(--ilc);color:#fff;cursor:pointer}
 .ilc .ilc-nav button:disabled{opacity:.35;cursor:default}
+.ilc .ilc-url{font-weight:700}.ilc .ilc-url a,.ilc .ilc-link a{color:var(--ilc);word-break:break-all}.ilc .ilc-link{margin:10px 0 0;font-size:15px}
 .ilc .ui{display:inline-block;padding:0 6px;border:1px solid #c8cfdf;border-radius:5px;background:#f4f6fb;font-weight:700}`;
 function render(el){
   if(!document.getElementById('ilcCss')){const s=document.createElement('style');s.id='ilcCss';s.textContent=CSS;document.head.appendChild(s);}
   el.classList.add('ilc');
   const groups=[...new Set(STEPS.map(s=>s.g))];
-  el.innerHTML=`<div class="ilc-top"><a class="go" href="${URL}" target="_blank" rel="noopener">打開宜蘭 Scratch ↗</a><span>先在自己電腦存好 sb3，再照下面一頁一頁做。</span></div>
+  el.innerHTML=`<div class="ilc-top"><a class="go" href="${URL}" target="_blank" rel="noopener">打開宜蘭 Scratch ↗</a><span class="ilc-url">宜蘭 Scratch 網址：<a href="${URL}" target="_blank" rel="noopener">${URL}</a></span><span>先在自己電腦存好 sb3，再照下面一頁一頁做。</span></div>
   <div class="ilc-groups" role="tablist">${groups.map((g,i)=>`<button type="button" role="tab" data-g="${g}">${i+1}. ${g}</button>`).join('')}</div>
   <div class="ilc-tabs" role="tablist">${STEPS.map((s,i)=>`<button type="button" role="tab" data-i="${i}" data-g="${s.g}"><b>${i+1}</b>${s.t.replace(/（.*?）/,'')}</button>`).join('')}</div>
   <div class="ilc-body"></div>`;
@@ -67,7 +68,7 @@ function render(el){
   function show(i){cur=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[cur];
     tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===cur));t.hidden=t.dataset.g!==s.g;});
     gb.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.g===s.g)));
-    body.innerHTML=`<div class="ilc-page"><div><h3>${cur+1}. ${s.t}</h3><ol>${s.li.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ilc-tip">💡 ${s.tip}</div>
+    body.innerHTML=`<div class="ilc-page"><div><h3>${cur+1}. ${s.t}</h3><ol>${s.li.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ilc-tip">💡 ${s.tip}</div><p class="ilc-link">🔗 宜蘭 Scratch：<a href="${URL}" target="_blank" rel="noopener">s3.ilc.edu.tw/curriculum/login</a></p>
       <div class="ilc-nav"><button type="button" data-d="-1" ${cur?'':'disabled'}>← 上一步</button><span>${cur+1} / ${STEPS.length}</span><button type="button" data-d="1" ${cur<STEPS.length-1?'':'disabled'}>下一步 →</button></div></div>
       <div class="ilc-img"><img src="${IMG}${s.img}" alt="${s.t}"></div></div>`;
     body.querySelectorAll('.ilc-nav button').forEach(b=>b.onclick=()=>show(cur+ +b.dataset.d));}
