@@ -1,4 +1,4 @@
-# make_sports_pages.py v1.1 · 2026-12-14（輪流按改用左腳、右腳圖解）；v1.0 · 2026-12-14
+# make_sports_pages.py v1.2 · 2026-12-14（第1節：遊戲地圖、變數盒子、改3個地方、計時器放進說出、每步試試看）；v1.1 · 2026-12-14（輪流按改用左腳、右腳圖解）；v1.0 · 2026-12-14
 # 產生「大橋運動會 賽跑」三節教學頁：sports-day.html、sports-day-2.html、sports-day-3.html
 # 版面 CSS、角色分色、步驟導覽／投影模式、技能統整、完整程式分頁都沿用 space-defense.html（從那一頁擷取）。
 # 用法：python3 tools/make_sports_pages.py（在 repo 根目錄執行）
@@ -13,7 +13,7 @@ PBAR = cut('<div class="pbar" id="pbar" hidden>', '<script src="assets/scratch-b
 COLORJS = cut('/* ---------- 角色標示', 'const TX=')
 NAVJS = cut('/* ---------- 步驟導覽', '</script>')
 TAIL = cut('<script src="assets/skills.js"></script>', '</body></html>', incl_b=True)
-VER, DATE = 'v1.1', '2026-12-14'
+VER, DATE = 'v1.2', '2026-12-14'
 CDN = 'https://cdn.assets.scratch.mit.edu/internalapi/asset/{}/get/'
 JAIME = ['d6cc9814f7a6640e4c2b1a4276987dc5.png', '7fb579a98d6db257f1b16109d3c4609a.png', '5883bdefba451aaeac8d77c798d41eb0.png', '4b9d2162e30dbb924840575ed35fddb0.png', '63e56d28cc3e3d9b735e1f1d51248cc0.png']
 AVERY = ['dc6a584704c09a3fbafb9825635a9fd4.svg', '448e54fb14b13d492885fc247e76b7f4.svg', '3a935fe75ac999e22b93d06b3081a271.svg', '8f439476a738251043d488d7a4bc6870.svg']
@@ -88,6 +88,48 @@ FIGS.turn=()=>{
   s+=TX(210,410,'「如果 男生要按 ＝ Z」不成立 → 不會動','font-size="14" font-weight="700" fill="#B3261E"');
   s+=TX(210,436,'按著不放也一樣：一定要換右腳（按 x）才會再往前。','font-size="13" fill="#6B5F55"');
   s+=TX(210,460,'變數「男生要按」就是在記：下一步該哪一隻腳。','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+"""
+
+def fig_l1():
+    return r"""
+FIGS.map1=()=>{let s=`<svg viewBox="0 0 660 300" role="img" aria-label="遊戲怎麼玩"><rect width="660" height="300" rx="10" fill="#fff"/>`+ARW('ma','#B4532A');
+  s+=`<rect x="30" y="60" width="600" height="120" rx="8" fill="#C96B4B"/><path d="M30 120H630" stroke="#fff" stroke-width="2" stroke-dasharray="12 8" opacity=".6"/>`;
+  s+=`<rect x="84" y="66" width="8" height="108" fill="#fff" stroke="#C0392B" stroke-width="1.5"/>`+TX(88,198,'男生起點（白線）','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<rect x="574" y="62" width="8" height="116" fill="#111"/>`+TX(578,198,'終點（黑線）','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<image href="${WHO.b[2]}" x="62" y="70" width="56" height="90"/>`;
+  s+=`<path d="M130 120H560" stroke="#FFE08A" stroke-width="4" marker-end="url(#ma)"/>`;
+  const C=(n,x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}"/>`+TX(x,y+5,n,'text-anchor="middle" font-size="15" font-weight="700" fill="#fff"')+TX(x+20,y+5,t,'font-size="14" font-weight="700" fill="#2A231E"');
+  s+=C('①',60,30,'綠旗：站到起跑線、計時器歸零','#B4532A');
+  s+=C('②',250,230,'按 z（左腳）往前一步','#4C97FF');
+  s+=C('③',250,262,'按 x（右腳）往前一步','#FF8C1A');
+  s+=C('④',440,30,'碰到終點：說出跑了幾秒','#B4532A');
+  s+=TX(30,290,'4 段程式全部寫在「男生」身上','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+FIGS.var1=()=>{let s=`<svg viewBox="0 0 640 170" role="img" aria-label="變數男生要按像一個盒子"><rect width="640" height="170" rx="10" fill="#fff"/>`;
+  s+=`<rect x="24" y="30" width="190" height="110" rx="12" fill="#FFF3E6" stroke="#FF8C1A" stroke-width="3"/>`+TX(119,58,'變數：男生要按','text-anchor="middle" font-size="16" font-weight="700" fill="#C2660C"');
+  s+=`<rect x="84" y="72" width="70" height="46" rx="8" fill="#FF8C1A"/>`+TX(119,104,'Z','text-anchor="middle" font-size="28" font-weight="700" fill="#fff"');
+  s+=TX(236,62,'像一個貼了名字的盒子，裡面放一個字：','font-size="15" fill="#2A231E"');
+  s+=TX(250,94,'Z ＝ 輪到左腳（按 z 才會走）','font-size="15" font-weight="700" fill="#4C97FF"');
+  s+=TX(250,124,'X ＝ 輪到右腳（按 x 才會走）','font-size="15" font-weight="700" fill="#FF8C1A"');
+  s+=TX(236,154,'綠旗一按就放 Z：第一步先踏左腳。','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+FIGS.diff=()=>{let s=`<svg viewBox="0 0 640 250" role="img" aria-label="按x的程式要改三個地方"><rect width="640" height="250" rx="10" fill="#fff"/>`+ARW('da','#E5323E');
+  s+=TX(170,30,'② 按 z（左腳）','text-anchor="middle" font-size="16" font-weight="700" fill="#4C97FF"')+TX(470,30,'③ 按 x（右腳）','text-anchor="middle" font-size="16" font-weight="700" fill="#FF8C1A"');
+  const row=(i,label,a,b)=>{const y=52+i*64;
+    return `<rect x="20" y="${y}" width="600" height="52" rx="10" fill="${i%2?'#FAFAFA':'#F4F6FB'}"/>`+`<circle cx="44" cy="${y+26}" r="14" fill="#E5323E"/>`+TX(44,y+31,String(i+1),'text-anchor="middle" font-size="14" font-weight="700" fill="#fff"')+
+      TX(66,y+31,label,'font-size="13" fill="#6B5F55"')+`<rect x="140" y="${y+10}" width="150" height="32" rx="16" fill="#FFBF00"/>`+TX(215,y+32,a,'text-anchor="middle" font-size="15" font-weight="700" fill="#fff"')+
+      `<path d="M300 ${y+26}H420" stroke="#E5323E" stroke-width="3" marker-end="url(#da)"/>`+TX(360,y+20,'改成','text-anchor="middle" font-size="12" font-weight="700" fill="#E5323E"')+
+      `<rect x="430" y="${y+10}" width="170" height="32" rx="16" fill="#FFF" stroke="#E5323E" stroke-width="3"/>`+TX(515,y+32,b,'text-anchor="middle" font-size="15" font-weight="700" fill="#E5323E"');};
+  s+=row(0,'哪個鍵','當 z 鍵被按下','當 x 鍵被按下')+row(1,'輪到誰','男生要按 = Z','男生要按 = X')+row(2,'下一步','設為 X','設為 Z');
+  return s+'</svg>';};
+FIGS.timer=()=>{let s=`<svg viewBox="0 0 640 200" role="img" aria-label="把計時器放進說出的格子"><rect width="640" height="200" rx="10" fill="#fff"/>`+ARW('tma','#5CB1D6');
+  s+=`<rect x="30" y="110" width="330" height="48" rx="8" fill="#9966FF"/>`+TX(50,141,'說出','font-size="16" font-weight="700" fill="#fff"');
+  s+=`<rect x="98" y="120" width="120" height="28" rx="14" fill="#fff" stroke="#E5323E" stroke-width="3" stroke-dasharray="5 4"/>`+TX(228,141,'持續 3 秒','font-size="16" font-weight="700" fill="#fff"');
+  s+=`<rect x="420" y="40" width="110" height="34" rx="17" fill="#5CB1D6"/>`+TX(475,63,'計時器','text-anchor="middle" font-size="16" font-weight="700" fill="#fff"');
+  s+=TX(475,28,'偵測類的橢圓形積木','text-anchor="middle" font-size="12" fill="#6B5F55"');
+  s+=`<path d="M440 76C380 100 260 92 172 118" fill="none" stroke="#5CB1D6" stroke-width="4" marker-end="url(#tma)"/>`+TX(330,92,'拖進白色格子','text-anchor="middle" font-size="14" font-weight="700" fill="#2B8EB8"');
+  s+=TX(30,186,'放好後，男生會說出跑了幾秒，例如「8.53」。','font-size="13" fill="#6B5F55"');
   return s+'</svg>';};
 """
 
@@ -240,6 +282,7 @@ const TX=(x,y,s,o='')=>`<text x="${{x}}" y="${{y}}" font-family="Noto Sans TC, s
 const ARW=(id,c)=>`<defs><marker id="${{id}}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${{c}}"/></marker></defs>`;
 const FIGS={{}};
 {fig_turn()}
+{fig_l1()}
 {fig_bcast()}
 document.querySelectorAll('[data-fig]').forEach(el=>{{el.innerHTML=FIGS[el.dataset.fig]();}});
 {sim(lesson)}
@@ -256,6 +299,7 @@ def step(i, sid, sp, t, g, title, mins, chip, how, figs, quick=False):
   <div class="cols"><div class="how stack">{how}</div><div class="fig">{figs}</div></div>
 </section>"""
 def ol(*items): return '<ol>' + ''.join(f'<li><span>{x}</span></li>' for x in items) + '</ol>'
+def tryit(t): return f'<div class="note check"><b class="h">✔ 試試看</b>{t}</div>'
 def note(kind, h, t): return f'<div class="note {kind}"><b class="h">{h}</b>{t}</div>'
 def part(sp, tag, h): return f'<div class="part"{f" data-sp=\"{sp}\"" if sp else ""}><span class="tag">{tag}</span><h2>{h}</h2></div>'
 def tl(*rows): return ''.join(f'<span class="mono">{a} 分</span><span>{b}</span><span>{c}</span>' for a, b, c in rows)
@@ -276,27 +320,36 @@ L1 = dict(
     chip='沒有新積木・全部學過',
     stagehint='按綠旗開始：輪流按 Z、X（手機按下面的按鈕）',
     goals='<li>用 <b>變數</b> 記住「現在輪到按哪個鍵」：<span class="cat c-data">男生要按</span> 是 Z 才能按 z，按完換成 X。</li><li>用 <span class="cat c-control">如果 ◇ 那麼</span>＋<span class="cat c-op">（ ）＝（ ）</span> 檢查有沒有按對鍵，<b>一定要輪流按</b>才會跑。</li><li>用 <b>定位到（男生起點）位置</b> 回到起跑線，<b>不用座標</b>。</li><li>用 <span class="cat c-sensing">計時器</span> 記錄跑了幾秒。</li>',
-    timeline=tl(('5', '試玩、開學生檔', '步驟 0'), ('5', '回起點、計時器歸零', '步驟 1'), ('15', '輪流按 Z、X 才會跑', '步驟 2–3'), ('5', '碰到終點說出秒數', '步驟 4'), ('10', '對答案、除錯、挑戰、存檔', '步驟 5–8')),
+    timeline=tl(('5', '試玩、開學生檔、看懂遊戲', '步驟 0、★'), ('5', '① 站到起跑線、計時器歸零', '步驟 1'), ('15', '輪流按 Z、X 才會跑', '步驟 2–3'), ('5', '碰到終點說出秒數', '步驟 4'), ('10', '對答案、除錯、挑戰、存檔', '步驟 5–8')),
     summary='這一節<b>沒有新積木</b>，全部都是學過的；新的是「用變數記住輪到哪個鍵」這個想法。每個步驟的顏色＝要點的角色。',
     steps=OPEN('運動會賽跑_第1節_學生檔.sb3', '角色區有 <b>男生</b>（5 個走路造型）、<b>男生起點</b>（白色起跑線）、<b>終點</b>、copyright 4 個角色；變數 <b>男生要按</b> 老師已經建立好了。')
-    + part('b', '男生', '準備起跑')
-    + step(1, 's1', 'b', '回起點', '男生', '綠旗：回到起點、計時器歸零', 5, '學過的積木',
-           ol('點 <b>男生</b>，拖 <b>當綠旗被點擊</b>。', '接 <b>定位到（男生起點）位置</b>（下拉選單選 <b>男生起點</b>）。', '接 <b>變數 男生要按 設為 Z</b>（大寫 Z）。', '接 <b>計時器重置</b>，再接 <b>說出 輪流按 Z、X，跑到終點！ 持續 2 秒</b>。')
-           + note('tip', '為什麼不用座標？', '男生起點是一條白色起跑線角色。「定位到 男生起點」就會站到起跑線上，不用記 x、y 數字。'),
-           fig('b1', 'b', '男生 ①：回起點、要先按 Z、計時器歸零'))
-    + part('b', '男生', '輪流按 Z、X 才會跑')
-    + step(2, 's2', 'b', '按 z', '男生', '按 z：輪到 Z 才前進', 10, '學過的積木',
-           ol('想像 <b>z 是左腳</b>、<b>x 是右腳</b>：跑步要左、右輪流踏。', '拖 <b>當（z）鍵被按下</b>（下拉選單選 <b>z</b>）＝ 踏左腳。', '接 <b>如果 ◇ 那麼</b>，六角形放 <b>（男生要按）＝（Z）</b>：現在輪到左腳嗎？', '如果裡面放：<b>移動 10 點</b>（往前一步）、<b>造型換成下一個</b>（腳會動）、<b>變數 男生要按 設為 X</b>（下一步換右腳）。')
-           + note('check', '為什麼要設為 X？', '左腳踏完，下一步一定是右腳。變數「男生要按」就是在記<b>下一步該哪一隻腳</b>；所以<b>一直按 z、按著不放都跑不動</b>，一定要 z、x 輪流按。'),
+    + """<section class="step quick" id="sMap" data-t="看懂遊戲" data-g="開始">
+  <div class="shead"><span class="num">★</span><h2>先看懂：這個遊戲怎麼玩？</h2><span class="chip">3 分鐘</span></div>
+  <p class="goal">男生站在<b>白色起跑線</b>，左腳按 <b>z</b>、右腳按 <b>x</b>，一步一步跑到<b>黑色終點線</b>，再說出花了幾秒。要寫 <b>4 段程式</b>，<b>全部寫在「男生」身上</b>。</p>
+  <figure><div data-fig="map1"></div><figcaption>① ～ ④ 就是等一下要寫的 4 段程式</figcaption></figure>
+</section>"""
+    + part('b', '男生', '① 準備起跑')
+    + step(1, 's1', 'b', '回起點', '男生', '① 綠旗：站到起跑線、計時器歸零', 5, '學過的積木',
+           ol('點 <b>男生</b>，拖 <b>當綠旗被點擊</b>。', '接 <b>定位到（ ）位置</b>，下拉選單選 <b>男生起點</b>：男生會站到白線上。', '接 <b>變數（男生要按）設為（Z）</b>：第一步先踏左腳。', '接 <b>計時器重置</b>：碼錶歸零，從 0 秒開始算。', '最後接 <b>說出（輪流按 Z、X，跑到終點！）持續 2 秒</b>。')
+           + note('tip', '為什麼不用座標？', '男生起點是一條白色起跑線角色。「定位到 男生起點」就會站到起跑線上，不用記 x、y 數字。')
+           + tryit('把男生拖到舞台中間，再按<b>綠旗</b> → 男生會跑回白線上，說「輪流按 Z、X，跑到終點！」。'),
+           fig('b1', 'b', '男生 ①：站到起跑線、先輪到 Z、計時器歸零') + '<figure><div data-fig="var1"></div><figcaption>變數「男生要按」：記住現在輪到哪一隻腳</figcaption></figure>')
+    + part('b', '男生', '②③ 輪流踏：左腳 z、右腳 x')
+    + step(2, 's2', 'b', '按 z 左腳', '男生', '② 按 z（左腳）：輪到左腳才往前', 10, '學過的積木',
+           ol('想像 <b>z 是左腳</b>、<b>x 是右腳</b>：跑步要左、右輪流踏。', '拖 <b>當（z）鍵被按下</b>（下拉選單選 <b>z</b>）＝ 踏左腳。', '接 <b>如果 ◇ 那麼</b>，六角形放 <b>（男生要按）＝（Z）</b>：現在輪到左腳嗎？', '「如果」裡面放 3 塊：<b>移動 10 點</b>（往前一步）、<b>造型換成下一個</b>（腳會動）、<b>變數 男生要按 設為 X</b>（下一步換右腳）。')
+           + note('check', '為什麼要設為 X？', '左腳踏完，下一步一定是右腳。變數「男生要按」就是在記<b>下一步該哪一隻腳</b>；所以<b>一直按 z、按著不放都跑不動</b>，一定要 z、x 輪流按。')
+           + tryit('按綠旗，再按一下 <b>z</b> → 男生往前一步。<b>再按 z → 不會動</b>，這樣才是對的！因為現在輪到右腳（x），x 的程式下一步才寫。'),
            fig('bz', 'b', '男生 ②：按 z') + '<figure><div data-fig="turn"></div><figcaption>z＝左腳、x＝右腳：變數「男生要按」記住下一步該哪一隻腳</figcaption></figure>')
-    + step(3, 's3', 'b', '按 x', '男生', '按 x：複製再改', 5, '學過的操作',
-           ol('在步驟 2 的程式上按右鍵 → <b>複製</b>，放在旁邊。', '改三個地方：鍵改成 <b>x</b>、<b>＝ X</b>、最後 <b>設為 Z</b>。', '按綠旗試試：Z、X、Z、X…男生會一直往前跑！')
-           + note('warn', '大寫還是小寫？', '變數裡打大寫 Z、X 比較清楚；Scratch 比對「＝」時大小寫都算一樣。'),
-           fig('bx', 'b', '男生 ③：按 x（複製 ② 再改）'))
-    + part('b', '男生', '跑到終點')
-    + step(4, 's4', 'b', '終點', '男生', '碰到終點：說出秒數', 5, '學過的積木',
-           ol('再拖一個 <b>當綠旗被點擊</b>。', '接 <b>等待直到 ◇</b>，六角形放 <b>碰到（終點）？</b>。', '接 <b>說出 ○ 持續 3 秒</b>，把橢圓形的 <b>計時器</b>（偵測類）放進「說出」的白色格子。', '最後接 <b>停止全部</b>。'),
-           fig('b4', 'b', '男生 ④：碰到終點，說出跑了幾秒'))
+    + step(3, 's3', 'b', '按 x 右腳', '男生', '③ 按 x（右腳）：複製 ② 再改 3 個地方', 5, '學過的操作',
+           ol('在步驟 2 的程式最上面（帽子積木）按右鍵 → <b>複製</b>，放在旁邊。', '照右邊的圖改 <b>3 個地方</b>：① z → <b>x</b>　② ＝ Z → <b>＝ X</b>　③ 設為 X → <b>設為 Z</b>。')
+           + note('warn', '大寫還是小寫？', '變數裡打大寫 Z、X 比較清楚；Scratch 比對「＝」時大小寫都算一樣。')
+           + tryit('按綠旗，<b>z、x、z、x</b> 輪流按 → 男生一直往前跑，腳也會動！一直按同一個鍵 → 不會動。'),
+           '<figure><div data-fig="diff"></div><figcaption>② 和 ③ 只差這 3 個地方</figcaption></figure>' + fig('bx', 'b', '男生 ③：按 x（改好的樣子）'))
+    + part('b', '男生', '④ 跑到終點')
+    + step(4, 's4', 'b', '終點', '男生', '④ 碰到終點：說出跑了幾秒', 5, '學過的積木',
+           ol('再拖一個 <b>當綠旗被點擊</b>（男生身上可以有好幾個綠旗程式，會同時開始）。', '接 <b>等待直到 ◇</b>，六角形放 <b>碰到（終點）？</b>：一直等，等到男生碰到黑色終點線。', '接 <b>說出（ ）持續 3 秒</b>，把橢圓形的 <b>計時器</b> 拖進白色格子（看右邊的圖）。', '最後接 <b>停止全部</b>：比賽結束。')
+           + tryit('按綠旗，輪流按 z、x 跑到終點 → 男生說出秒數（例如 8.53），然後全部停止。再按綠旗可以重跑一次，比比看誰最快！'),
+           fig('b4', 'b', '男生 ④：碰到終點，說出跑了幾秒') + '<figure><div data-fig="timer"></div><figcaption>把「計時器」放進「說出」的白色格子</figcaption></figure>')
     + part('', '整合', '對答案、除錯、挑戰、存檔')
     + f"""<section class="step" id="s5" data-t="完整程式" data-g="收尾">
   <div class="shead"><span class="num">5</span><h2>每個角色的完整程式</h2><span class="chip">3 分鐘</span></div>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
-<!-- 大橋運動會 賽跑 第2節 教學步驟 v1.1 · 2026-12-14 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
+<!-- 大橋運動會 賽跑 第2節 教學步驟 v1.2 · 2026-12-14 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
 <title>運動會賽跑 第2節</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,7 +349,7 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
 </div>
 
 
-<footer><span>運動會賽跑 第2節：兩人賽跑＋裁判 教學步驟 · v1.1 · 2026-12-14</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
+<footer><span>運動會賽跑 第2節：兩人賽跑＋裁判 教學步驟 · v1.2 · 2026-12-14</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
 </div>
 <div class="pbar" id="pbar" hidden>
   <button class="btn" id="prev" type="button">← 上一步</button>
@@ -445,6 +445,46 @@ FIGS.turn=()=>{
   s+=TX(210,410,'「如果 男生要按 ＝ Z」不成立 → 不會動','font-size="14" font-weight="700" fill="#B3261E"');
   s+=TX(210,436,'按著不放也一樣：一定要換右腳（按 x）才會再往前。','font-size="13" fill="#6B5F55"');
   s+=TX(210,460,'變數「男生要按」就是在記：下一步該哪一隻腳。','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+
+
+FIGS.map1=()=>{let s=`<svg viewBox="0 0 660 300" role="img" aria-label="遊戲怎麼玩"><rect width="660" height="300" rx="10" fill="#fff"/>`+ARW('ma','#B4532A');
+  s+=`<rect x="30" y="60" width="600" height="120" rx="8" fill="#C96B4B"/><path d="M30 120H630" stroke="#fff" stroke-width="2" stroke-dasharray="12 8" opacity=".6"/>`;
+  s+=`<rect x="84" y="66" width="8" height="108" fill="#fff" stroke="#C0392B" stroke-width="1.5"/>`+TX(88,198,'男生起點（白線）','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<rect x="574" y="62" width="8" height="116" fill="#111"/>`+TX(578,198,'終點（黑線）','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<image href="${WHO.b[2]}" x="62" y="70" width="56" height="90"/>`;
+  s+=`<path d="M130 120H560" stroke="#FFE08A" stroke-width="4" marker-end="url(#ma)"/>`;
+  const C=(n,x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}"/>`+TX(x,y+5,n,'text-anchor="middle" font-size="15" font-weight="700" fill="#fff"')+TX(x+20,y+5,t,'font-size="14" font-weight="700" fill="#2A231E"');
+  s+=C('①',60,30,'綠旗：站到起跑線、計時器歸零','#B4532A');
+  s+=C('②',250,230,'按 z（左腳）往前一步','#4C97FF');
+  s+=C('③',250,262,'按 x（右腳）往前一步','#FF8C1A');
+  s+=C('④',440,30,'碰到終點：說出跑了幾秒','#B4532A');
+  s+=TX(30,290,'4 段程式全部寫在「男生」身上','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+FIGS.var1=()=>{let s=`<svg viewBox="0 0 640 170" role="img" aria-label="變數男生要按像一個盒子"><rect width="640" height="170" rx="10" fill="#fff"/>`;
+  s+=`<rect x="24" y="30" width="190" height="110" rx="12" fill="#FFF3E6" stroke="#FF8C1A" stroke-width="3"/>`+TX(119,58,'變數：男生要按','text-anchor="middle" font-size="16" font-weight="700" fill="#C2660C"');
+  s+=`<rect x="84" y="72" width="70" height="46" rx="8" fill="#FF8C1A"/>`+TX(119,104,'Z','text-anchor="middle" font-size="28" font-weight="700" fill="#fff"');
+  s+=TX(236,62,'像一個貼了名字的盒子，裡面放一個字：','font-size="15" fill="#2A231E"');
+  s+=TX(250,94,'Z ＝ 輪到左腳（按 z 才會走）','font-size="15" font-weight="700" fill="#4C97FF"');
+  s+=TX(250,124,'X ＝ 輪到右腳（按 x 才會走）','font-size="15" font-weight="700" fill="#FF8C1A"');
+  s+=TX(236,154,'綠旗一按就放 Z：第一步先踏左腳。','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+FIGS.diff=()=>{let s=`<svg viewBox="0 0 640 250" role="img" aria-label="按x的程式要改三個地方"><rect width="640" height="250" rx="10" fill="#fff"/>`+ARW('da','#E5323E');
+  s+=TX(170,30,'② 按 z（左腳）','text-anchor="middle" font-size="16" font-weight="700" fill="#4C97FF"')+TX(470,30,'③ 按 x（右腳）','text-anchor="middle" font-size="16" font-weight="700" fill="#FF8C1A"');
+  const row=(i,label,a,b)=>{const y=52+i*64;
+    return `<rect x="20" y="${y}" width="600" height="52" rx="10" fill="${i%2?'#FAFAFA':'#F4F6FB'}"/>`+`<circle cx="44" cy="${y+26}" r="14" fill="#E5323E"/>`+TX(44,y+31,String(i+1),'text-anchor="middle" font-size="14" font-weight="700" fill="#fff"')+
+      TX(66,y+31,label,'font-size="13" fill="#6B5F55"')+`<rect x="140" y="${y+10}" width="150" height="32" rx="16" fill="#FFBF00"/>`+TX(215,y+32,a,'text-anchor="middle" font-size="15" font-weight="700" fill="#fff"')+
+      `<path d="M300 ${y+26}H420" stroke="#E5323E" stroke-width="3" marker-end="url(#da)"/>`+TX(360,y+20,'改成','text-anchor="middle" font-size="12" font-weight="700" fill="#E5323E"')+
+      `<rect x="430" y="${y+10}" width="170" height="32" rx="16" fill="#FFF" stroke="#E5323E" stroke-width="3"/>`+TX(515,y+32,b,'text-anchor="middle" font-size="15" font-weight="700" fill="#E5323E"');};
+  s+=row(0,'哪個鍵','當 z 鍵被按下','當 x 鍵被按下')+row(1,'輪到誰','男生要按 = Z','男生要按 = X')+row(2,'下一步','設為 X','設為 Z');
+  return s+'</svg>';};
+FIGS.timer=()=>{let s=`<svg viewBox="0 0 640 200" role="img" aria-label="把計時器放進說出的格子"><rect width="640" height="200" rx="10" fill="#fff"/>`+ARW('tma','#5CB1D6');
+  s+=`<rect x="30" y="110" width="330" height="48" rx="8" fill="#9966FF"/>`+TX(50,141,'說出','font-size="16" font-weight="700" fill="#fff"');
+  s+=`<rect x="98" y="120" width="120" height="28" rx="14" fill="#fff" stroke="#E5323E" stroke-width="3" stroke-dasharray="5 4"/>`+TX(228,141,'持續 3 秒','font-size="16" font-weight="700" fill="#fff"');
+  s+=`<rect x="420" y="40" width="110" height="34" rx="17" fill="#5CB1D6"/>`+TX(475,63,'計時器','text-anchor="middle" font-size="16" font-weight="700" fill="#fff"');
+  s+=TX(475,28,'偵測類的橢圓形積木','text-anchor="middle" font-size="12" fill="#6B5F55"');
+  s+=`<path d="M440 76C380 100 260 92 172 118" fill="none" stroke="#5CB1D6" stroke-width="4" marker-end="url(#tma)"/>`+TX(330,92,'拖進白色格子','text-anchor="middle" font-size="14" font-weight="700" fill="#2B8EB8"');
+  s+=TX(30,186,'放好後，男生會說出跑了幾秒，例如「8.53」。','font-size="13" fill="#6B5F55"');
   return s+'</svg>';};
 
 
