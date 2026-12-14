@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
+<!-- 大橋運動會 賽跑 第3節 教學步驟 v1.0 · 2026-12-14 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
+<title>運動會賽跑 第3節</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: 一頁長捲軸；上方可玩的成品預覽，下方「上次回顧」與「本次進度」步驟卡（左操作、右圖示），可切投影模式 */
+:root{
+  --bg:#F5F2EE; --panel:#FFFFFF; --ink:#2A231E; --muted:#6B5F55; --line:#E1D8CF;
+  --accent:#B4532A; --accent-soft:#F6E5DA; --ok:#2C7A4B; --ok-soft:#E0EFE5;
+  --tip-bg:#FFF3D1; --tip-ink:#654A00; --warn-bg:#FDE7E5; --warn-ink:#8A2A22;
+  --fig-bg:#EFE9E2;
+  --f-display:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17130F; --panel:#211B16; --ink:#EDE5DD; --muted:#B3A598; --line:#3A3028;
+  --accent:#F08A5D; --accent-soft:#3A2418; --ok:#5BC488; --ok-soft:#1E3326;
+  --tip-bg:#2D2610; --tip-ink:#F0D27C; --warn-bg:#35191A; --warn-ink:#FFB4AC;
+  --fig-bg:#2A221C; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#17130F; --panel:#211B16; --ink:#EDE5DD; --muted:#B3A598; --line:#3A3028;
+  --accent:#F08A5D; --accent-soft:#3A2418; --ok:#5BC488; --ok-soft:#1E3326;
+  --tip-bg:#2D2610; --tip-ink:#F0D27C; --warn-bg:#35191A; --warn-ink:#FFB4AC;
+  --fig-bg:#2A221C; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;padding-inline:16px;padding-block:0 96px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header.top{padding-block:28px 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+h1 small{font-size:.55em;color:var(--accent);margin-left:.3em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.btn{font:inherit;font-size:14px;border:1.5px solid var(--accent);background:var(--panel);color:var(--accent);padding:6px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.solid{background:var(--accent);color:var(--panel)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;padding-block:12px 28px;border-bottom:1px solid var(--line)}
+.stagebox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stagebar{display:flex;align-items:center;gap:10px;padding:0 4px 8px;font-size:13px;color:var(--muted)}
+.ib{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;background:var(--panel);cursor:pointer;flex:none}
+.stage{position:relative;width:100%;aspect-ratio:4/3;max-width:100%;background:#FCE7C8;border:1px solid #D9D9D9;border-radius:6px;overflow:hidden;cursor:none;touch-action:none}
+.stage .inner{position:absolute;left:0;top:0;width:480px;height:360px;transform-origin:0 0}
+.stage .bd{position:absolute;inset:0;width:480px;height:360px}
+.stage img.sp{position:absolute;pointer-events:none;user-select:none}
+.mon{position:absolute;left:5px;top:5px;background:#F2F2F2;border:1px solid #C4C4C4;border-radius:4px;padding:2px 6px;font:500 12px var(--f-body);color:#575E75;display:flex;gap:6px;align-items:center}
+.mon b{background:#FF8C1A;color:#fff;border-radius:4px;padding:0 6px;font-family:var(--f-mono);min-width:26px;text-align:center}
+.status{font-size:14px;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--fig-bg)}
+.status b{color:var(--accent)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;margin-top:10px}
+.ctl label{color:var(--muted)}
+.ctl select,.ctl input{font:inherit;accent-color:var(--accent)}
+.ctl select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.goals h2{font-size:22px;margin-bottom:8px}
+.goals ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.goals .time{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.timeline{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:14px}
+.timeline span:nth-child(3n){color:var(--muted);text-align:right}
+
+nav.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.steps a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);white-space:nowrap}
+nav.steps a b{font-family:var(--f-mono);color:var(--accent);margin-right:4px}
+nav.steps a.on{border-color:var(--accent);background:var(--accent-soft)}
+nav.steps .sep{flex:none;align-self:center;font-size:12px;color:var(--muted);padding-inline:4px}
+
+.part{padding-block:28px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.part h2{font-size:clamp(22px,3vw,28px)}
+.part .tag{font-size:13px;letter-spacing:.1em;color:var(--panel);background:var(--ink);padding:2px 10px;border-radius:4px}
+section.step{padding-block:32px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px}
+.num{font-family:var(--f-mono);font-weight:700;font-size:15px;color:var(--panel);background:var(--accent);border-radius:8px;padding:2px 10px}
+.num.re{background:var(--muted)}
+.shead h2{font-size:clamp(24px,3.4vw,32px)}
+.shead .chip{margin-left:auto}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.how li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.how li::before{content:counter(s);font-family:var(--f-mono);font-weight:700;font-size:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;margin-top:1px}
+.ui{font-weight:700;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;white-space:nowrap}
+.cat{display:inline-flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap}
+.cat::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.c-motion{--c:#4C97FF}.c-looks{--c:#9966FF}.c-sound{--c:#CF63CF}.c-event{--c:#FFBF00}.c-control{--c:#FFAB19}.c-sensing{--c:#5CB1D6}.c-op{--c:#59C059}.c-data{--c:#FF8C1A}
+.fig{display:grid;gap:12px;min-width:0}
+figure{margin:0;background:var(--fig-bg);border-radius:10px;padding:12px;overflow-x:auto}
+figure svg{display:block;width:100%;height:auto}
+figure.blocks svg{width:auto;max-width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.note{border-radius:10px;padding:12px 14px;font-size:15px}
+.note b.h{display:block;font-family:var(--f-display);font-size:16px;margin-bottom:4px}
+.tip{background:var(--tip-bg);color:var(--tip-ink)}
+.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.check{background:var(--ok-soft);color:var(--ink)}
+.check b.h{color:var(--ok)}
+.stack{display:grid;gap:14px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .pic{height:96px;display:grid;place-items:center;background:var(--fig-bg);border-radius:8px}
+.card .pic img{max-height:84px;width:auto}
+.card h3{font-size:18px}
+.card p{font-size:14px;color:var(--muted)}
+.hid{font-family:var(--f-display);font-size:28px;color:var(--muted);border:2px dashed var(--line);border-radius:8px;padding:4px 14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid2 figure,.grid3 figure{display:grid;align-content:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quiz{display:grid;gap:8px}
+.quiz details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.quiz summary{cursor:pointer;font-weight:500}
+.quiz details p{margin-top:6px;color:var(--ok);font-weight:500}
+table.debug{width:100%;border-collapse:collapse;font-size:15px}
+table.debug th,table.debug td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.debug th{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.06em}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mini{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:15px}
+.lv > div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.stars{color:var(--accent);letter-spacing:2px;font-size:14px}
+footer{padding-block:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+code.k{font-family:var(--f-mono);background:var(--fig-bg);padding:0 5px;border-radius:4px;white-space:pre}
+
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center}
+.pbar[hidden]{display:none}
+body.present header.top,body.present .hero,body.present nav.steps,body.present footer,body.present .part{display:none}
+body.present section.step{display:none;border:0;padding-block:24px}
+body.present section.step.cur{display:block}
+body.present{font-size:19px}
+body.present .wrap{max-width:1280px}
+
+@media (max-width:820px){
+  .hero,.cols,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv{grid-template-columns:minmax(0,1fr)}
+  .shead .chip{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair figure{text-align:center}
+.pair .lbl{font-size:14px;font-weight:700;margin-top:6px}
+</style>
+<style>
+.credit{font-size:14px;color:var(--muted);margin-top:6px}.credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}footer a{color:inherit}
+.tabbar{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:8px}
+.tabbar button{font:inherit;font-size:15px;font-weight:700;border:0;background:none;color:var(--muted);padding:10px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
+.tabbar button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabbar button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+#tabSkills section.blk{padding-block:26px;border-bottom:1px solid var(--line)}
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sumrow div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid}
+.sumrow b{font-family:var(--f-mono);font-size:30px;line-height:1.1}
+.sumrow span{font-size:14px;color:var(--muted)}
+.sumrow .hot{border-color:var(--accent)} .sumrow .hot b{color:var(--accent)}
+.road{display:grid;gap:10px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+.lesson.now{border:2px solid var(--accent)}
+.lh{display:flex;gap:12px;align-items:center}
+.lh .lt{font-family:var(--f-mono);font-weight:700;font-size:15px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;padding:0}
+.lh h3{font-size:19px}.lh h3 small{font-size:13px;color:var(--muted);margin-left:8px;font-family:var(--f-body)}
+.lh p{font-size:14px;color:var(--muted)} .lh .acc{color:var(--accent);font-size:16px}
+.minis{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mini svg{display:block;height:auto;max-width:100%;zoom:.8}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.kc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+.kc.isnew{border-color:#E5323E}
+.kc .b{overflow-x:auto}.kc .b svg{display:block;max-width:100%;height:auto}
+.kc p{font-size:14px;color:var(--muted)}
+.kc .where{font-size:12.5px;color:var(--accent);font-weight:700}
+.kc[hidden],.catrow[hidden]{display:none}
+.catrow{margin-bottom:18px}.catrow h3{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.catrow h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.lt{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;white-space:nowrap;justify-self:start}
+.lt.l1{background:#E1EEF9;color:#20507D}.lt.l2{background:#F3E8D6;color:#7A4E12}.lt.l3{background:#E0EFE5;color:#2C6B45}.lt.lc{background:#ECE6F7;color:#56398F}.lt.l5{background:#FDE2E0;color:#B3261E}
+.sub{font-size:17px;margin:18px 0 8px}
+.ops{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.ops li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 12px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.list h3{font-size:17px;margin-bottom:8px}
+.list ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px}
+@media (max-width:820px){.sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+body.present .tabbar{display:none}
+section.quick .goal{margin-bottom:14px;max-width:70ch}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.qgrid.one{grid-template-columns:minmax(0,760px)}
+.qgrid figure{min-width:0}
+.chip.old{background:var(--ok-soft);color:var(--ok)}
+.shead .chip.old{margin-left:0}
+.newb{margin-top:14px}
+.nb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#E5323E;color:#fff;font-size:12px;font-weight:700;margin-inline:3px;vertical-align:1px}
+</style>
+<style>
+.bub{position:absolute;background:#fff;border:2px solid #C4C4C4;border-radius:14px;padding:4px 12px;font:700 15px var(--f-body);color:#575E75;white-space:nowrap}
+.bub::after{content:"";position:absolute;left:14px;bottom:-10px;border:8px solid transparent;border-top-color:#C4C4C4;border-bottom:0}
+.keys{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.keys .btn{min-width:96px;touch-action:none;user-select:none}
+.ctl{grid-template-columns:auto 1fr}
+.ctl > span:empty{display:none}
+section.step.sprsec{border-left:10px solid var(--sc);padding-left:20px;padding-right:12px;background:color-mix(in srgb,var(--sc) 9%,var(--bg));border-radius:0 14px 14px 0;margin-block:16px}
+body.present section.step.sprsec{border-left:10px solid var(--sc)}
+.sprban{display:flex;align-items:center;gap:10px;background:var(--sc);color:#fff;font-weight:700;font-size:17px;padding:8px 14px;border-radius:10px;margin:-6px 0 18px;flex-wrap:wrap}
+.sprban img{height:34px;width:auto;max-width:56px;background:#fff;border-radius:8px;padding:2px}
+.sprban b{font-size:20px;background:#fff;color:var(--sc);border-radius:6px;padding:0 8px}
+.lose{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,11,42,.82);color:#ff4d4d;font:700 64px var(--f-display);z-index:3}
+.lose[hidden]{display:none}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.vcard{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--panel);border:2px solid var(--accent);color:var(--ink);text-decoration:none}
+.vcard:hover{background:var(--accent-soft)}
+.vcard b{display:block;font-size:17px}.vcard small{display:block;color:var(--muted);font-size:14px}
+.vplay{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--panel);display:grid;place-items:center;font-size:20px}
+.series{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.series a{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.series a.ilcpill{background:#3d6fd8;border-color:#3d6fd8;color:#fff;font-weight:700}
+.series a.on{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.sprbox{border:2px solid var(--sc);border-radius:12px;background:var(--panel);margin-bottom:14px;overflow:hidden}
+.sprhead{display:flex;gap:10px;align-items:center;background:var(--sc);color:#fff;padding:8px 14px;font-weight:700;font-size:17px}
+.sprhead img{height:34px;width:auto;max-width:60px;background:#fff;border-radius:6px;padding:2px}
+.sprhead small{margin-left:auto;font-weight:500;font-size:13px;opacity:.9}
+.sprbody{display:flex;flex-wrap:wrap;gap:14px;padding:12px;align-items:flex-start}
+.sprbody figure{min-width:0;max-width:100%}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--sc);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px 3px 4px;margin-bottom:8px}
+.who img{height:24px;width:auto;max-width:40px;background:#fff;border-radius:50%;padding:2px}
+</style>
+
+<style>.series a.ilcpill{background:#3d6fd8;border-color:#3d6fd8;color:#fff;font-weight:700}.keys .btn{min-width:56px;font-weight:700}.stage{cursor:default}</style>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">SCRATCH 3 · 資訊課 · 四年級 · 大橋運動會系列</div>
+    <h1>運動會賽跑 第3節<small>換成大橋運動會角色</small></h1>
+    <p class="credit">程式都寫好了！最後把男生、女生、裁判換成「大橋運動會」的角色造型，程式完全不用改。</p>
+    <p class="credit">原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</p>
+    <nav class="series" aria-label="運動會賽跑各節"><a href="sports-day.html" class="">第1節 男生跑起來</a><a href="sports-day-2.html" class="">第2節 兩人賽跑＋裁判</a><a href="sports-day-3.html" class="on">第3節 換成大橋運動會角色</a><a href="ilc-upload.html" class="ilcpill">⬆ 上傳宜蘭 Scratch</a></nav>
+  </div>
+  <div class="meta">
+    <span class="chip">建議 1 節課</span>
+    <span class="chip">沒有新積木・換造型</span>
+    <button class="btn solid" id="presentBtn" type="button">投影模式（一次一步）</button>
+  </div>
+</header>
+<div class="tabbar" role="tablist"><button type="button" role="tab" data-k="lesson" aria-selected="true">教學步驟</button><button type="button" role="tab" data-k="skills" aria-selected="false">技能統整（累計）</button></div>
+<div id="tabLesson">
+<div class="hero">
+  <div class="stagebox">
+    <div class="stagebar">
+      <span class="ib" id="flagBtn" title="綠旗：開始" role="button" tabindex="0" aria-label="綠旗開始"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 22V3" stroke="#45993D" stroke-width="2.4" stroke-linecap="round"/><path d="M6 4c4-3 7 3 12 0v10c-5 3-8-3-12 0z" fill="#4CBF56" stroke="#45993D" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      <span class="ib" id="stopBtn" title="停止" role="button" tabindex="0" aria-label="停止"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 2h10l5 5v10l-5 5H7l-5-5V7z" fill="#EC5959"/></svg></span>
+      <span>按綠旗：等吉祥物喊 GO！男生按 Z、X，女生按 1、2（手機按下面的按鈕）</span>
+    </div>
+    <div class="stage" id="stage"><div class="inner" id="inner">
+      <img class="bd" alt="" src="files/sports/bd_track.png">
+      <img class="sp" alt="終點" src="files/sports/finish.svg" style="left:436.2px;top:134.3px;width:5.6px;height:218.39999999999998px">
+      <img class="sp" id="girl" alt="女生"><div class="bub" id="girlB" hidden></div><img class="sp" id="boy" alt="男生"><div class="bub" id="boyB" hidden></div><img class="sp" id="ref" alt="裁判"><div class="bub" id="refB" hidden></div>
+      <div class="mon">男生要按 <b id="vBoy">不能跑</b></div><div class="mon" style="top:30px">女生要按 <b id="vGirl">不能跑</b></div><div class="mon" style="top:55px">計時器 <b id="timeV">0.0</b></div>
+    </div></div>
+    <div class="keys"><button class="btn" type="button" data-k="Z">Z</button><button class="btn" type="button" data-k="X">X</button><button class="btn solid" type="button" data-k="1">1</button><button class="btn solid" type="button" data-k="2">2</button></div>
+    <div class="status" id="status">狀態：<b>還沒開始</b>（按綠旗）</div>
+    <div class="ctl"><label for="demoIf">示範</label><span><input id="demoIf" type="checkbox"> 拿掉 <b>如果 男生要按 = Z</b>，按住同一個鍵不放看看</span></div>
+  </div>
+  <div class="goals">
+    <h2>這一節學生會學到</h2>
+    <ol><li>在 <b>造型分頁</b> 換成大橋運動會的角色：<b>程式完全不用改</b>，因為程式只認角色名字。</li><li><b>刪除</b>不要的造型：不然「造型換成下一個」又會換回舊的樣子。</li><li>調整 <b>尺寸</b>，讓角色剛好站在跑道上。</li><li>把作品 <b>上傳到宜蘭 Scratch</b>。</li></ol>
+    <div class="time"><div class="timeline"><span class="mono">3 分</span><span>開學生檔</span><span>步驟 0</span><span class="mono">15 分</span><span>男生、女生換成大橋造型、刪舊造型</span><span>步驟 1–2</span><span class="mono">6 分</span><span>裁判換成吉祥物</span><span>步驟 3</span><span class="mono">6 分</span><span>加上自己的創意</span><span>步驟 4–5</span><span class="mono">10 分</span><span>存檔、上傳宜蘭 Scratch</span><span>步驟 6</span></div>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">這一節<b>不用寫新程式</b>：第 2 節的程式已經在學生檔裡。每個步驟的顏色＝要點的角色。</p>
+    </div>
+  </div>
+</div>
+<nav class="steps" id="nav"></nav>
+<section class="step quick" id="s0" data-t="開學生檔" data-g="開始">
+  <div class="shead"><span class="num">0</span><h2>打開老師給的學生檔</h2><span class="chip">2 分鐘</span><span class="chip old">學過</span></div>
+  <p class="goal">開啟 <b>scratch.mit.edu</b> → <span class="ui">創造</span> → <span class="ui">檔案</span> → <span class="ui">從你的電腦挑選</span>，選 <b class="mono">運動會賽跑_第3節_學生檔.sb3</b>。這是第 2 節做完的檔案。老師已經把大橋運動會的造型放進每個角色<b>造型分頁的最後面</b>：男生 →「大橋男生」、女生 →「大橋女生」、裁判 →「吉祥物」。</p>
+  <div class="note warn"><b class="h">要用網頁版 Scratch 開</b>角色的圖是 Scratch 角色庫的，用網頁版打開時才會自動載入。</div>
+</section><div class="part" data-sp="b"><span class="tag">男生</span><h2>換成大橋男生</h2></div><section class="step" id="s1" data-sp="b" data-t="男生換造型" data-g="換造型">
+  <div class="shead"><span class="num">1</span><h2>男生：換成「大橋男生」、刪掉舊造型</h2><span class="chip">8 分鐘</span><span class="chip old">學過的操作</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>點 <b>男生</b> → 上方 <span class="ui">造型</span> 分頁。</span></li><li><span>最後一個是 <b>大橋男生</b>，<b>點一下</b>換成它。</span></li><li><span>上面 5 個 jaime walking 造型：<b>右鍵 → 刪除</b>，只留下大橋男生。</span></li><li><span>回 <span class="ui">程式</span> 分頁按綠旗，太大的話到角色區把 <b>尺寸</b> 改成 <b class="mono">40</b>。</span></li></ol><div class="note check"><b class="h">為什麼要刪掉舊造型？</b>程式裡有 <b>造型換成下一個</b>。沒刪的話，一按 z 又會換回 jaime 的樣子！</div></div><div class="fig"><figure><img src="files/sports/boy_q.svg" alt="大橋男生" style="height:150px;display:block;margin:auto"><figcaption>大橋男生</figcaption></figure></div></div>
+</section><div class="part" data-sp="g"><span class="tag">女生</span><h2>換成大橋女生</h2></div><section class="step" id="s2" data-sp="g" data-t="女生換造型" data-g="換造型">
+  <div class="shead"><span class="num">2</span><h2>女生：換成「大橋女生」</h2><span class="chip">7 分鐘</span><span class="chip old">跟步驟 1 一樣</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>點 <b>女生</b> → <span class="ui">造型</span>，點最後的 <b>大橋女生</b>。</span></li><li><span>刪掉 4 個 avery walking 造型。</span></li><li><span>尺寸改成 <b class="mono">40</b>。</span></li></ol></div><div class="fig"><figure><img src="files/sports/girl_q.svg" alt="大橋女生" style="height:150px;display:block;margin:auto"><figcaption>大橋女生</figcaption></figure></div></div>
+</section><div class="part" data-sp="rf"><span class="tag">裁判</span><h2>換成吉祥物</h2></div><section class="step" id="s3" data-sp="rf" data-t="裁判換造型" data-g="換造型">
+  <div class="shead"><span class="num">3</span><h2>裁判：換成大橋吉祥物</h2><span class="chip">6 分鐘</span><span class="chip old">跟步驟 1 一樣</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>點 <b>裁判</b> → <span class="ui">造型</span>，點最後的 <b>吉祥物</b>。</span></li><li><span>刪掉 4 個 referee 造型。</span></li><li><span>尺寸改成 <b class="mono">80</b>，把吉祥物拖到右下角。</span></li></ol><div class="note tip"><b class="h">角色名字不用改</b>角色還是叫「裁判」也沒關係：程式只認名字，不管長什麼樣子。</div></div><div class="fig"><figure><img src="files/sports/mascot.png" alt="吉祥物" style="height:120px;display:block;margin:auto"><figcaption>大橋吉祥物</figcaption></figure></div></div>
+</section><div class="part"><span class="tag">創意</span><h2>加上自己的創意</h2></div><section class="step" id="s4" data-sp="st" data-t="換背景" data-g="創意">
+  <div class="shead"><span class="num">4</span><h2>（選做）換另一張跑道背景</h2><span class="chip">3 分鐘</span><span class="chip old">學過的操作</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>點右下角 <b>舞台</b> → <span class="ui">背景</span> 分頁，有 2 張跑道背景。</span></li><li><span>點一下想要的那張。</span></li></ol></div><div class="fig"><figure><img src="files/sports/bd_track2.png" alt="跑道背景 2" style="width:100%;border-radius:8px"><figcaption>跑道背景 2</figcaption></figure></div></div>
+</section><section class="step" id="s5" data-t="改說的話" data-g="創意">
+  <div class="shead"><span class="num">5</span><h2>（選做）改成你自己的加油口號</h2><span class="chip">3 分鐘</span><span class="chip old">學過的操作</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>男生、女生 ④ 的 <b>我贏了！</b> 改成你想說的話。</span></li><li><span>「素材」角色裡有按鈕、彩帶等裝飾：點 <b>素材</b> → 角色區按 <span class="ui">顯示</span> 的眼睛，再到造型分頁挑一個，拖到舞台上當裝飾。</span></li></ol></div><div class="fig"><figure class="blocks"><div data-script="ch2"></div><figcaption>例如：大橋加油！</figcaption></figure></div></div>
+</section><section class="step" id="s6x" data-t="完整程式" data-g="收尾">
+  <div class="shead"><span class="num">✓</span><h2>每個角色的完整程式（跟第 2 節一樣）</h2><span class="chip">查閱</span></div>
+  <p class="goal">換造型<b>不用改程式</b>。對照看看有沒有不小心改到。</p>
+  <div class="sprbox" data-spr="b"><div class="sprbody"><figure class="blocks"><div data-script="b1n"></div><figcaption>男生 ①</figcaption></figure><figure class="blocks"><div data-script="bz"></div><figcaption>男生 ②</figcaption></figure><figure class="blocks"><div data-script="bx"></div><figcaption>男生 ③</figcaption></figure><figure class="blocks"><div data-script="b4n"></div><figcaption>男生 ④</figcaption></figure><figure class="blocks"><div data-script="b5"></div><figcaption>男生 ⑤</figcaption></figure></div></div>
+  <div class="sprbox" data-spr="g"><div class="sprbody"><figure class="blocks"><div data-script="g1"></div><figcaption>女生 ①</figcaption></figure><figure class="blocks"><div data-script="g1k"></div><figcaption>女生 ②</figcaption></figure><figure class="blocks"><div data-script="g2k"></div><figcaption>女生 ③</figcaption></figure><figure class="blocks"><div data-script="g4"></div><figcaption>女生 ④</figcaption></figure><figure class="blocks"><div data-script="g5"></div><figcaption>女生 ⑤</figcaption></figure></div></div>
+  <div class="sprbox" data-spr="rf"><div class="sprbody"><figure class="blocks"><div data-script="r1"></div><figcaption>裁判 ①</figcaption></figure><figure class="blocks"><div data-script="r2"></div><figcaption>裁判 ②</figcaption></figure></div></div>
+</section>
+<section class="step" id="sSave" data-t="上傳宜蘭" data-g="收尾">
+  <div class="shead"><span class="num">6</span><h2>存檔，上傳到宜蘭 Scratch</h2><span class="chip">10 分鐘</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span><span class="ui">檔案</span> → <span class="ui">下載到你的電腦</span>，檔名 <b class="mono">運動會賽跑_座號姓名.sb3</b>。</span></li><li><span>打開 <a href="https://s3.ilc.edu.tw/curriculum/login" target="_blank" rel="noopener"><b>宜蘭 Scratch</b></a>（https://s3.ilc.edu.tw/curriculum/login），照 <a href="ilc-upload.html"><b>上傳教學</b></a> 一步一步做：<b>登入 → 新增專案 → 從你的電腦挑選 → 改名稱 → 儲存</b>。</span></li></ol></div>
+  <div class="fig"><p style="margin:0">☐ 三個角色都換成大橋造型　☐ 按鍵跑步時不會換回舊造型　☐ 已下載到電腦　☐ 已上傳到宜蘭 Scratch</p></div></div>
+</section>
+</div>
+<div id="tabSkills" hidden>
+  <section class="blk">
+    <div class="sumrow" id="sumrow"></div>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num re">◎</span><h2>學習歷程：每一課學了什麼</h2></div>
+    <div class="road" id="road"></div>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num">新</span><h2 id="newestTitle">最新一課新學的</h2></div>
+    <div class="kgrid" id="newGrid"></div>
+    <h3 class="sub">新的操作技能</h3>
+    <ul class="ops" id="newOps"></ul>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num re">全</span><h2>到目前為止學會的全部積木</h2></div>
+    <div class="filters" id="filters" role="group" aria-label="依課次篩選"></div>
+    <div id="allCats"></div>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num re">技</span><h2>全部操作技能與觀念</h2></div>
+    <div class="two"><div class="list"><h3>操作技能</h3><ul id="allOps"></ul></div><div class="list"><h3>重要觀念</h3><ul id="allIdeas"></ul></div></div>
+  </section>
+</div>
+
+
+<footer><span>運動會賽跑 第3節：換成大橋運動會角色 教學步驟 · v1.0 · 2026-12-14</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
+</div>
+<div class="pbar" id="pbar" hidden>
+  <button class="btn" id="prev" type="button">← 上一步</button>
+  <span class="mono" id="pcount">1 / 12</span>
+  <button class="btn solid" id="next" type="button">下一步 →</button>
+  <button class="btn" id="exitP" type="button">離開投影</button>
+</div>
+
+<script src="assets/scratch-blocks.js"></script>
+<script>
+
+const HAT={t:'hat',c:'event',p:['當',{flag:1},'被點擊']};
+const KEYHAT=k=>({t:'hat',c:'event',p:['當',{dd:k},'鍵被按下']});
+const RECV=n=>({t:'hat',c:'event',p:['當收到訊息',{dd:n}]});
+const BCAST=n=>({t:'s',c:'event',p:['廣播訊息',{dd:n}]});
+const T=v=>({rep:{c:'data',p:[v]}});
+const EQ=(v,x)=>({bool:{c:'operators',p:[T(v),'=',{n:x}]}});
+const IF=(cond,inn)=>({t:'c',c:'control',p:['如果',cond,'那麼'],in:inn});
+const TOUCH=n=>({bool:{c:'sensing',p:['碰到',{dd:n},'？']}});
+const WAITU=c=>({t:'s',c:'control',p:['等待直到',c]});
+const GOTO=n=>({t:'s',c:'motion',p:['定位到',{dd:n},'位置']});
+const MOVE=n=>({t:'s',c:'motion',p:['移動',{n:String(n)},'點']});
+const NEXT={t:'s',c:'looks',p:['造型換成下一個']};
+const SETV=(v,x)=>({t:'s',c:'data',p:['變數',{dd:v},'設為',{n:x}]});
+const RESET={t:'s',c:'sensing',p:['計時器重置']};
+const SAY=(m,s)=>({t:'s',c:'looks',p:['說出',{n:m},'持續',{n:String(s)},'秒']});
+const SAYT={t:'s',c:'looks',p:['說出',{rep:{c:'sensing',p:['計時器']}},'持續',{n:'3'},'秒']};
+const SOUND=n=>({t:'s',c:'sound',p:['播放音效',{dd:n}]});
+const STOP={t:'s',c:'control',cap:1,p:['停止',{dd:'全部'}]};
+const run1=(v,a,start)=>[HAT,GOTO(start),SETV(v,a.toUpperCase()),RESET,SAY('輪流按 '+a+'、'+(a==='Z'?'X':'2')+'，跑到終點！',2)];
+const keyS=(v,a,b)=>[KEYHAT(a.toLowerCase()),IF(EQ(v,a),[MOVE(10),NEXT,SETV(v,b)])];
+const run2=(v,a,b,start)=>[HAT,GOTO(start),SETV(v,'不能跑'),SAY('輪流按 '+a+'、'+b+'，跑到終點！',2)];
+const go2=(v,a)=>[RECV('開始'),SETV(v,a),WAITU(TOUCH('終點')),BCAST('比賽結束'),SAY('我贏了！',3)];
+const SCRIPTS={
+  b1:run1('男生要按','Z','男生起點'), bz:keyS('男生要按','Z','X'), bx:keyS('男生要按','X','Z'),
+  b4:[HAT,WAITU(TOUCH('終點')),SAYT,STOP],
+  b1n:run2('男生要按','Z','X','男生起點'), b4n:go2('男生要按','Z'), b5:[RECV('比賽結束'),SETV('男生要按','不能跑')],
+  g1:run2('女生要按','1','2','女生起點'), g1k:keyS('女生要按','1','2'), g2k:keyS('女生要按','2','1'), g4:go2('女生要按','1'), g5:[RECV('比賽結束'),SETV('女生要按','不能跑')],
+  r1:[HAT,SOUND('各就位'),SAY('各就位',2),SOUND('預備'),SAY('預備',2),SOUND('起跑槍聲'),SAY('GO！',0.5),RESET,BCAST('開始')],
+  r2:[RECV('比賽結束'),SAYT,STOP],
+  ch1:[MOVE(15)], ch2:[SAY('大橋加油！',3)]
+};
+document.querySelectorAll('[data-script]').forEach(el=>{el.innerHTML=renderScript(SCRIPTS[el.dataset.script]);});
+
+/* ---------- 角色標示：程式寫在哪個角色身上 ---------- */
+const WHO={b:['男生','#B4532A','files/sports/boy_q.svg'],g:['女生','#C2416F','files/sports/girl_q.svg'],rf:['裁判（吉祥物）','#1F6F9C','files/sports/mascot.png'],
+  bs:['男生起點','#6B7280',''],gs:['女生起點','#6B7280',''],fin:['終點','#3B4252','files/sports/finish.svg'],st:['舞台','#1F6F5C','files/sports/bd_track.png']};
+const IMG={bd:'files/sports/bd_track.png'};
+const thumb=(src)=>src?`<img alt="" src="${src}">`:'';
+document.querySelectorAll('.sprbox[data-spr]').forEach(el=>{const [n,c,src]=WHO[el.dataset.spr];el.style.setProperty('--sc',c);
+  const cnt=el.querySelectorAll('[data-script]').length;
+  el.insertAdjacentHTML('afterbegin',`<div class="sprhead">${thumb(src)}<span>角色：${n}</span><small>${cnt?cnt+' 段程式':'沒有程式'}</small></div>`);});
+document.querySelectorAll('figure[data-who]').forEach(el=>{const [n,c,src]=WHO[el.dataset.who];
+  el.insertAdjacentHTML('afterbegin',`<div class="who" style="--sc:${c}">${thumb(src)}寫在「${n}」身上</div>`);});
+
+/* ---------- 依角色上色：每一步驟的顏色＝要點的角色 ---------- */
+document.querySelectorAll('section.step[data-sp]').forEach(sec=>{const [n,c,src]=WHO[sec.dataset.sp];sec.classList.add('sprsec');sec.style.setProperty('--sc',c);
+  sec.querySelector('.num').style.background=c;
+  const msg=sec.dataset.sp==='st'?`先點右下角的 <b>舞台</b>，這一步做在舞台上`:`先在角色區點 <b>${n}</b>，這一步的程式都寫在它身上`;
+  sec.querySelector('.shead').insertAdjacentHTML('afterend',`<div class="sprban">${thumb(src)}<span>${msg}</span></div>`);});
+document.querySelectorAll('.part[data-sp]').forEach(p=>{p.querySelector('.tag').style.background=WHO[p.dataset.sp][1];});
+
+
+const TX=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-family="Noto Sans TC, sans-serif" ${o}>${s}</text>`;
+const ARW=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>`;
+const FIGS={};
+
+FIGS.turn=()=>{let s=`<svg viewBox="0 0 640 230" role="img" aria-label="輪流按：變數記住現在輪到哪個鍵"><rect width="640" height="230" rx="10" fill="#fff"/>`+ARW('ta','#B4532A');
+  const box=(x,v,on)=>`<rect x="${x}" y="40" width="150" height="64" rx="10" fill="${on?'#FFF3E6':'#F5F5F5'}" stroke="#FF8C1A" stroke-width="2"/>`+TX(x+75,62,'男生要按','text-anchor="middle" font-size="14" fill="#575E75"')+`<rect x="${x+50}" y="70" width="50" height="26" rx="6" fill="#FF8C1A"/>`+TX(x+75,89,v,'text-anchor="middle" font-size="18" font-weight="700" fill="#fff"');
+  s+=box(20,'Z',1)+box(245,'X',1)+box(470,'Z',1);
+  s+=`<path d="M175 72H240" stroke="#B4532A" stroke-width="3" marker-end="url(#ta)"/><path d="M400 72H465" stroke="#B4532A" stroke-width="3" marker-end="url(#ta)"/>`;
+  s+=TX(207,60,'按 z','text-anchor="middle" font-size="14" font-weight="700" fill="#B4532A"')+TX(432,60,'按 x','text-anchor="middle" font-size="14" font-weight="700" fill="#B4532A"');
+  s+=TX(207,128,'前進 10 點','text-anchor="middle" font-size="13" fill="#2C7A4B"')+TX(432,128,'前進 10 點','text-anchor="middle" font-size="13" fill="#2C7A4B"');
+  s+=`<rect x="20" y="150" width="600" height="62" rx="10" fill="#FDECEA"/>`+TX(320,176,'變數現在是 X，又按 z：「如果 男生要按 = Z」不成立 → 不會動','text-anchor="middle" font-size="15" font-weight="700" fill="#B3261E"');
+  s+=TX(320,200,'所以一直按同一個鍵、或按著不放，都跑不動；一定要 z、x 輪流按','text-anchor="middle" font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+
+
+FIGS.bcast=()=>{let s=`<svg viewBox="0 0 640 220" role="img" aria-label="裁判廣播開始"><rect width="640" height="220" rx="10" fill="#fff"/>`+ARW('ba','#C88330');
+  s+=`<image href="${WHO.rf[2]}" x="18" y="40" width="80" height="110"/>`+TX(58,170,'裁判','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<rect x="110" y="72" width="140" height="40" rx="8" fill="#FFBF00"/>`+TX(180,98,'廣播訊息 開始','text-anchor="middle" font-size="14" font-weight="700" fill="#fff"');
+  s+=`<path d="M255 92H350" stroke="#C88330" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ba)"/>`+TX(302,82,'📢 預備…砰！','text-anchor="middle" font-size="12" font-weight="700" fill="#C88330"');
+  [['男生',40,'#B4532A'],['女生',125,'#C2416F']].forEach(([n,y,c])=>{s+=`<rect x="360" y="${y}" width="250" height="52" rx="26" fill="#FFBF00"/>`+TX(485,y+22,'當收到訊息 開始','text-anchor="middle" font-size="14" font-weight="700" fill="#fff"')+TX(485,y+42,n+'：變成可以跑','text-anchor="middle" font-size="12" fill="#fff"');});
+  return s+'</svg>';};
+
+document.querySelectorAll('[data-fig]').forEach(el=>{el.innerHTML=FIGS[el.dataset.fig]();});
+
+(function(){
+  const $=id=>document.getElementById(id);const LESSON=3;
+  const stage=$('stage'),inner=$('inner'),status=$('status');
+  let scale=1;function fit(){scale=stage.clientWidth/480;inner.style.transform=`scale(${scale})`;}new ResizeObserver(fit).observe(stage);fit();
+  const R=(id,imgs,res,size,x,y,key1,key2,label)=>({el:$(id),imgs,res,size,x,y,x0:x,c:0,k1:key1,k2:key2,v:'不能跑',label,bub:$(id+'B'),say:0});
+  const boy=R('boy',['files/sports/boy_q.svg'],1,40,-202,22,'Z','X','男生'),girl=LESSON>=2?R('girl',['files/sports/girl_q.svg'],1,40,-202,-80,'1','2','女生'):null,ref=LESSON>=2?{el:$('ref'),bub:$('refB'),say:0,x:163,y:-140,size:80,img:'files/sports/mascot.png'}:null;
+  const runners=[boy,girl].filter(Boolean);
+  function place(r){const im=r.el;if(!im.naturalWidth)return;const w=im.naturalWidth/r.res*r.size/100,h=im.naturalHeight/r.res*r.size/100;r.w=w;r.h=h;
+    im.style.width=w+'px';im.style.height=h+'px';im.style.left=(r.x+240-w/2)+'px';im.style.top=(180-r.y-h/2)+'px';
+    if(r.bub){const bw=r.bub.offsetWidth||60;r.bub.style.left=Math.min(r.x+240-8,474-bw)+'px';r.bub.style.top=(180-r.y-h/2-40)+'px';r.bub.hidden=!r.say;}}
+  function draw(){runners.forEach(place);if(ref)place(ref);
+    $('vBoy').textContent=boy.v;if(girl)$('vGirl').textContent=girl.v;$('timeV').textContent=(t0?((performance.now()-t0)/1000):0).toFixed(1);}
+  runners.forEach(r=>{r.el.addEventListener('load',()=>place(r));r.el.src=r.imgs[0];});if(ref){ref.res=ref.img.endsWith('.png')?2:1;ref.el.addEventListener('load',draw,{once:true});ref.el.src=ref.img;}
+  let running=false,t0=0,timers=[],tm=null,ended=false;
+  const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  function say(o,msg,ms){o.bub.textContent=msg;o.say=1;draw();if(ms)later(ms,()=>{o.say=0;draw();});}
+  function stopAll(why){running=false;timers.forEach(clearTimeout);timers=[];clearInterval(tm);tm=null;status.innerHTML=`狀態：<b>停止全部</b>（${why}）`;}
+  function step(r,key){if(!running)return;const k=key.toUpperCase();if(k!==r.k1&&k!==r.k2)return;
+    const demo=$('demoIf')&&$('demoIf').checked;
+    if(!demo&&r.v!==k)return;
+    r.x+=10;r.c=(r.c+1)%r.imgs.length;r.el.src=r.imgs[r.c];if(!demo)r.v=(k===r.k1?r.k2:r.k1);draw();check(r);}
+  function check(r){if(ended)return;if(r.x+ (r.w||40)/2 < 196)return;ended=true;
+    if(LESSON===1){say(r,((performance.now()-t0)/1000).toFixed(2),3000);const tt=t0;t0=0;draw();$('timeV').textContent=((performance.now()-tt)/1000).toFixed(1);later(3000,()=>stopAll('男生碰到終點，說出計時器'));running=true;return;}
+    const sec=((performance.now()-t0)/1000).toFixed(2);t0=0;
+    if(!$('demoEnd')||!$('demoEnd').checked)runners.forEach(x=>x.v='不能跑');
+    say(r,'我贏了！',3000);say(ref,sec,3000);draw();$('timeV').textContent=sec;later(3000,()=>stopAll(r.label+' 先碰到終點，廣播「比賽結束」'));}
+  function start(){stopAll('');running=true;ended=false;
+    runners.forEach(r=>{r.x=r.x0;r.c=0;r.el.src=r.imgs[0];r.say=0;});
+    if(LESSON===1){boy.v='Z';t0=performance.now();say(boy,'輪流按 Z、X，跑到終點！',2000);status.innerHTML='狀態：<b>執行中</b>　輪流按 Z、X（手機按下面的按鈕）';}
+    else{const cheat=$('demoFalse')&&$('demoFalse').checked;runners.forEach(r=>{r.v=cheat?r.k1:'不能跑';say(r,'輪流按 '+r.k1+'、'+r.k2+'，跑到終點！',2000);});t0=0;
+      status.innerHTML='狀態：<b>執行中</b>　等裁判喊「GO！」';
+      say(ref,'各就位',2000);later(2000,()=>say(ref,'預備',2000));later(4000,()=>say(ref,'GO！',500));
+      later(4500,()=>{t0=performance.now();runners.forEach(r=>{if(!ended)r.v=r.k1;});status.innerHTML='狀態：<b>執行中</b>　廣播「開始」：男生輪流按 Z、X，女生輪流按 1、2';draw();});}
+    tm=setInterval(draw,100);draw();}
+  const act=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});};
+  act($('flagBtn'),start);act($('stopBtn'),()=>{if(running)stopAll('按了紅色停止');});
+  window.addEventListener('keydown',e=>{if(!running||document.body.classList.contains('present'))return;const k=e.key.toUpperCase();
+    if(e.repeat&&!($('demoIf')&&$('demoIf').checked))return;
+    runners.forEach(r=>{if(k===r.k1||k===r.k2){e.preventDefault();step(r,k);}});});
+  document.querySelectorAll('.keys [data-k]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const k=b.dataset.k;runners.forEach(r=>{if(k===r.k1||k===r.k2)step(r,k);});}));
+  draw();
+})();
+
+/* ---------- 步驟導覽＋投影模式 ---------- */
+(function(){
+  const secs=[...document.querySelectorAll('section.step')],nav=document.getElementById('nav');
+  let g='';
+  secs.forEach((s,i)=>{if(s.dataset.g!==g){g=s.dataset.g;const sp=document.createElement('span');sp.className='sep';sp.textContent=g;nav.appendChild(sp);}
+    const a=document.createElement('a');a.href='#'+s.id;a.innerHTML=`<b>${s.querySelector('.num').textContent}</b>${s.dataset.t}`;if(s.dataset.sp){a.style.borderLeft='6px solid '+WHO[s.dataset.sp][1];}nav.appendChild(a);});
+  const links=[...nav.querySelectorAll('a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',i===j));}})},{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>io.observe(s));
+  let cur=0;const pbar=document.getElementById('pbar'),pc=document.getElementById('pcount');
+  function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,j)=>s.classList.toggle('cur',j===cur));pc.textContent=`${cur+1} / ${secs.length}`;window.scrollTo(0,0);}
+  function enter(){document.body.classList.add('present');pbar.hidden=false;show(cur);}
+  function exit(){document.body.classList.remove('present');pbar.hidden=true;secs[cur].scrollIntoView();}
+  document.getElementById('presentBtn').onclick=enter;
+  document.getElementById('exitP').onclick=exit;
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('present'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);else if(e.key==='Escape')exit();});
+})();
+</script>
+<script src="assets/skills.js"></script>
+<style>.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.jump a:hover{background:var(--accent-soft)}
+#tabCode .sprbox{scroll-margin-top:16px}
+</style>
+<script>
+/* tabcode.js v1.0 · 2026-11-03：第三個分頁「完整程式（查閱）」— 學生隨時查這一節每個角色的完整程式（內容取自「完整程式」步驟） */
+(function(){
+  const bar=document.querySelector('.tabbar');const src=[...document.querySelectorAll('section.step')].find(s=>s.dataset.t==='完整程式');
+  if(!bar||!src)return;
+  const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');btn.dataset.k='code';btn.setAttribute('aria-selected','false');btn.textContent='完整程式（查閱）';
+  bar.insertBefore(btn,bar.children[1]);
+  const box=document.createElement('div');box.id='tabCode';box.hidden=true;
+  const names=[...src.querySelectorAll('.sprbox .sprhead span')].map(s=>s.textContent.replace('角色：',''));
+  box.innerHTML=`<section class="blk" style="padding-block:20px"><div class="shead"><span class="num re">程</span><h2>這一節做完：每個角色的完整程式</h2></div>
+    <p class="goal" style="margin-bottom:10px">卡住了就來這裡查。<b>先在角色區點那個角色</b>，再對照它的程式。點下面的角色名字可以直接跳過去。</p>
+    <div class="jump">${names.map((n,i)=>`<a href="#cbox${i}">${n}</a>`).join('')}</div></section>`;
+  [...src.querySelectorAll('.sprbox')].forEach((b,i)=>{const c=b.cloneNode(true);c.id='cbox'+i;box.appendChild(c);});
+  const warn=src.querySelector('.note.warn');if(warn)box.appendChild(warn.cloneNode(true));
+  const skills=document.getElementById('tabSkills');skills.parentNode.insertBefore(box,skills);
+  const tabs=[...bar.querySelectorAll('button')],P={lesson:document.getElementById('tabLesson'),code:box,skills};
+  function go(k){for(const key in P)P[key].hidden=key!==k;tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.k===k)));window.scrollTo(0,0);}
+  tabs.forEach(t=>t.onclick=()=>go(t.dataset.k));
+  if(location.hash==='#code')go('code');
+})();
+</script>
+</body></html>
