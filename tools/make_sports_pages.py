@@ -1,4 +1,4 @@
-# make_sports_pages.py v1.0 · 2026-12-14
+# make_sports_pages.py v1.1 · 2026-12-14（輪流按改用左腳、右腳圖解）；v1.0 · 2026-12-14
 # 產生「大橋運動會 賽跑」三節教學頁：sports-day.html、sports-day-2.html、sports-day-3.html
 # 版面 CSS、角色分色、步驟導覽／投影模式、技能統整、完整程式分頁都沿用 space-defense.html（從那一頁擷取）。
 # 用法：python3 tools/make_sports_pages.py（在 repo 根目錄執行）
@@ -13,7 +13,7 @@ PBAR = cut('<div class="pbar" id="pbar" hidden>', '<script src="assets/scratch-b
 COLORJS = cut('/* ---------- 角色標示', 'const TX=')
 NAVJS = cut('/* ---------- 步驟導覽', '</script>')
 TAIL = cut('<script src="assets/skills.js"></script>', '</body></html>', incl_b=True)
-VER, DATE = 'v1.0', '2026-12-14'
+VER, DATE = 'v1.1', '2026-12-14'
 CDN = 'https://cdn.assets.scratch.mit.edu/internalapi/asset/{}/get/'
 JAIME = ['d6cc9814f7a6640e4c2b1a4276987dc5.png', '7fb579a98d6db257f1b16109d3c4609a.png', '5883bdefba451aaeac8d77c798d41eb0.png', '4b9d2162e30dbb924840575ed35fddb0.png', '63e56d28cc3e3d9b735e1f1d51248cc0.png']
 AVERY = ['dc6a584704c09a3fbafb9825635a9fd4.svg', '448e54fb14b13d492885fc247e76b7f4.svg', '3a935fe75ac999e22b93d06b3081a271.svg', '8f439476a738251043d488d7a4bc6870.svg']
@@ -60,14 +60,34 @@ document.querySelectorAll('[data-script]').forEach(el=>{el.innerHTML=renderScrip
 
 def fig_turn():
     return r"""
-FIGS.turn=()=>{let s=`<svg viewBox="0 0 640 230" role="img" aria-label="輪流按：變數記住現在輪到哪個鍵"><rect width="640" height="230" rx="10" fill="#fff"/>`+ARW('ta','#B4532A');
-  const box=(x,v,on)=>`<rect x="${x}" y="40" width="150" height="64" rx="10" fill="${on?'#FFF3E6':'#F5F5F5'}" stroke="#FF8C1A" stroke-width="2"/>`+TX(x+75,62,'男生要按','text-anchor="middle" font-size="14" fill="#575E75"')+`<rect x="${x+50}" y="70" width="50" height="26" rx="6" fill="#FF8C1A"/>`+TX(x+75,89,v,'text-anchor="middle" font-size="18" font-weight="700" fill="#fff"');
-  s+=box(20,'Z',1)+box(245,'X',1)+box(470,'Z',1);
-  s+=`<path d="M175 72H240" stroke="#B4532A" stroke-width="3" marker-end="url(#ta)"/><path d="M400 72H465" stroke="#B4532A" stroke-width="3" marker-end="url(#ta)"/>`;
-  s+=TX(207,60,'按 z','text-anchor="middle" font-size="14" font-weight="700" fill="#B4532A"')+TX(432,60,'按 x','text-anchor="middle" font-size="14" font-weight="700" fill="#B4532A"');
-  s+=TX(207,128,'前進 10 點','text-anchor="middle" font-size="13" fill="#2C7A4B"')+TX(432,128,'前進 10 點','text-anchor="middle" font-size="13" fill="#2C7A4B"');
-  s+=`<rect x="20" y="150" width="600" height="62" rx="10" fill="#FDECEA"/>`+TX(320,176,'變數現在是 X，又按 z：「如果 男生要按 = Z」不成立 → 不會動','text-anchor="middle" font-size="15" font-weight="700" fill="#B3261E"');
-  s+=TX(320,200,'所以一直按同一個鍵、或按著不放，都跑不動；一定要 z、x 輪流按','text-anchor="middle" font-size="13" fill="#6B5F55"');
+FIGS.turn=()=>{
+  // 腳印：L＝左腳（藍，按 z）、R＝右腳（橘，按 x）
+  const FOOT=(x,y,side,sc=1,op=1,rot=0)=>{const c=side==='L'?'#4C97FF':'#FF8C1A',m=side==='L'?-1:1;
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${m*sc} ${sc})" opacity="${op}"><ellipse cx="0" cy="8" rx="13" ry="22" fill="${c}"/><ellipse cx="2" cy="34" rx="9" ry="10" fill="${c}"/>`+
+      [[-9,-19,4.2],[-2,-22,4.6],[5,-21,4.2],[10,-17,3.6],[13,-11,3.2]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`).join('')+`</g>`;};
+  const KEY=(x,y,k,c)=>`<rect x="${x}" y="${y}" width="34" height="34" rx="6" fill="#fff" stroke="${c}" stroke-width="3"/>`+TX(x+17,y+24,k,`text-anchor="middle" font-size="18" font-weight="700" fill="${c}"`);
+  const PILL=(x,y,v)=>`<rect x="${x-46}" y="${y}" width="92" height="22" rx="11" fill="#FF8C1A"/>`+TX(x,y+16,'男生要按 '+v,'text-anchor="middle" font-size="12" font-weight="700" fill="#fff"');
+  let s=`<svg viewBox="0 0 660 500" role="img" aria-label="跑步要左腳右腳輪流：z 是左腳、x 是右腳"><rect width="660" height="500" rx="10" fill="#fff"/>`+ARW('ta','#9AA5B5');
+  s+=TX(330,30,'跑步要「左腳、右腳」輪流踏','text-anchor="middle" font-size="20" font-weight="700" fill="#2A231E"');
+  // 按鍵對照
+  s+=FOOT(170,70,'L',.75)+KEY(196,58,'Z','#4C97FF')+TX(240,82,'左腳','font-size="16" font-weight="700" fill="#4C97FF"');
+  s+=FOOT(400,70,'R',.75)+KEY(426,58,'X','#FF8C1A')+TX(470,82,'右腳','font-size="16" font-weight="700" fill="#FF8C1A"');
+  // 正確：跑道上的腳印
+  s+=`<rect x="20" y="112" width="620" height="196" rx="12" fill="#E8F5EC"/>`+TX(36,136,'✅ 輪流踏：左、右、左、右 → 一直往前跑','font-size="15" font-weight="700" fill="#2C7A4B"');
+  s+=`<rect x="40" y="148" width="580" height="104" rx="6" fill="#C96B4B"/><path d="M40 200H620" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>`;
+  const seq=[['L','z','X'],['R','x','Z'],['L','z','X'],['R','x','Z']];
+  seq.forEach(([f,k,next],i)=>{const x=105+i*125,y=f==='L'?172:208;s+=FOOT(x,y,f,.8,1,90);
+    s+=TX(x,272,'按 '+k+(f==='L'?'（左腳）':'（右腳）'),`text-anchor="middle" font-size="14" font-weight="700" fill="${f==='L'?'#4C97FF':'#FF8C1A'}"`)+PILL(x,278,next);});
+  s+=`<path d="M590 200h22" stroke="#fff" stroke-width="3" marker-end="url(#ta)"/>`+TX(600,186,'🏁','text-anchor="middle" font-size="18"');
+  // 錯誤：同一隻腳踏兩次
+  s+=`<rect x="20" y="322" width="620" height="160" rx="12" fill="#FDECEA"/>`+TX(36,346,'❌ 一直按 z ＝ 左腳踏了又踏？跑不動！','font-size="15" font-weight="700" fill="#B3261E"');
+  s+=FOOT(90,401,'L',.7,1,90)+FOOT(150,401,'L',.7,.45,90);
+  s+=`<path d="M132 378l36 46M168 378l-36 46" stroke="#E5323E" stroke-width="5" stroke-linecap="round"/>`;
+  s+=TX(90,446,'按 z','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"')+TX(150,446,'又按 z','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"');
+  s+=TX(210,382,'踏完左腳，變數已經變成','font-size="14" fill="#2A231E"')+PILL(420,367,'X');
+  s+=TX(210,410,'「如果 男生要按 ＝ Z」不成立 → 不會動','font-size="14" font-weight="700" fill="#B3261E"');
+  s+=TX(210,436,'按著不放也一樣：一定要換右腳（按 x）才會再往前。','font-size="13" fill="#6B5F55"');
+  s+=TX(210,460,'變數「男生要按」就是在記：下一步該哪一隻腳。','font-size="13" fill="#6B5F55"');
   return s+'</svg>';};
 """
 
@@ -266,9 +286,9 @@ L1 = dict(
            fig('b1', 'b', '男生 ①：回起點、要先按 Z、計時器歸零'))
     + part('b', '男生', '輪流按 Z、X 才會跑')
     + step(2, 's2', 'b', '按 z', '男生', '按 z：輪到 Z 才前進', 10, '學過的積木',
-           ol('拖 <b>當（z）鍵被按下</b>（下拉選單選 <b>z</b>）。', '接 <b>如果 ◇ 那麼</b>，六角形放 <b>（男生要按）＝（Z）</b>。', '如果裡面放：<b>移動 10 點</b>、<b>造型換成下一個</b>（腳會動）、<b>變數 男生要按 設為 X</b>。')
-           + note('check', '為什麼要設為 X？', '按完 z 就「換人」：下一次要按 x 才會動。這樣<b>一直按 z、按著不放都沒用</b>，一定要輪流按。'),
-           fig('bz', 'b', '男生 ②：按 z') + '<figure><div data-fig="turn"></div><figcaption>變數「男生要按」記住現在輪到哪個鍵</figcaption></figure>')
+           ol('想像 <b>z 是左腳</b>、<b>x 是右腳</b>：跑步要左、右輪流踏。', '拖 <b>當（z）鍵被按下</b>（下拉選單選 <b>z</b>）＝ 踏左腳。', '接 <b>如果 ◇ 那麼</b>，六角形放 <b>（男生要按）＝（Z）</b>：現在輪到左腳嗎？', '如果裡面放：<b>移動 10 點</b>（往前一步）、<b>造型換成下一個</b>（腳會動）、<b>變數 男生要按 設為 X</b>（下一步換右腳）。')
+           + note('check', '為什麼要設為 X？', '左腳踏完，下一步一定是右腳。變數「男生要按」就是在記<b>下一步該哪一隻腳</b>；所以<b>一直按 z、按著不放都跑不動</b>，一定要 z、x 輪流按。'),
+           fig('bz', 'b', '男生 ②：按 z') + '<figure><div data-fig="turn"></div><figcaption>z＝左腳、x＝右腳：變數「男生要按」記住下一步該哪一隻腳</figcaption></figure>')
     + step(3, 's3', 'b', '按 x', '男生', '按 x：複製再改', 5, '學過的操作',
            ol('在步驟 2 的程式上按右鍵 → <b>複製</b>，放在旁邊。', '改三個地方：鍵改成 <b>x</b>、<b>＝ X</b>、最後 <b>設為 Z</b>。', '按綠旗試試：Z、X、Z、X…男生會一直往前跑！')
            + note('warn', '大寫還是小寫？', '變數裡打大寫 Z、X 比較清楚；Scratch 比對「＝」時大小寫都算一樣。'),
