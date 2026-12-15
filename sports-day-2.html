@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
-<!-- 大橋運動會 賽跑 第2節 教學步驟 v1.5 · 2026-12-15 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
+<!-- 大橋運動會 賽跑 第2節 教學步驟 v2.0 · 2026-12-15 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
 <title>運動會賽跑 第2節</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -237,10 +237,10 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
 <header class="top">
   <div>
     <div class="eyebrow">SCRATCH 3 · 資訊課 · 四年級 · 大橋運動會系列</div>
-    <h1>運動會賽跑 第2節<small>兩人賽跑＋裁判</small></h1>
-    <p class="credit">女生加入比賽，裁判喊「各就位、預備、GO！」之後才能跑；先碰到終點的人說「我贏了！」，裁判說出秒數。</p>
+    <h1>運動會賽跑 第2節<small>終點計時＋女生加入</small></h1>
+    <p class="credit">男生碰到終點會說出跑了幾秒；女生也加入：男生按 Z、X，女生按 1、2，兩個人一起比賽，先到終點的人說出秒數！</p>
     <p class="credit">原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</p>
-    <nav class="series" aria-label="運動會賽跑各節"><a href="sports-day.html" class="">第1節 男生跑起來</a><a href="sports-day-2.html" class="on">第2節 兩人賽跑＋裁判</a><a href="sports-day-3.html" class="">第3節 換成大橋運動會角色</a><a href="ilc-upload.html" class="ilcpill">⬆ 上傳宜蘭 Scratch</a></nav>
+    <nav class="series" aria-label="運動會賽跑各節"><a href="sports-day.html" class="">第1節 男生跑起來</a><a href="sports-day-2.html" class="on">第2節 終點計時＋女生加入</a><a href="sports-day-3.html" class="">第3節 裁判發令</a><a href="sports-day-4.html" class="">第4節 換成大橋運動會角色</a><a href="ilc-upload.html" class="ilcpill">⬆ 上傳宜蘭 Scratch</a></nav>
   </div>
   <div class="meta">
     <span class="chip">建議 1 節課</span>
@@ -255,71 +255,61 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
     <div class="stagebar">
       <span class="ib" id="flagBtn" title="綠旗：開始" role="button" tabindex="0" aria-label="綠旗開始"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 22V3" stroke="#45993D" stroke-width="2.4" stroke-linecap="round"/><path d="M6 4c4-3 7 3 12 0v10c-5 3-8-3-12 0z" fill="#4CBF56" stroke="#45993D" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
       <span class="ib" id="stopBtn" title="停止" role="button" tabindex="0" aria-label="停止"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 2h10l5 5v10l-5 5H7l-5-5V7z" fill="#EC5959"/></svg></span>
-      <span>按綠旗：等裁判喊 GO！男生按 Z、X，女生按 1、2（手機按下面的按鈕）</span>
+      <span>按綠旗：男生輪流按 Z、X，女生輪流按 1、2（手機按下面的按鈕）</span>
     </div>
     <div class="stage" id="stage"><div class="inner" id="inner">
       <img class="bd" alt="" src="files/sports/bd_track.png">
       <img class="sp" alt="終點" src="files/sports/finish.svg" style="left:436.2px;top:134.3px;width:5.6px;height:218.39999999999998px">
-      <img class="sp" id="girl" alt="女生"><div class="bub" id="girlB" hidden></div><img class="sp" id="boy" alt="男生"><div class="bub" id="boyB" hidden></div><img class="sp" id="ref" alt="裁判"><div class="bub" id="refB" hidden></div>
+      <img class="sp" id="girl" alt="女生"><div class="bub" id="girlB" hidden></div><img class="sp" id="boy" alt="男生"><div class="bub" id="boyB" hidden></div>
       <div class="mon">男生要按 <b id="vBoy">不能跑</b></div><div class="mon" style="top:30px">女生要按 <b id="vGirl">不能跑</b></div><div class="mon" style="top:55px">計時器 <b id="timeV">0.0</b></div>
     </div></div>
     <div class="keys"><button class="btn" type="button" data-k="Z">Z</button><button class="btn" type="button" data-k="X">X</button><button class="btn solid" type="button" data-k="1">1</button><button class="btn solid" type="button" data-k="2">2</button></div>
     <div class="status" id="status">狀態：<b>還沒開始</b>（按綠旗）</div>
-    <div class="ctl"><label for="demoFalse">示範</label><span><input id="demoFalse" type="checkbox"> 拿掉綠旗時的 <b>男生要按 設為 不能跑</b>，裁判還沒喊 GO 就按按看（偷跑！）</span></div>
+    <div class="ctl"><label for="demoIf">示範</label><span><input id="demoIf" type="checkbox"> 拿掉 <b>如果 女生要按 = 1</b>，按住同一個鍵不放看看（作弊！）</span></div>
   </div>
   <div class="goals">
     <h2>這一節學生會學到</h2>
-    <ol><li>用 <span class="cat c-event">廣播訊息（開始）</span> 當發令槍：裁判喊 GO，男生女生<b>收到訊息</b>才可以跑。</li><li>變數設為 <b>不能跑</b>：還沒開始、比賽結束後，按鍵都沒有用（不能偷跑）。</li><li>先碰到終點的人 <b>廣播 比賽結束</b>，裁判說出秒數、停止全部。</li><li>把程式<b>拖到另一個角色身上</b>複製，再改按鍵和變數。</li></ol>
-    <div class="time"><div class="timeline"><span class="mono">4 分</span><span>開學生檔、看懂第 1 節的程式</span><span>步驟 0–1</span><span class="mono">8 分</span><span>裁判：各就位、預備、GO、廣播開始</span><span>步驟 2</span><span class="mono">12 分</span><span>男生：不能偷跑、收到開始才跑、比賽結束</span><span>步驟 3–6</span><span class="mono">8 分</span><span>女生：拖曳複製男生的程式再改</span><span>步驟 7</span><span class="mono">8 分</span><span>對答案、除錯、存檔</span><span>步驟 8–11</span></div>
-      <p style="font-size:14px;color:var(--muted);margin-top:8px">這一節<b>沒有新積木</b>：廣播、當收到訊息、等待直到都在太空保衛戰學過。每個步驟的顏色＝要點的角色。</p>
+    <ol><li>用 <span class="cat c-control">等待直到 ◇</span>＋<span class="cat c-sensing">碰到（終點）？</span>：一直等，等到碰到終點。</li><li>用 <span class="cat c-sensing">計時器重置</span> 和 <span class="cat c-sensing">計時器</span> 記錄跑了幾秒。</li><li>把程式<b>拖到另一個角色身上</b>複製，再改按鍵和變數。</li><li>女生的起跑位置：<b>x 一樣、y 不同</b>。</li></ol>
+    <div class="time"><div class="timeline"><span class="mono">4 分</span><span>開學生檔、看懂第 1 節的程式</span><span>步驟 0–1</span><span class="mono">5 分</span><span>① 加上計時器重置</span><span>步驟 2</span><span class="mono">10 分</span><span>④ 碰到終點說出秒數</span><span>步驟 3</span><span class="mono">14 分</span><span>女生：拖曳複製再改</span><span>步驟 4</span><span class="mono">7 分</span><span>對答案、除錯、挑戰、存檔</span><span>步驟 5–8</span></div>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">這一節<b>沒有新積木</b>：等待直到、碰到、計時器都學過。每個步驟的顏色＝要點的角色。</p>
     </div>
   </div>
 </div>
 <nav class="steps" id="nav"></nav>
 <section class="step quick" id="s0" data-t="開學生檔" data-g="開始">
   <div class="shead"><span class="num">0</span><h2>打開老師給的學生檔</h2><span class="chip">2 分鐘</span><span class="chip old">學過</span></div>
-  <p class="goal">開啟 <b>scratch.mit.edu</b> → <span class="ui">創造</span> → <span class="ui">檔案</span> → <span class="ui">從你的電腦挑選</span>，選 <b class="mono">運動會賽跑_第2節_學生檔.sb3</b>。這是第 1 節做完的檔案，再加上 <b>女生</b>、<b>裁判</b> 2 個角色（還沒有程式）；變數 <b>女生要按</b> 老師已經建立好了。裁判身上有老師錄的「各就位」「預備」「起跑槍聲」音效。</p>
+  <p class="goal">開啟 <b>scratch.mit.edu</b> → <span class="ui">創造</span> → <span class="ui">檔案</span> → <span class="ui">從你的電腦挑選</span>，選 <b class="mono">運動會賽跑_第2節_學生檔.sb3</b>。這是第 1 節做完的檔案，再加上 <b>女生</b>（4 個走路造型，還沒有程式）；變數 <b>女生要按</b> 老師已經建立好了。</p>
   <div class="note warn"><b class="h">要用網頁版 Scratch 開</b>角色的圖是 Scratch 角色庫的，用網頁版打開時才會自動載入。</div>
 </section><section class="step quick" id="s1" data-t="看懂第1節" data-g="開始">
   <div class="shead"><span class="num">1</span><h2>看懂已經寫好的程式</h2><span class="chip">2 分鐘</span><span class="chip old">第 1 節做的</span></div>
-  <p class="goal">按綠旗：男生可以自己跑，但女生、裁判還不會動。這一節要把男生的程式<b>改成比賽版</b>，再複製給女生。</p>
+  <p class="goal">按綠旗，輪流按 z、x：男生會跑，但<b>跑過終點也不會停</b>。這一節要讓他碰到終點就說出秒數，再讓女生加入。</p>
+  <div class="sprbox" data-spr="b"><div class="sprbody"><figure class="blocks"><div data-script="b1a"></div><figcaption>男生 ①</figcaption></figure><figure class="blocks"><div data-script="bz"></div><figcaption>男生 ②</figcaption></figure><figure class="blocks"><div data-script="bx"></div><figcaption>男生 ③</figcaption></figure></div></div>
+</section><div class="part" data-sp="b"><span class="tag">男生</span><h2>計時：從起跑開始算</h2></div><section class="step" id="s2" data-sp="b" data-t="計時器歸零" data-g="男生">
+  <div class="shead"><span class="num">2</span><h2>男生 ①：加上「計時器重置」</h2><span class="chip">5 分鐘</span><span class="chip old">學過的積木</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>點 <b>男生</b>，找到程式 ①。</span></li><li><span>在 <b>變數 男生要按 設為 Z</b> 下面，插入 <b>計時器重置</b>（偵測類）：碼錶歸零，從 0 秒開始算。</span></li></ol><div class="note check"><b class="h">✔ 試試看</b>按綠旗，看舞台左上角：勾選偵測類「計時器」前面的方框，會看到秒數從 0 開始跑。</div></div><div class="fig"><figure class="blocks" data-who="b"><div data-script="b1"></div><figcaption>男生 ①：加上計時器重置</figcaption></figure></div></div>
+</section><div class="part" data-sp="b"><span class="tag">男生</span><h2>④ 跑到終點</h2></div><section class="step" id="s3" data-sp="b" data-t="終點" data-g="男生">
+  <div class="shead"><span class="num">3</span><h2>男生 ④：碰到終點，說出跑了幾秒</h2><span class="chip">10 分鐘</span><span class="chip old">學過的積木</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>再拖一個 <b>當綠旗被點擊</b>（男生身上可以有好幾個綠旗程式，會同時開始）。</span></li><li><span>接 <b>等待直到 ◇</b>，六角形放 <b>碰到（終點）？</b>：一直等，等到男生碰到黑色終點線。</span></li><li><span>接 <b>說出（ ）持續 3 秒</b>，把橢圓形的 <b>計時器</b> 拖進白色格子（看右邊的圖）。</span></li><li><span>最後接 <b>停止全部</b>：比賽結束。</span></li></ol><div class="note check"><b class="h">✔ 試試看</b>按綠旗，輪流按 z、x 跑到終點 → 男生說出秒數（例如 8.53），然後全部停止。再按綠旗可以重跑一次！</div></div><div class="fig"><figure class="blocks" data-who="b"><div data-script="b4"></div><figcaption>男生 ④：碰到終點，說出跑了幾秒</figcaption></figure><figure><div data-fig="timer"></div><figcaption>把「計時器」放進「說出」的白色格子</figcaption></figure></div></div>
+</section><div class="part" data-sp="g"><span class="tag">女生</span><h2>女生加入：複製男生的程式</h2></div><section class="step" id="s4" data-sp="g" data-t="女生" data-g="女生">
+  <div class="shead"><span class="num">4</span><h2>女生：拖曳複製男生的 4 段程式，再改</h2><span class="chip">14 分鐘</span><span class="chip old">新的操作</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>點 <b>男生</b>，把每一段程式<b>拖到下面角色區的「女生」身上</b>放開（女生會晃一下＝複製成功）。4 段都拖。</span></li><li><span>點 <b>女生</b>，程式疊在一起的話按右鍵 <span class="ui">整理積木</span>。</span></li><li><span>女生 ①：定位到的 <b>y 改成 -80</b>（x 一樣 -202）；變數選 <b>女生要按</b>，設為 <b>1</b>。</span></li><li><span>女生 ②③：按鍵 z → <b>1</b>、x → <b>2</b>；變數都選 <b>女生要按</b>；Z → <b>1</b>、X → <b>2</b>。</span></li><li><span>女生 ④：<b>不用改</b>（終點、計時器都一樣）。</span></li></ol><div class="note warn"><b class="h">最容易錯</b>變數下拉選單要改成 <b>女生要按</b>！沒改的話，女生按 1、2 會去改男生的變數，兩個人都跑不動。</div><div class="note check"><b class="h">✔ 試試看</b>按綠旗，兩個人一起：男生按 z、x，女生按 1、2。<b>先碰到終點的人</b>會說出秒數，然後全部停止。</div></div><div class="fig"><figure><div data-fig="xy"></div><figcaption>x 一樣、y 不同：女生 y 是 -80</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g1a"></div><figcaption>女生 ①</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g1k"></div><figcaption>女生 ②：按 1</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g2k"></div><figcaption>女生 ③：按 2</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g4a"></div><figcaption>女生 ④（跟男生一樣）</figcaption></figure></div></div>
+</section><div class="part"><span class="tag">整合</span><h2>對答案、除錯、挑戰、存檔</h2></div><section class="step" id="s5" data-t="完整程式" data-g="收尾">
+  <div class="shead"><span class="num">5</span><h2>每個角色的完整程式</h2><span class="chip">3 分鐘</span></div>
+  <p class="goal">男生 4 段、女生 4 段。終點不用寫程式。</p>
   <div class="sprbox" data-spr="b"><div class="sprbody"><figure class="blocks"><div data-script="b1"></div><figcaption>男生 ①</figcaption></figure><figure class="blocks"><div data-script="bz"></div><figcaption>男生 ②</figcaption></figure><figure class="blocks"><div data-script="bx"></div><figcaption>男生 ③</figcaption></figure><figure class="blocks"><div data-script="b4"></div><figcaption>男生 ④</figcaption></figure></div></div>
-</section><div class="part" data-sp="rf"><span class="tag">裁判</span><h2>發令：各就位、預備、GO</h2></div><section class="step" id="s2" data-sp="rf" data-t="裁判發令" data-g="裁判">
-  <div class="shead"><span class="num">2</span><h2>裁判喊 GO，廣播「開始」</h2><span class="chip">8 分鐘</span><span class="chip old">學過的積木</span></div>
-  <div class="cols"><div class="how stack"><ol><li><span>點 <b>裁判</b>，拖 <b>當綠旗被點擊</b>。</span></li><li><span>接 <b>播放音效 各就位</b>、<b>說出 各就位 持續 2 秒</b>；再一組 <b>預備</b>。</span></li><li><span>接 <b>播放音效 起跑槍聲</b>、<b>說出 GO！ 持續 0.5 秒</b>。</span></li><li><span>接 <b>計時器重置</b>（從開跑那一刻開始算）。</span></li><li><span>接 <b>廣播訊息</b>，下拉選 <span class="ui">新的訊息</span>，打 <b>開始</b>。</span></li></ol></div><div class="fig"><figure class="blocks" data-who="rf"><div data-script="r1"></div><figcaption>裁判 ①：各就位、預備、GO，廣播開始</figcaption></figure><figure><div data-fig="bcast"></div><figcaption>廣播就像發令槍：一喊，有在聽「當收到訊息 開始」的角色都開始</figcaption></figure></div></div>
-</section><div class="part" data-sp="b"><span class="tag">男生</span><h2>改成比賽版</h2></div><section class="step" id="s3" data-sp="b" data-t="不能偷跑" data-g="男生">
-  <div class="shead"><span class="num">3</span><h2>男生 ①：一開始「不能跑」</h2><span class="chip">3 分鐘</span><span class="chip old">改學過的程式</span></div>
-  <div class="cols"><div class="how stack"><ol><li><span>在男生 ① 把 <b>男生要按 設為 Z</b> 改成 <b>設為 不能跑</b>。</span></li><li><span>把 <b>計時器重置</b> 拖回左邊積木區丟掉（裁判已經負責了）。</span></li></ol><div class="note check"><b class="h">為什麼要設為 不能跑？</b>男生要按 不是 Z 也不是 X，按 z、x 的「如果」都不成立 → <b>裁判喊 GO 之前怎麼按都不會動</b>。</div></div><div class="fig"><figure class="blocks" data-who="b"><div data-script="b1n"></div><figcaption>男生 ①：改成 不能跑</figcaption></figure></div></div>
-</section><section class="step" id="s4" data-sp="b" data-t="收到開始" data-g="男生">
-  <div class="shead"><span class="num">4</span><h2>男生 ④：收到「開始」才可以跑</h2><span class="chip">5 分鐘</span><span class="chip old">改學過的程式</span></div>
-  <div class="cols"><div class="how stack"><ol><li><span>把男生 ④ 的 <b>當綠旗被點擊</b> 換成 <b>當收到訊息 開始</b>。</span></li><li><span>下面先接 <b>變數 男生要按 設為 Z</b>（現在可以跑了）。</span></li><li><span><b>等待直到 碰到終點</b> 後面：拿掉「說出 計時器」和「停止全部」，改接 <b>廣播訊息 比賽結束</b>（新的訊息）、<b>說出 我贏了！ 持續 3 秒</b>。</span></li></ol></div><div class="fig"><figure class="blocks" data-who="b"><div data-script="b4n"></div><figcaption>男生 ④：收到開始才跑，先到終點就廣播比賽結束</figcaption></figure></div></div>
-</section><section class="step" id="s5" data-sp="b" data-t="比賽結束" data-g="男生">
-  <div class="shead"><span class="num">5</span><h2>男生 ⑤：比賽結束就不能再跑</h2><span class="chip">2 分鐘</span><span class="chip old">學過的積木</span></div>
-  <div class="cols"><div class="how stack"><ol><li><span>拖 <b>當收到訊息 比賽結束</b>。</span></li><li><span>接 <b>變數 男生要按 設為 不能跑</b>。</span></li></ol></div><div class="fig"><figure class="blocks" data-who="b"><div data-script="b5"></div><figcaption>男生 ⑤：比賽結束，按鍵沒用了</figcaption></figure></div></div>
-</section><div class="part" data-sp="rf"><span class="tag">裁判</span><h2>說出成績</h2></div><section class="step" id="s6" data-sp="rf" data-t="裁判報秒數" data-g="裁判">
-  <div class="shead"><span class="num">6</span><h2>裁判 ②：收到「比賽結束」說出秒數</h2><span class="chip">2 分鐘</span><span class="chip old">學過的積木</span></div>
-  <div class="cols"><div class="how stack"><ol><li><span>點 <b>裁判</b>，拖 <b>當收到訊息 比賽結束</b>。</span></li><li><span>接 <b>說出（計時器）持續 3 秒</b>，最後接 <b>停止全部</b>。</span></li></ol></div><div class="fig"><figure class="blocks" data-who="rf"><div data-script="r2"></div><figcaption>裁判 ②：說出秒數、停止全部</figcaption></figure></div></div>
-</section><div class="part" data-sp="g"><span class="tag">女生</span><h2>複製男生的程式</h2></div><section class="step" id="s7" data-sp="g" data-t="女生" data-g="女生">
-  <div class="shead"><span class="num">7</span><h2>女生：拖曳複製男生的 5 段程式，再改</h2><span class="chip">8 分鐘</span><span class="chip old">新的操作</span></div>
-  <div class="cols"><div class="how stack"><ol><li><span>點 <b>男生</b>，把每一段程式<b>拖到下面角色區的「女生」身上</b>放開（女生會晃一下＝複製成功）。5 段都拖。</span></li><li><span>點 <b>女生</b>，程式疊在一起的話按右鍵 <span class="ui">整理積木</span>。</span></li><li><span>改：定位到的 <b>y 改成 -80</b>（x 一樣是 -202：同一條起跑線，只有上下不同）；變數全部換成 <b>女生要按</b>；按鍵 z → <b>1</b>、x → <b>2</b>；Z → <b>1</b>、X → <b>2</b>。</span></li></ol><div class="note warn"><b class="h">最容易錯</b>變數下拉選單要改成 <b>女生要按</b>！沒改的話，女生按 1、2 會去改男生的變數，兩個人都跑不動。</div></div><div class="fig"><figure class="blocks" data-who="g"><div data-script="g1"></div><figcaption>女生 ①</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g1k"></div><figcaption>女生 ②：按 1</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g2k"></div><figcaption>女生 ③：按 2</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g4"></div><figcaption>女生 ④</figcaption></figure><figure class="blocks" data-who="g"><div data-script="g5"></div><figcaption>女生 ⑤</figcaption></figure></div></div>
-</section><div class="part"><span class="tag">整合</span><h2>對答案、除錯、挑戰、存檔</h2></div><section class="step" id="s8" data-t="完整程式" data-g="收尾">
-  <div class="shead"><span class="num">8</span><h2>每個角色的完整程式</h2><span class="chip">3 分鐘</span></div>
-  <p class="goal">男生 5 段、女生 5 段、裁判 2 段。終點不用寫程式。</p>
-  <div class="sprbox" data-spr="b"><div class="sprbody"><figure class="blocks"><div data-script="b1n"></div><figcaption>男生 ①</figcaption></figure><figure class="blocks"><div data-script="bz"></div><figcaption>男生 ②</figcaption></figure><figure class="blocks"><div data-script="bx"></div><figcaption>男生 ③</figcaption></figure><figure class="blocks"><div data-script="b4n"></div><figcaption>男生 ④</figcaption></figure><figure class="blocks"><div data-script="b5"></div><figcaption>男生 ⑤</figcaption></figure></div></div>
-  <div class="sprbox" data-spr="g"><div class="sprbody"><figure class="blocks"><div data-script="g1"></div><figcaption>女生 ①</figcaption></figure><figure class="blocks"><div data-script="g1k"></div><figcaption>女生 ②</figcaption></figure><figure class="blocks"><div data-script="g2k"></div><figcaption>女生 ③</figcaption></figure><figure class="blocks"><div data-script="g4"></div><figcaption>女生 ④</figcaption></figure><figure class="blocks"><div data-script="g5"></div><figcaption>女生 ⑤</figcaption></figure></div></div>
-  <div class="sprbox" data-spr="rf"><div class="sprbody"><figure class="blocks"><div data-script="r1"></div><figcaption>裁判 ①</figcaption></figure><figure class="blocks"><div data-script="r2"></div><figcaption>裁判 ②</figcaption></figure></div></div>
+  <div class="sprbox" data-spr="g"><div class="sprbody"><figure class="blocks"><div data-script="g1a"></div><figcaption>女生 ①</figcaption></figure><figure class="blocks"><div data-script="g1k"></div><figcaption>女生 ②</figcaption></figure><figure class="blocks"><div data-script="g2k"></div><figcaption>女生 ③</figcaption></figure><figure class="blocks"><div data-script="g4a"></div><figcaption>女生 ④</figcaption></figure></div></div>
 </section>
-<section class="step" id="s9" data-t="除錯" data-g="收尾">
-  <div class="shead"><span class="num">9</span><h2>測試與除錯</h2><span class="chip">3 分鐘</span></div>
-  <table class="debug"><tr><th>發生什麼事</th><th>可能原因</th><th>怎麼修</th></tr><tr><td>裁判還沒喊 GO 就能跑</td><td>男生 ① 還是設為 Z</td><td>改成 設為 不能跑</td></tr><tr><td>GO 了還是不能跑</td><td>④ 的帽子不是「當收到訊息 開始」，或沒有設為 Z</td><td>換帽子、加 設為 Z</td></tr><tr><td>女生按 1、2 不會動</td><td>女生的變數還是「男生要按」</td><td>下拉選單全改成 女生要按</td></tr><tr><td>女生開始時跑到男生那一道</td><td>定位到的 y 還是 22</td><td>y 改成 -80（x 不用改）</td></tr><tr><td>有人到終點了，另一個還能跑</td><td>沒有 ⑤ 收到比賽結束 → 不能跑</td><td>加上 ⑤</td></tr><tr><td>裁判沒說秒數</td><td>廣播的名字打錯（比賽結束）</td><td>下拉選單選同一個訊息</td></tr></table>
-  <p style="margin-top:8px">☐ GO 之前按鍵不會動　☐ 男生、女生各自輪流按會跑　☐ 先到的人說我贏了　☐ 裁判說出秒數後停止</p>
+<section class="step" id="s6" data-t="除錯" data-g="收尾">
+  <div class="shead"><span class="num">6</span><h2>測試與除錯</h2><span class="chip">2 分鐘</span></div>
+  <table class="debug"><tr><th>發生什麼事</th><th>可能原因</th><th>怎麼修</th></tr><tr><td>碰到終點沒停</td><td>等待直到 選成別的角色</td><td>選 終點</td></tr><tr><td>說出的秒數一直很大</td><td>沒有「計時器重置」</td><td>① 加上 計時器重置</td></tr><tr><td>女生按 1、2 不會動</td><td>女生的變數還是「男生要按」，或設為 Z</td><td>下拉選 女生要按，設為 1</td></tr><tr><td>女生開始時跑到男生那一道</td><td>定位到的 y 還是 22</td><td>y 改成 -80（x 不用改）</td></tr><tr><td>按 1 女生不動、按 z 女生動</td><td>女生的鍵沒改</td><td>z → 1、x → 2</td></tr></table>
+  <p style="margin-top:8px">☐ 碰到終點說出秒數　☐ 女生站在下面那一道　☐ 女生按 1、2 會跑　☐ 先到的人說出秒數後停止</p>
 </section>
-<section class="step" id="s10" data-t="挑戰" data-g="收尾">
-  <div class="shead"><span class="num">10</span><h2>挑戰任務</h2><span class="chip">做完的同學</span></div>
-  <div class="cols"><div class="how stack"><ol><li><span>裁判 ② 前面加 <b>說出 大橋加油！持續 3 秒</b>。</span></li><li><span>女生改成按 <b>9、0</b>：要改哪幾個地方？</span></li><li><span>跟同學兩人一台電腦比賽！</span></li></ol></div><div class="fig"><figure class="blocks"><div data-script="ch2"></div><figcaption>挑戰 1</figcaption></figure></div></div>
+<section class="step" id="s7" data-t="挑戰" data-g="收尾">
+  <div class="shead"><span class="num">7</span><h2>挑戰任務</h2><span class="chip">做完的同學</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>女生改成按 <b>9、0</b>：要改哪幾個地方？</span></li><li><span>跟同學兩人一台電腦比賽，誰的秒數最少？</span></li></ol></div><div class="fig"></div></div>
 </section>
 <section class="step quick" id="sSave" data-t="存檔" data-g="收尾">
-  <div class="shead"><span class="num">11</span><h2>存檔</h2><span class="chip">2 分鐘</span><span class="chip old">學過</span></div>
+  <div class="shead"><span class="num">8</span><h2>存檔</h2><span class="chip">2 分鐘</span><span class="chip old">學過</span></div>
   <p class="goal"><span class="ui">檔案</span> → <span class="ui">下載到你的電腦</span>，檔名 <b class="mono">運動會賽跑_座號姓名.sb3</b>。<b>下一節會接著用這個檔案</b>，一定要存好。</p>
 </section>
 </div>
@@ -349,7 +339,7 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
 </div>
 
 
-<footer><span>運動會賽跑 第2節：兩人賽跑＋裁判 教學步驟 · v1.5 · 2026-12-15</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
+<footer><span>運動會賽跑 第2節：終點計時＋女生加入 教學步驟 · v2.0 · 2026-12-15</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
 </div>
 <div class="pbar" id="pbar" hidden>
   <button class="btn" id="prev" type="button">← 上一步</button>
@@ -391,6 +381,8 @@ const SCRIPTS={
   g1:run2('女生要按','1','2',[-202,-80]), g1k:keyS('女生要按','1','2'), g2k:keyS('女生要按','2','1'), g4:go2('女生要按','1'), g5:[RECV('比賽結束'),SETV('女生要按','不能跑')],
   r1:[HAT,SOUND('各就位'),SAY('各就位',2),SOUND('預備'),SAY('預備',2),SOUND('起跑槍聲'),SAY('GO！',0.5),RESET,BCAST('開始')],
   r2:[RECV('比賽結束'),SAYT,STOP],
+  b1a:[HAT,GOTOXY(-202,22),SETV('男生要按','Z'),SAY('輪流按 Z、X，跑到終點！',2)],
+  g1a:run1('女生要按','1',[-202,-80]), g4a:[HAT,WAITU(TOUCH('終點')),SAYT,STOP],
   ch1:[MOVE(15)], ch2:[SAY('大橋加油！',3)]
 };
 document.querySelectorAll('[data-script]').forEach(el=>{el.innerHTML=renderScript(SCRIPTS[el.dataset.script]);});
@@ -416,7 +408,7 @@ document.querySelectorAll('.part[data-sp]').forEach(p=>{p.querySelector('.tag').
 
 const TX=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-family="Noto Sans TC, sans-serif" ${o}>${s}</text>`;
 const ARW=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>`;
-const FIGS={};
+const LN=2;const FIGS={};
 
 FIGS.turn=()=>{
   // 腳印：L＝左腳（藍，按 z）、R＝右腳（橘，按 x）
@@ -456,11 +448,11 @@ FIGS.map1=()=>{let s=`<svg viewBox="0 0 660 300" role="img" aria-label="遊戲�
   s+=`<image href="${WHO.b[2]}" x="62" y="70" width="56" height="90"/>`;
   s+=`<path d="M130 120H560" stroke="#FFE08A" stroke-width="4" marker-end="url(#ma)"/>`;
   const C=(n,x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}"/>`+TX(x,y+5,n,'text-anchor="middle" font-size="15" font-weight="700" fill="#fff"')+TX(x+20,y+5,t,'font-size="14" font-weight="700" fill="#2A231E"');
-  s+=C('①',60,30,'綠旗：定位到起跑位置、計時器歸零','#B4532A');
+  s+=C('①',60,30,LN===1?'綠旗：回到起跑位置':'綠旗：回到起跑位置、計時器歸零','#B4532A');
   s+=C('②',250,230,'按 z（左腳）往前一步','#4C97FF');
   s+=C('③',250,262,'按 x（右腳）往前一步','#FF8C1A');
-  s+=C('④',440,30,'碰到終點：說出跑了幾秒','#B4532A');
-  s+=TX(30,290,'4 段程式全部寫在「男生」身上','font-size="13" fill="#6B5F55"');
+  s+=LN===1?C('④',440,30,'碰到終點說秒數（下一節）','#B9B2A8'):C('④',440,30,'碰到終點：說出跑了幾秒','#B4532A');
+  s+=TX(30,290,LN===1?'這一節先寫 ①②③，全部在「男生」身上':'4 段程式全部寫在「男生」身上','font-size="13" fill="#6B5F55"');
   return s+'</svg>';};
 FIGS.stance=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="起跑姿勢：右腳在前、左腳在後，槍響後左腳先跨出"><rect width="660" height="330" rx="10" fill="#fff"/>`+ARW('sa','#4C97FF');
   s+=TX(330,28,'起跑姿勢：右腳在前、左腳在後，「砰！」左腳先跨出去','text-anchor="middle" font-size="17" font-weight="700" fill="#2A231E"');
@@ -497,7 +489,7 @@ FIGS.xy=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="座標：x
   s+=TX(X(-240)+4,Y(0)-6,'-240','font-size="11" fill="#fff"')+TX(X(240)-26,Y(0)-6,'240','font-size="11" fill="#fff"');
   s+=`<path d="M${X(-202)} 24V306" stroke="#FFE08A" stroke-width="3" stroke-dasharray="8 6"/>`+TX(X(-202)+8,300,'x 都是 -202（同一條起跑線）','font-size="13" font-weight="700" fill="#FFE08A"');
   const P=(y,c,t,sub)=>`<circle cx="${X(-202)}" cy="${Y(y)}" r="9" fill="${c}" stroke="#fff" stroke-width="3"/>`+`<rect x="${X(-202)+18}" y="${Y(y)-18}" width="210" height="36" rx="8" fill="#fff"/>`+TX(X(-202)+28,Y(y)+5,t,`font-size="15" font-weight="700" fill="${c}"`)+TX(X(-202)+152,Y(y)+5,sub,'font-size="12" fill="#6B5F55"');
-  s+=P(22,'#B4532A','男生 x -202，y 22','（這一節）')+P(-80,'#C2416F','女生 x -202，y -80','（第2節）');
+  s+=P(22,'#B4532A','男生 x -202，y 22','（第1節）')+P(-80,'#C2416F','女生 x -202，y -80','（第2節）');
   s+=`<rect x="${X(199)-4}" y="30" width="8" height="250" fill="#111"/>`+TX(X(199)-8,46,'終點','text-anchor="end" font-size="13" font-weight="700" fill="#fff"');
   s+=TX(20,Y(22)+5,'y 22','font-size="13" font-weight="700" fill="#B4532A"')+TX(16,Y(-80)+5,'y -80','font-size="13" font-weight="700" fill="#C2416F"');
   return s+'</svg>';};
@@ -542,13 +534,13 @@ document.querySelectorAll('[data-fig]').forEach(el=>{el.innerHTML=FIGS[el.datase
   const stage=$('stage'),inner=$('inner'),status=$('status');
   let scale=1;function fit(){scale=stage.clientWidth/480;inner.style.transform=`scale(${scale})`;}new ResizeObserver(fit).observe(stage);fit();
   const R=(id,imgs,res,size,x,y,key1,key2,label)=>({el:$(id),imgs,res,size,x,y,x0:x,c:0,k1:key1,k2:key2,v:'不能跑',label,bub:$(id+'B'),say:0});
-  const boy=R('boy',['https://cdn.assets.scratch.mit.edu/internalapi/asset/d6cc9814f7a6640e4c2b1a4276987dc5.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/7fb579a98d6db257f1b16109d3c4609a.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/5883bdefba451aaeac8d77c798d41eb0.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/4b9d2162e30dbb924840575ed35fddb0.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/63e56d28cc3e3d9b735e1f1d51248cc0.png/get/'],2,45,-202,22,'Z','X','男生'),girl=LESSON>=2?R('girl',['https://cdn.assets.scratch.mit.edu/internalapi/asset/dc6a584704c09a3fbafb9825635a9fd4.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/448e54fb14b13d492885fc247e76b7f4.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/3a935fe75ac999e22b93d06b3081a271.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/8f439476a738251043d488d7a4bc6870.svg/get/'],1,45,-202,-80,'1','2','女生'):null,ref=LESSON>=2?{el:$('ref'),bub:$('refB'),say:0,x:163,y:-140,size:65,img:'https://cdn.assets.scratch.mit.edu/internalapi/asset/46dde2baba61a7e48463ae8e58441470.svg/get/'}:null;
+  const boy=R('boy',['https://cdn.assets.scratch.mit.edu/internalapi/asset/d6cc9814f7a6640e4c2b1a4276987dc5.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/7fb579a98d6db257f1b16109d3c4609a.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/5883bdefba451aaeac8d77c798d41eb0.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/4b9d2162e30dbb924840575ed35fddb0.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/63e56d28cc3e3d9b735e1f1d51248cc0.png/get/'],2,45,-202,22,'Z','X','男生'),girl=LESSON>=2?R('girl',['https://cdn.assets.scratch.mit.edu/internalapi/asset/dc6a584704c09a3fbafb9825635a9fd4.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/448e54fb14b13d492885fc247e76b7f4.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/3a935fe75ac999e22b93d06b3081a271.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/8f439476a738251043d488d7a4bc6870.svg/get/'],1,45,-202,-80,'1','2','女生'):null,ref=LESSON>=3?{el:$('ref'),bub:$('refB'),say:0,x:163,y:-140,size:65,img:'https://cdn.assets.scratch.mit.edu/internalapi/asset/46dde2baba61a7e48463ae8e58441470.svg/get/'}:null;
   const runners=[boy,girl].filter(Boolean);
   function place(r){const im=r.el;if(!im.naturalWidth)return;const w=im.naturalWidth/r.res*r.size/100,h=im.naturalHeight/r.res*r.size/100;r.w=w;r.h=h;
     im.style.width=w+'px';im.style.height=h+'px';im.style.left=(r.x+240-w/2)+'px';im.style.top=(180-r.y-h/2)+'px';
     if(r.bub){const bw=r.bub.offsetWidth||60;r.bub.style.left=Math.min(r.x+240-8,474-bw)+'px';r.bub.style.top=(180-r.y-h/2-40)+'px';r.bub.hidden=!r.say;}}
   function draw(){runners.forEach(place);if(ref)place(ref);
-    $('vBoy').textContent=boy.v;if(girl)$('vGirl').textContent=girl.v;$('timeV').textContent=(t0?((performance.now()-t0)/1000):0).toFixed(1);}
+    $('vBoy').textContent=boy.v;if(girl)$('vGirl').textContent=girl.v;if($('timeV'))$('timeV').textContent=(t0?((performance.now()-t0)/1000):0).toFixed(1);}
   runners.forEach(r=>{r.el.addEventListener('load',()=>place(r));r.el.src=r.imgs[0];});if(ref){ref.res=ref.img.endsWith('.png')?2:1;ref.el.addEventListener('load',draw,{once:true});ref.el.src=ref.img;}
   let running=false,t0=0,timers=[],tm=null,ended=false;
   const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
@@ -558,14 +550,14 @@ document.querySelectorAll('[data-fig]').forEach(el=>{el.innerHTML=FIGS[el.datase
     const demo=$('demoIf')&&$('demoIf').checked;
     if(!demo&&r.v!==k)return;
     r.x+=10;r.c=(r.c+1)%r.imgs.length;r.el.src=r.imgs[r.c];if(!demo)r.v=(k===r.k1?r.k2:r.k1);draw();check(r);}
-  function check(r){if(ended)return;if(r.x+ (r.w||40)/2 < 196)return;ended=true;
-    if(LESSON===1){say(r,((performance.now()-t0)/1000).toFixed(2),3000);const tt=t0;t0=0;draw();$('timeV').textContent=((performance.now()-tt)/1000).toFixed(1);later(3000,()=>stopAll('男生碰到終點，說出計時器'));running=true;return;}
+  function check(r){if(ended)return;if(LESSON===1){if(r.x>225){r.x=225;draw();}return;}if(r.x+ (r.w||40)/2 < 196)return;ended=true;
+    if(LESSON===2){const sec=((performance.now()-t0)/1000).toFixed(2);t0=0;say(r,sec,3000);draw();$('timeV').textContent=sec;later(3000,()=>stopAll(r.label+' 碰到終點，說出計時器'));return;}
     const sec=((performance.now()-t0)/1000).toFixed(2);t0=0;
     if(!$('demoEnd')||!$('demoEnd').checked)runners.forEach(x=>x.v='不能跑');
     say(r,'我贏了！',3000);say(ref,sec,3000);draw();$('timeV').textContent=sec;later(3000,()=>stopAll(r.label+' 先碰到終點，廣播「比賽結束」'));}
   function start(){stopAll('');running=true;ended=false;
     runners.forEach(r=>{r.x=r.x0;r.c=0;r.el.src=r.imgs[0];r.say=0;});
-    if(LESSON===1){boy.v='Z';t0=performance.now();say(boy,'輪流按 Z、X，跑到終點！',2000);status.innerHTML='狀態：<b>執行中</b>　輪流按 Z、X（手機按下面的按鈕）';}
+    if(LESSON<=2){runners.forEach(r=>{r.v=r.k1;say(r,'輪流按 '+r.k1+'、'+r.k2+'，跑到終點！',2000);});t0=LESSON===2?performance.now():0;status.innerHTML='狀態：<b>執行中</b>　'+(LESSON===1?'輪流按 Z、X':'男生輪流按 Z、X，女生輪流按 1、2')+'（手機按下面的按鈕）';}
     else{const cheat=$('demoFalse')&&$('demoFalse').checked;runners.forEach(r=>{r.v=cheat?r.k1:'不能跑';say(r,'輪流按 '+r.k1+'、'+r.k2+'，跑到終點！',2000);});t0=0;
       status.innerHTML='狀態：<b>執行中</b>　等裁判喊「GO！」';
       say(ref,'各就位',2000);later(2000,()=>say(ref,'預備',2000));later(4000,()=>say(ref,'GO！',500));
