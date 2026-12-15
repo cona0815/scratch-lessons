@@ -297,3 +297,4 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 - 第1節 sports-day.html：男生一個人計時跑。第2節 sports-day-2.html：裁判（內建 Referee＋老師錄音）廣播開始／比賽結束、不能偷跑、把程式拖給女生複製。第3節 sports-day-3.html：造型換成老師的大橋男生、大橋女生、吉祥物並刪舊造型，上傳宜蘭 Scratch。
 - 第1、2節角色用內建 Jaime walking、Avery Walking、Referee；背景、終點、copyright 用老師檔的（files/sports/）。頁面由 tools/make_sports_pages.py 產生（版面從 space-defense.html 擷取），改內容請改產生器再重跑。
 - sb3（6 個，學生檔／老師檔各 3）只給老師，不放公開站。
+- v1.1（2026-12-15）：老師覺得起跑線角色很怪 → 拿掉「男生起點／女生起點」角色，改教「定位到 x: -202 y: 22」（女生 y: -80）：x 一樣、只有 y 不同（此系列例外使用座標，老師指定）。第1節加座標圖（FIGS.xy）、起跑姿勢圖（右腳在前、左腳先跨）、遊戲地圖、試試看；sb3 改為 v1.1_20261215。
