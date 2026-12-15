@@ -1,4 +1,4 @@
-# make_sports_pages.py v1.4 · 2026-12-15（老師：拿掉起跑線角色，改教定位到 x y，x 一樣 y 不同）；v1.3 · 2026-12-15（第1節加起跑姿勢圖：右腳在前、左腳先跨）；v1.2 · 2026-12-14（第1節：遊戲地圖、變數盒子、改3個地方、計時器放進說出、每步試試看）；v1.1 · 2026-12-14（輪流按改用左腳、右腳圖解）；v1.0 · 2026-12-14
+# make_sports_pages.py v1.5 · 2026-12-15（起跑說明改成：變數記的是下一步要跨的腳）；v1.4 · 2026-12-15（老師：拿掉起跑線角色，改教定位到 x y，x 一樣 y 不同）；v1.3 · 2026-12-15（第1節加起跑姿勢圖：右腳在前、左腳先跨）；v1.2 · 2026-12-14（第1節：遊戲地圖、變數盒子、改3個地方、計時器放進說出、每步試試看）；v1.1 · 2026-12-14（輪流按改用左腳、右腳圖解）；v1.0 · 2026-12-14
 # 產生「大橋運動會 賽跑」三節教學頁：sports-day.html、sports-day-2.html、sports-day-3.html
 # 版面 CSS、角色分色、步驟導覽／投影模式、技能統整、完整程式分頁都沿用 space-defense.html（從那一頁擷取）。
 # 用法：python3 tools/make_sports_pages.py（在 repo 根目錄執行）
@@ -13,7 +13,7 @@ PBAR = cut('<div class="pbar" id="pbar" hidden>', '<script src="assets/scratch-b
 COLORJS = cut('/* ---------- 角色標示', 'const TX=')
 NAVJS = cut('/* ---------- 步驟導覽', '</script>')
 TAIL = cut('<script src="assets/skills.js"></script>', '</body></html>', incl_b=True)
-VER, DATE = 'v1.4', '2026-12-15'
+VER, DATE = 'v1.5', '2026-12-15'
 CDN = 'https://cdn.assets.scratch.mit.edu/internalapi/asset/{}/get/'
 JAIME = ['d6cc9814f7a6640e4c2b1a4276987dc5.png', '7fb579a98d6db257f1b16109d3c4609a.png', '5883bdefba451aaeac8d77c798d41eb0.png', '4b9d2162e30dbb924840575ed35fddb0.png', '63e56d28cc3e3d9b735e1f1d51248cc0.png']
 AVERY = ['dc6a584704c09a3fbafb9825635a9fd4.svg', '448e54fb14b13d492885fc247e76b7f4.svg', '3a935fe75ac999e22b93d06b3081a271.svg', '8f439476a738251043d488d7a4bc6870.svg']
@@ -129,9 +129,9 @@ FIGS.stance=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="起跑
   s+=FT(430,115,'#4C97FF',-1)+TX(430,150,'左腳（後）','text-anchor="middle" font-size="12" font-weight="700" fill="#4C97FF"');
   s+=FT(610,115,'#4C97FF',-1,.35)+`<path d="M462 112C500 86 560 86 592 108" fill="none" stroke="#4C97FF" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#sa)"/>`+TX(530,82,'第一步','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"');
   s+=`<rect x="382" y="222" width="242" height="78" rx="10" fill="#fff" stroke="#FF8C1A" stroke-width="2"/>`;
-  s+=TX(503,248,'所以一開始：男生要按 設為 Z','text-anchor="middle" font-size="14" font-weight="700" fill="#C2660C"');
-  s+=TX(503,272,'左腳＝z 先跨，右腳＝x 跟上','text-anchor="middle" font-size="13" fill="#2A231E"');
-  s+=TX(503,292,'（慣用左腳的人常常相反，遊戲統一先踏左腳）','text-anchor="middle" font-size="11" fill="#6B5F55"');
+  s+=TX(503,244,'變數記的是「下一步要跨的腳」','text-anchor="middle" font-size="14" font-weight="700" fill="#C2660C"');
+  s+=TX(503,266,'右腳已經在前面了，下一步跨左腳','text-anchor="middle" font-size="13" fill="#2A231E"')+TX(503,286,'→ 所以設 Z','text-anchor="middle" font-size="14" font-weight="700" fill="#4C97FF"');
+  
   return s+'</svg>';};
 FIGS.xy=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="座標：x 一樣是 -202，男生 y 22、女生 y -80"><rect width="660" height="330" rx="10" fill="#fff"/>`+ARW('xa','#6B5F55');
   const X=v=>90+(v+240)*1.0,Y=v=>165-v*0.8;
@@ -370,11 +370,11 @@ L1 = dict(
 </section>"""
     + part('b', '男生', '① 準備起跑')
     + step(1, 's1', 'b', '回起點', '男生', '① 綠旗：定位到起跑位置、計時器歸零', 5, '學過的積木',
-           ol('點 <b>男生</b>，拖 <b>當綠旗被點擊</b>。', '接 <b>定位到 x:（-202） y:（22）</b>：男生回到跑道最左邊的起跑位置（看右邊的座標圖）。', '接 <b>變數（男生要按）設為（Z）</b>：起跑時<b>右腳在前、左腳在後</b>，槍一響<b>後面的左腳先跨出去</b>，所以第一步輪到左腳（z）。看右邊的起跑姿勢圖。', '接 <b>計時器重置</b>：碼錶歸零，從 0 秒開始算。', '最後接 <b>說出（輪流按 Z、X，跑到終點！）持續 2 秒</b>。')
+           ol('點 <b>男生</b>，拖 <b>當綠旗被點擊</b>。', '接 <b>定位到 x:（-202） y:（22）</b>：男生回到跑道最左邊的起跑位置（看右邊的座標圖）。', '接 <b>變數（男生要按）設為（Z）</b>。變數記的是<b>下一步要跨的腳</b>：起跑時<b>右腳已經在前面了</b>，下一步要跨的是<b>左腳</b>，所以設 <b>Z</b>。看右邊的起跑姿勢圖。', '接 <b>計時器重置</b>：碼錶歸零，從 0 秒開始算。', '最後接 <b>說出（輪流按 Z、X，跑到終點！）持續 2 秒</b>。')
            + note('tip', '座標怎麼看？', '<b>x 是左右</b>：越小越左邊，-202 就在最左邊的起跑處。<b>y 是上下</b>：22 是男生那一道。下一節女生也從 <b>x -202</b> 出發（同一條起跑線），<b>只有 y 不一樣</b>：-80。')
            + note('check', '小技巧：數字不用自己算', '先把男生<b>拖到起跑的地方</b>，左邊積木區的「定位到 x: y:」數字會自動變成男生現在的位置，直接拖出來用！')
            + tryit('把男生拖到舞台中間，再按<b>綠旗</b> → 男生會回到最左邊的起跑位置，說「輪流按 Z、X，跑到終點！」。'),
-           fig('b1', 'b', '男生 ①：回到起跑位置、先輪到 Z、計時器歸零') + '<figure><div data-fig="xy"></div><figcaption>x 一樣、y 不同：男生、女生從同一條起跑線出發</figcaption></figure>' + '<figure><div data-fig="stance"></div><figcaption>起跑姿勢：右腳在前、左腳在後 → 第一步是左腳（z）</figcaption></figure>' + '<figure><div data-fig="var1"></div><figcaption>變數「男生要按」：記住現在輪到哪一隻腳</figcaption></figure>')
+           fig('b1', 'b', '男生 ①：回到起跑位置、先輪到 Z、計時器歸零') + '<figure><div data-fig="xy"></div><figcaption>x 一樣、y 不同：男生、女生從同一條起跑線出發</figcaption></figure>' + '<figure><div data-fig="stance"></div><figcaption>變數記的是下一步要跨的腳：右腳已經在前面了，下一步跨左腳 → 設 Z</figcaption></figure>' + '<figure><div data-fig="var1"></div><figcaption>變數「男生要按」：記住現在輪到哪一隻腳</figcaption></figure>')
     + part('b', '男生', '②③ 輪流踏：左腳 z、右腳 x')
     + step(2, 's2', 'b', '按 z 左腳', '男生', '② 按 z（左腳）：輪到左腳才往前', 10, '學過的積木',
            ol('想像 <b>z 是左腳</b>、<b>x 是右腳</b>：跑步要左、右輪流踏。', '拖 <b>當（z）鍵被按下</b>（下拉選單選 <b>z</b>）＝ 踏左腳。', '接 <b>如果 ◇ 那麼</b>，六角形放 <b>（男生要按）＝（Z）</b>：現在輪到左腳嗎？', '「如果」裡面放 3 塊：<b>移動 10 點</b>（往前一步）、<b>造型換成下一個</b>（腳會動）、<b>變數 男生要按 設為 X</b>（下一步換右腳）。')

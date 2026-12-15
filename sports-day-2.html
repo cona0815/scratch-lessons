@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
-<!-- 大橋運動會 賽跑 第2節 教學步驟 v1.4 · 2026-12-15 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
+<!-- 大橋運動會 賽跑 第2節 教學步驟 v1.5 · 2026-12-15 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
 <title>運動會賽跑 第2節</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,7 +349,7 @@ body.present section.step.sprsec{border-left:10px solid var(--sc)}
 </div>
 
 
-<footer><span>運動會賽跑 第2節：兩人賽跑＋裁判 教學步驟 · v1.4 · 2026-12-15</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
+<footer><span>運動會賽跑 第2節：兩人賽跑＋裁判 教學步驟 · v1.5 · 2026-12-15</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
 </div>
 <div class="pbar" id="pbar" hidden>
   <button class="btn" id="prev" type="button">← 上一步</button>
@@ -484,9 +484,9 @@ FIGS.stance=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="起跑
   s+=FT(430,115,'#4C97FF',-1)+TX(430,150,'左腳（後）','text-anchor="middle" font-size="12" font-weight="700" fill="#4C97FF"');
   s+=FT(610,115,'#4C97FF',-1,.35)+`<path d="M462 112C500 86 560 86 592 108" fill="none" stroke="#4C97FF" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#sa)"/>`+TX(530,82,'第一步','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"');
   s+=`<rect x="382" y="222" width="242" height="78" rx="10" fill="#fff" stroke="#FF8C1A" stroke-width="2"/>`;
-  s+=TX(503,248,'所以一開始：男生要按 設為 Z','text-anchor="middle" font-size="14" font-weight="700" fill="#C2660C"');
-  s+=TX(503,272,'左腳＝z 先跨，右腳＝x 跟上','text-anchor="middle" font-size="13" fill="#2A231E"');
-  s+=TX(503,292,'（慣用左腳的人常常相反，遊戲統一先踏左腳）','text-anchor="middle" font-size="11" fill="#6B5F55"');
+  s+=TX(503,244,'變數記的是「下一步要跨的腳」','text-anchor="middle" font-size="14" font-weight="700" fill="#C2660C"');
+  s+=TX(503,266,'右腳已經在前面了，下一步跨左腳','text-anchor="middle" font-size="13" fill="#2A231E"')+TX(503,286,'→ 所以設 Z','text-anchor="middle" font-size="14" font-weight="700" fill="#4C97FF"');
+  
   return s+'</svg>';};
 FIGS.xy=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="座標：x 一樣是 -202，男生 y 22、女生 y -80"><rect width="660" height="330" rx="10" fill="#fff"/>`+ARW('xa','#6B5F55');
   const X=v=>90+(v+240)*1.0,Y=v=>165-v*0.8;
