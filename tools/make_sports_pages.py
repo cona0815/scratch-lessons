@@ -1,4 +1,4 @@
-# make_sports_pages.py v1.2 · 2026-12-14（第1節：遊戲地圖、變數盒子、改3個地方、計時器放進說出、每步試試看）；v1.1 · 2026-12-14（輪流按改用左腳、右腳圖解）；v1.0 · 2026-12-14
+# make_sports_pages.py v1.3 · 2026-12-15（第1節加起跑姿勢圖：右腳在前、左腳先跨）；v1.2 · 2026-12-14（第1節：遊戲地圖、變數盒子、改3個地方、計時器放進說出、每步試試看）；v1.1 · 2026-12-14（輪流按改用左腳、右腳圖解）；v1.0 · 2026-12-14
 # 產生「大橋運動會 賽跑」三節教學頁：sports-day.html、sports-day-2.html、sports-day-3.html
 # 版面 CSS、角色分色、步驟導覽／投影模式、技能統整、完整程式分頁都沿用 space-defense.html（從那一頁擷取）。
 # 用法：python3 tools/make_sports_pages.py（在 repo 根目錄執行）
@@ -13,7 +13,7 @@ PBAR = cut('<div class="pbar" id="pbar" hidden>', '<script src="assets/scratch-b
 COLORJS = cut('/* ---------- 角色標示', 'const TX=')
 NAVJS = cut('/* ---------- 步驟導覽', '</script>')
 TAIL = cut('<script src="assets/skills.js"></script>', '</body></html>', incl_b=True)
-VER, DATE = 'v1.2', '2026-12-14'
+VER, DATE = 'v1.3', '2026-12-15'
 CDN = 'https://cdn.assets.scratch.mit.edu/internalapi/asset/{}/get/'
 JAIME = ['d6cc9814f7a6640e4c2b1a4276987dc5.png', '7fb579a98d6db257f1b16109d3c4609a.png', '5883bdefba451aaeac8d77c798d41eb0.png', '4b9d2162e30dbb924840575ed35fddb0.png', '63e56d28cc3e3d9b735e1f1d51248cc0.png']
 AVERY = ['dc6a584704c09a3fbafb9825635a9fd4.svg', '448e54fb14b13d492885fc247e76b7f4.svg', '3a935fe75ac999e22b93d06b3081a271.svg', '8f439476a738251043d488d7a4bc6870.svg']
@@ -105,6 +105,32 @@ FIGS.map1=()=>{let s=`<svg viewBox="0 0 660 300" role="img" aria-label="遊戲�
   s+=C('③',250,262,'按 x（右腳）往前一步','#FF8C1A');
   s+=C('④',440,30,'碰到終點：說出跑了幾秒','#B4532A');
   s+=TX(30,290,'4 段程式全部寫在「男生」身上','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+FIGS.stance=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="起跑姿勢：右腳在前、左腳在後，槍響後左腳先跨出"><rect width="660" height="330" rx="10" fill="#fff"/>`+ARW('sa','#4C97FF');
+  s+=TX(330,28,'起跑姿勢：右腳在前、左腳在後，「砰！」左腳先跨出去','text-anchor="middle" font-size="17" font-weight="700" fill="#2A231E"');
+  // 左半：側面小人（面向右）
+  s+=`<rect x="20" y="44" width="330" height="270" rx="12" fill="#F4F6FB"/>`+TX(36,68,'側面看','font-size="13" font-weight="700" fill="#6B5F55"');
+  s+=`<path d="M30 262H340" stroke="#9AA5B5" stroke-width="3"/><rect x="262" y="254" width="8" height="16" fill="#fff" stroke="#C0392B" stroke-width="1.5"/>`+TX(278,252,'起跑線','font-size="12" fill="#C0392B"');
+  // 身體前傾
+  s+=`<circle cx="232" cy="112" r="16" fill="#FFD9B3" stroke="#2A231E" stroke-width="3"/>`;
+  s+=`<path d="M222 128L190 190" stroke="#2A231E" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<path d="M214 145L250 160M214 145L176 150" stroke="#2A231E" stroke-width="5" stroke-linecap="round"/>`;
+  // 右腳（前，橘）、左腳（後，藍）
+  s+=`<path d="M190 190L232 214L244 258" stroke="#FF8C1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M236 260h22" stroke="#FF8C1A" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<path d="M190 190L150 222L110 250" stroke="#4C97FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M104 254h20" stroke="#4C97FF" stroke-width="8" stroke-linecap="round"/>`;
+  s+=TX(246,290,'右腳在前','text-anchor="middle" font-size="15" font-weight="700" fill="#FF8C1A"')+TX(114,290,'左腳在後','text-anchor="middle" font-size="15" font-weight="700" fill="#4C97FF"');
+  s+=`<path d="M100 244C90 60 320 50 318 240" fill="none" stroke="#4C97FF" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#sa)"/>`+TX(110,96,'砰！左腳先跨','font-size="15" font-weight="700" fill="#4C97FF"');
+  // 右半：腳印＋按鍵
+  const FT=(x,y,c,m,op=1)=>`<g transform="translate(${x} ${y}) rotate(90) scale(${m*.75} .75)" opacity="${op}"><ellipse cx="0" cy="8" rx="13" ry="22" fill="${c}"/><ellipse cx="2" cy="34" rx="9" ry="10" fill="${c}"/>`+[[-9,-19,4.2],[-2,-22,4.6],[5,-21,4.2],[10,-17,3.6],[13,-11,3.2]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`).join('')+`</g>`;
+  s+=`<rect x="366" y="44" width="274" height="270" rx="12" fill="#F4F6FB"/>`+TX(382,68,'從上面看（往右跑）','font-size="13" font-weight="700" fill="#6B5F55"');
+  s+=`<path d="M590 84V200" stroke="#fff" stroke-width="6"/><path d="M590 84V200" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s+=FT(540,165,'#FF8C1A',1)+TX(540,200,'右腳（前）','text-anchor="middle" font-size="12" font-weight="700" fill="#FF8C1A"');
+  s+=FT(430,115,'#4C97FF',-1)+TX(430,150,'左腳（後）','text-anchor="middle" font-size="12" font-weight="700" fill="#4C97FF"');
+  s+=FT(610,115,'#4C97FF',-1,.35)+`<path d="M462 112C500 86 560 86 592 108" fill="none" stroke="#4C97FF" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#sa)"/>`+TX(530,82,'第一步','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"');
+  s+=`<rect x="382" y="222" width="242" height="78" rx="10" fill="#fff" stroke="#FF8C1A" stroke-width="2"/>`;
+  s+=TX(503,248,'所以一開始：男生要按 設為 Z','text-anchor="middle" font-size="14" font-weight="700" fill="#C2660C"');
+  s+=TX(503,272,'左腳＝z 先跨，右腳＝x 跟上','text-anchor="middle" font-size="13" fill="#2A231E"');
+  s+=TX(503,292,'（慣用左腳的人常常相反，遊戲統一先踏左腳）','text-anchor="middle" font-size="11" fill="#6B5F55"');
   return s+'</svg>';};
 FIGS.var1=()=>{let s=`<svg viewBox="0 0 640 170" role="img" aria-label="變數男生要按像一個盒子"><rect width="640" height="170" rx="10" fill="#fff"/>`;
   s+=`<rect x="24" y="30" width="190" height="110" rx="12" fill="#FFF3E6" stroke="#FF8C1A" stroke-width="3"/>`+TX(119,58,'變數：男生要按','text-anchor="middle" font-size="16" font-weight="700" fill="#C2660C"');
@@ -330,10 +356,10 @@ L1 = dict(
 </section>"""
     + part('b', '男生', '① 準備起跑')
     + step(1, 's1', 'b', '回起點', '男生', '① 綠旗：站到起跑線、計時器歸零', 5, '學過的積木',
-           ol('點 <b>男生</b>，拖 <b>當綠旗被點擊</b>。', '接 <b>定位到（ ）位置</b>，下拉選單選 <b>男生起點</b>：男生會站到白線上。', '接 <b>變數（男生要按）設為（Z）</b>：第一步先踏左腳。', '接 <b>計時器重置</b>：碼錶歸零，從 0 秒開始算。', '最後接 <b>說出（輪流按 Z、X，跑到終點！）持續 2 秒</b>。')
+           ol('點 <b>男生</b>，拖 <b>當綠旗被點擊</b>。', '接 <b>定位到（ ）位置</b>，下拉選單選 <b>男生起點</b>：男生會站到白線上。', '接 <b>變數（男生要按）設為（Z）</b>：起跑時<b>右腳在前、左腳在後</b>，槍一響<b>後面的左腳先跨出去</b>，所以第一步輪到左腳（z）。看右邊的起跑姿勢圖。', '接 <b>計時器重置</b>：碼錶歸零，從 0 秒開始算。', '最後接 <b>說出（輪流按 Z、X，跑到終點！）持續 2 秒</b>。')
            + note('tip', '為什麼不用座標？', '男生起點是一條白色起跑線角色。「定位到 男生起點」就會站到起跑線上，不用記 x、y 數字。')
            + tryit('把男生拖到舞台中間，再按<b>綠旗</b> → 男生會跑回白線上，說「輪流按 Z、X，跑到終點！」。'),
-           fig('b1', 'b', '男生 ①：站到起跑線、先輪到 Z、計時器歸零') + '<figure><div data-fig="var1"></div><figcaption>變數「男生要按」：記住現在輪到哪一隻腳</figcaption></figure>')
+           fig('b1', 'b', '男生 ①：站到起跑線、先輪到 Z、計時器歸零') + '<figure><div data-fig="stance"></div><figcaption>起跑姿勢：右腳在前、左腳在後 → 第一步是左腳（z）</figcaption></figure>' + '<figure><div data-fig="var1"></div><figcaption>變數「男生要按」：記住現在輪到哪一隻腳</figcaption></figure>')
     + part('b', '男生', '②③ 輪流踏：左腳 z、右腳 x')
     + step(2, 's2', 'b', '按 z 左腳', '男生', '② 按 z（左腳）：輪到左腳才往前', 10, '學過的積木',
            ol('想像 <b>z 是左腳</b>、<b>x 是右腳</b>：跑步要左、右輪流踏。', '拖 <b>當（z）鍵被按下</b>（下拉選單選 <b>z</b>）＝ 踏左腳。', '接 <b>如果 ◇ 那麼</b>，六角形放 <b>（男生要按）＝（Z）</b>：現在輪到左腳嗎？', '「如果」裡面放 3 塊：<b>移動 10 點</b>（往前一步）、<b>造型換成下一個</b>（腳會動）、<b>變數 男生要按 設為 X</b>（下一步換右腳）。')
