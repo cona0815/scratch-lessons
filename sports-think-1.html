@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
+<!-- 大橋運動會 賽跑 第1節 教學步驟 v3.0 · 2026-12-16 · 大橋國小 資訊課 · 四年級（原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版） -->
+<title>運動會賽跑 思考版 第1節</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: 一頁長捲軸；上方可玩的成品預覽，下方「上次回顧」與「本次進度」步驟卡（左操作、右圖示），可切投影模式 */
+:root{
+  --bg:#F5F2EE; --panel:#FFFFFF; --ink:#2A231E; --muted:#6B5F55; --line:#E1D8CF;
+  --accent:#B4532A; --accent-soft:#F6E5DA; --ok:#2C7A4B; --ok-soft:#E0EFE5;
+  --tip-bg:#FFF3D1; --tip-ink:#654A00; --warn-bg:#FDE7E5; --warn-ink:#8A2A22;
+  --fig-bg:#EFE9E2;
+  --f-display:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17130F; --panel:#211B16; --ink:#EDE5DD; --muted:#B3A598; --line:#3A3028;
+  --accent:#F08A5D; --accent-soft:#3A2418; --ok:#5BC488; --ok-soft:#1E3326;
+  --tip-bg:#2D2610; --tip-ink:#F0D27C; --warn-bg:#35191A; --warn-ink:#FFB4AC;
+  --fig-bg:#2A221C; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#17130F; --panel:#211B16; --ink:#EDE5DD; --muted:#B3A598; --line:#3A3028;
+  --accent:#F08A5D; --accent-soft:#3A2418; --ok:#5BC488; --ok-soft:#1E3326;
+  --tip-bg:#2D2610; --tip-ink:#F0D27C; --warn-bg:#35191A; --warn-ink:#FFB4AC;
+  --fig-bg:#2A221C; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;padding-inline:16px;padding-block:0 96px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header.top{padding-block:28px 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+h1 small{font-size:.55em;color:var(--accent);margin-left:.3em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.btn{font:inherit;font-size:14px;border:1.5px solid var(--accent);background:var(--panel);color:var(--accent);padding:6px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.solid{background:var(--accent);color:var(--panel)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;padding-block:12px 28px;border-bottom:1px solid var(--line)}
+.stagebox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stagebar{display:flex;align-items:center;gap:10px;padding:0 4px 8px;font-size:13px;color:var(--muted)}
+.ib{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;background:var(--panel);cursor:pointer;flex:none}
+.stage{position:relative;width:100%;aspect-ratio:4/3;max-width:100%;background:#FCE7C8;border:1px solid #D9D9D9;border-radius:6px;overflow:hidden;cursor:none;touch-action:none}
+.stage .inner{position:absolute;left:0;top:0;width:480px;height:360px;transform-origin:0 0}
+.stage .bd{position:absolute;inset:0;width:480px;height:360px}
+.stage img.sp{position:absolute;pointer-events:none;user-select:none}
+.mon{position:absolute;left:5px;top:5px;background:#F2F2F2;border:1px solid #C4C4C4;border-radius:4px;padding:2px 6px;font:500 12px var(--f-body);color:#575E75;display:flex;gap:6px;align-items:center}
+.mon b{background:#FF8C1A;color:#fff;border-radius:4px;padding:0 6px;font-family:var(--f-mono);min-width:26px;text-align:center}
+.status{font-size:14px;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--fig-bg)}
+.status b{color:var(--accent)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;margin-top:10px}
+.ctl label{color:var(--muted)}
+.ctl select,.ctl input{font:inherit;accent-color:var(--accent)}
+.ctl select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.goals h2{font-size:22px;margin-bottom:8px}
+.goals ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.goals .time{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.timeline{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:14px}
+.timeline span:nth-child(3n){color:var(--muted);text-align:right}
+
+nav.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.steps a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);white-space:nowrap}
+nav.steps a b{font-family:var(--f-mono);color:var(--accent);margin-right:4px}
+nav.steps a.on{border-color:var(--accent);background:var(--accent-soft)}
+nav.steps .sep{flex:none;align-self:center;font-size:12px;color:var(--muted);padding-inline:4px}
+
+.part{padding-block:28px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.part h2{font-size:clamp(22px,3vw,28px)}
+.part .tag{font-size:13px;letter-spacing:.1em;color:var(--panel);background:var(--ink);padding:2px 10px;border-radius:4px}
+section.step{padding-block:32px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px}
+.num{font-family:var(--f-mono);font-weight:700;font-size:15px;color:var(--panel);background:var(--accent);border-radius:8px;padding:2px 10px}
+.num.re{background:var(--muted)}
+.shead h2{font-size:clamp(24px,3.4vw,32px)}
+.shead .chip{margin-left:auto}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.how li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.how li::before{content:counter(s);font-family:var(--f-mono);font-weight:700;font-size:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;margin-top:1px}
+.ui{font-weight:700;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;white-space:nowrap}
+.cat{display:inline-flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap}
+.cat::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.c-motion{--c:#4C97FF}.c-looks{--c:#9966FF}.c-sound{--c:#CF63CF}.c-event{--c:#FFBF00}.c-control{--c:#FFAB19}.c-sensing{--c:#5CB1D6}.c-op{--c:#59C059}.c-data{--c:#FF8C1A}
+.fig{display:grid;gap:12px;min-width:0}
+figure{margin:0;background:var(--fig-bg);border-radius:10px;padding:12px;overflow-x:auto}
+figure svg{display:block;width:100%;height:auto}
+figure.blocks svg{width:auto;max-width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.note{border-radius:10px;padding:12px 14px;font-size:15px}
+.note b.h{display:block;font-family:var(--f-display);font-size:16px;margin-bottom:4px}
+.tip{background:var(--tip-bg);color:var(--tip-ink)}
+.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.check{background:var(--ok-soft);color:var(--ink)}
+.check b.h{color:var(--ok)}
+.stack{display:grid;gap:14px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .pic{height:96px;display:grid;place-items:center;background:var(--fig-bg);border-radius:8px}
+.card .pic img{max-height:84px;width:auto}
+.card h3{font-size:18px}
+.card p{font-size:14px;color:var(--muted)}
+.hid{font-family:var(--f-display);font-size:28px;color:var(--muted);border:2px dashed var(--line);border-radius:8px;padding:4px 14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid2 figure,.grid3 figure{display:grid;align-content:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quiz{display:grid;gap:8px}
+.quiz details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.quiz summary{cursor:pointer;font-weight:500}
+.quiz details p{margin-top:6px;color:var(--ok);font-weight:500}
+table.debug{width:100%;border-collapse:collapse;font-size:15px}
+table.debug th,table.debug td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.debug th{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.06em}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mini{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:15px}
+.lv > div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.stars{color:var(--accent);letter-spacing:2px;font-size:14px}
+footer{padding-block:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+code.k{font-family:var(--f-mono);background:var(--fig-bg);padding:0 5px;border-radius:4px;white-space:pre}
+
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center}
+.pbar[hidden]{display:none}
+body.present header.top,body.present .hero,body.present nav.steps,body.present footer,body.present .part{display:none}
+body.present section.step{display:none;border:0;padding-block:24px}
+body.present section.step.cur{display:block}
+body.present{font-size:19px}
+body.present .wrap{max-width:1280px}
+
+@media (max-width:820px){
+  .hero,.cols,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv{grid-template-columns:minmax(0,1fr)}
+  .shead .chip{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair figure{text-align:center}
+.pair .lbl{font-size:14px;font-weight:700;margin-top:6px}
+</style>
+<style>
+.credit{font-size:14px;color:var(--muted);margin-top:6px}.credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}footer a{color:inherit}
+.tabbar{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:8px}
+.tabbar button{font:inherit;font-size:15px;font-weight:700;border:0;background:none;color:var(--muted);padding:10px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
+.tabbar button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabbar button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+#tabSkills section.blk{padding-block:26px;border-bottom:1px solid var(--line)}
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sumrow div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid}
+.sumrow b{font-family:var(--f-mono);font-size:30px;line-height:1.1}
+.sumrow span{font-size:14px;color:var(--muted)}
+.sumrow .hot{border-color:var(--accent)} .sumrow .hot b{color:var(--accent)}
+.road{display:grid;gap:10px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+.lesson.now{border:2px solid var(--accent)}
+.lh{display:flex;gap:12px;align-items:center}
+.lh .lt{font-family:var(--f-mono);font-weight:700;font-size:15px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;padding:0}
+.lh h3{font-size:19px}.lh h3 small{font-size:13px;color:var(--muted);margin-left:8px;font-family:var(--f-body)}
+.lh p{font-size:14px;color:var(--muted)} .lh .acc{color:var(--accent);font-size:16px}
+.minis{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mini svg{display:block;height:auto;max-width:100%;zoom:.8}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.kc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+.kc.isnew{border-color:#E5323E}
+.kc .b{overflow-x:auto}.kc .b svg{display:block;max-width:100%;height:auto}
+.kc p{font-size:14px;color:var(--muted)}
+.kc .where{font-size:12.5px;color:var(--accent);font-weight:700}
+.kc[hidden],.catrow[hidden]{display:none}
+.catrow{margin-bottom:18px}.catrow h3{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.catrow h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.lt{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;white-space:nowrap;justify-self:start}
+.lt.l1{background:#E1EEF9;color:#20507D}.lt.l2{background:#F3E8D6;color:#7A4E12}.lt.l3{background:#E0EFE5;color:#2C6B45}.lt.lc{background:#ECE6F7;color:#56398F}.lt.l5{background:#FDE2E0;color:#B3261E}
+.sub{font-size:17px;margin:18px 0 8px}
+.ops{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.ops li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 12px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.list h3{font-size:17px;margin-bottom:8px}
+.list ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px}
+@media (max-width:820px){.sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+body.present .tabbar{display:none}
+section.quick .goal{margin-bottom:14px;max-width:70ch}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.qgrid.one{grid-template-columns:minmax(0,760px)}
+.qgrid figure{min-width:0}
+.chip.old{background:var(--ok-soft);color:var(--ok)}
+.shead .chip.old{margin-left:0}
+.newb{margin-top:14px}
+.nb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#E5323E;color:#fff;font-size:12px;font-weight:700;margin-inline:3px;vertical-align:1px}
+</style>
+<style>
+.bub{position:absolute;background:#fff;border:2px solid #C4C4C4;border-radius:14px;padding:4px 12px;font:700 15px var(--f-body);color:#575E75;white-space:nowrap}
+.bub::after{content:"";position:absolute;left:14px;bottom:-10px;border:8px solid transparent;border-top-color:#C4C4C4;border-bottom:0}
+.keys{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.keys .btn{min-width:96px;touch-action:none;user-select:none}
+.ctl{grid-template-columns:auto 1fr}
+.ctl > span:empty{display:none}
+section.step.sprsec{border-left:10px solid var(--sc);padding-left:20px;padding-right:12px;background:color-mix(in srgb,var(--sc) 9%,var(--bg));border-radius:0 14px 14px 0;margin-block:16px}
+body.present section.step.sprsec{border-left:10px solid var(--sc)}
+.sprban{display:flex;align-items:center;gap:10px;background:var(--sc);color:#fff;font-weight:700;font-size:17px;padding:8px 14px;border-radius:10px;margin:-6px 0 18px;flex-wrap:wrap}
+.sprban img{height:34px;width:auto;max-width:56px;background:#fff;border-radius:8px;padding:2px}
+.sprban b{font-size:20px;background:#fff;color:var(--sc);border-radius:6px;padding:0 8px}
+.lose{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,11,42,.82);color:#ff4d4d;font:700 64px var(--f-display);z-index:3}
+.lose[hidden]{display:none}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.vcard{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--panel);border:2px solid var(--accent);color:var(--ink);text-decoration:none}
+.vcard:hover{background:var(--accent-soft)}
+.vcard b{display:block;font-size:17px}.vcard small{display:block;color:var(--muted);font-size:14px}
+.vplay{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--panel);display:grid;place-items:center;font-size:20px}
+.series{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.series a{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.series a.ilcpill{background:#3d6fd8;border-color:#3d6fd8;color:#fff;font-weight:700}
+.series a.on{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.sprbox{border:2px solid var(--sc);border-radius:12px;background:var(--panel);margin-bottom:14px;overflow:hidden}
+.sprhead{display:flex;gap:10px;align-items:center;background:var(--sc);color:#fff;padding:8px 14px;font-weight:700;font-size:17px}
+.sprhead img{height:34px;width:auto;max-width:60px;background:#fff;border-radius:6px;padding:2px}
+.sprhead small{margin-left:auto;font-weight:500;font-size:13px;opacity:.9}
+.sprbody{display:flex;flex-wrap:wrap;gap:14px;padding:12px;align-items:flex-start}
+.sprbody figure{min-width:0;max-width:100%}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--sc);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px 3px 4px;margin-bottom:8px}
+.who img{height:24px;width:auto;max-width:40px;background:#fff;border-radius:50%;padding:2px}
+</style>
+
+<style>.series a.ilcpill{background:#3d6fd8;border-color:#3d6fd8;color:#fff;font-weight:700}.keys .btn{min-width:56px;font-weight:700}.stage{cursor:default}</style>
+<style>
+:root{--event:#FFBF00;--motion:#4C97FF;--looks:#9966FF;--control:#FFAB19;--op:#59C059;--data:#FF8C1A;--sensing:#5CB1D6;--bad:#C93B30}
+.act{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);margin:10px 0}
+.act .lbl{font-size:13px;color:var(--muted);font-weight:700;margin:6px 0}
+.tcard{font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;line-height:1.35}
+.tcard:hover{border-color:var(--accent)}
+.pool,.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;border-radius:10px;background:var(--fig-bg)}
+.slots{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:6px;min-height:44px}
+.slots li{counter-increment:s;display:flex;align-items:center;gap:8px}
+.slots li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.slots li .tcard{flex:1}
+.tcard.ok,.act select.ok,.qopt.ok,.crow.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tcard.bad,.act select.bad,.qopt.bad,.crow.bad{border-color:var(--bad);background:var(--warn-bg)}
+.tcard.now{outline:3px solid var(--accent);outline-offset:2px}
+.actbar{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}.actbar.left{justify-content:flex-start}
+.fb{margin-top:8px;font-weight:700;min-height:1.4em}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.mini{margin-top:10px;padding:10px;border-radius:10px;background:var(--fig-bg)}
+.mtrack{position:relative;height:44px;border-bottom:3px solid #c9b9a8;background:repeating-linear-gradient(90deg,transparent 0 11%,rgba(0,0,0,.06) 11% 11.4%)}
+.runner{position:absolute;left:0;bottom:2px;font-size:32px;transform:scaleX(-1);transition:left .35s}
+.mfin{position:absolute;right:0;bottom:2px;font-size:28px}
+.mrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px}
+.mvar b{display:inline-block;min-width:54px;text-align:center;padding:2px 8px;border-radius:6px;background:var(--data);color:#fff}
+.mkey{font-family:var(--f-mono);font-weight:700}
+.quiz .qq{font-weight:700;margin-bottom:8px}.qopts{display:flex;flex-wrap:wrap;gap:8px}
+.qopt{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tablewrap{overflow-x:auto}
+.trt{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.trt th,.trt td{border:1px solid var(--line);padding:6px;vertical-align:middle}
+.trt th{background:var(--fig-bg);font-family:var(--f-display)}
+.trt td.say{font-weight:700;min-width:150px}
+.act select{font:inherit;font-size:14px;width:100%;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.crow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px;border:2px solid transparent;border-radius:10px}
+.crow+.crow{margin-top:4px}.crow .say{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.cchip{font:inherit;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:2px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}
+.cchip.on{background:var(--c);color:#fff}
+.hintd,.ansd{margin-top:8px}.hintd summary,.ansd summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.chart{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px;padding:12px;border-radius:10px;background:var(--fig-bg)}
+.chart .node{padding:9px 16px;border-radius:10px;font-weight:700;text-align:center}
+.chart .hat{background:var(--event);color:#3b2a00;border-radius:22px 22px 10px 10px}
+.chart .ar{font-weight:700;color:var(--muted)}
+.dia{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 18px;border:2px dashed var(--control);border-radius:28px;background:var(--panel)}
+.dl{font-weight:700;font-size:14px}
+.branch{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%}
+.yes,.no{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:230px}
+.node.none{border:2px solid var(--line);background:var(--panel);font-weight:500}
+.slot{min-width:220px;min-height:42px;border:2px dashed var(--muted);border-radius:10px;display:flex;align-items:stretch;justify-content:center;background:var(--panel)}
+.slot:empty::after{content:"（空格）";align-self:center;color:var(--muted);font-size:13px}
+.slot .tcard{flex:1}
+.slot.ok{border-style:solid;border-color:var(--ok)}.slot.bad{border-style:solid;border-color:var(--bad)}
+.fc.passed .chart .tcard{border-color:var(--c);box-shadow:inset 8px 0 0 var(--c)}
+.fc.passed .chart .tcard::after{content:" → " attr(data-cn);font-size:12px;font-weight:700;color:var(--c)}
+.lock .lockmsg{padding:12px;border-radius:10px;border:2px dashed var(--line);background:var(--fig-bg);font-size:14px}
+.lock .teach{display:block;margin-top:6px;font:inherit;font-size:12px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.lock:not(.open) .ansd{display:none}.lock.open .lockmsg{display:none}
+.lock.open .ansd{display:block}
+@media (max-width:640px){.slot{min-width:0;width:100%}.yes,.no{min-width:0;width:100%}}
+</style>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">SCRATCH 3 · 資訊課 · 四年級 · 大橋運動會系列</div>
+    <h1>運動會賽跑 思考版 第1節<small>男生跑起來</small></h1>
+    <p class="credit">思考版：先用<b>白話</b>說出遊戲怎麼玩 → 當<b>翻譯機</b>，翻成程式要知道的事 → 畫<b>流程圖</b> → 最後才<b>組積木</b>。流程圖驗證通過，積木答案才會打開。</p>
+    <p class="credit">原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</p>
+    <nav class="series" aria-label="運動會賽跑"><a href="sports-think-1.html" class="on">思考版 第1節 男生跑起來（樣本）</a><a href="sports-day.html">原本的第1節（看圖拼積木版）</a><a href="ilc-upload.html" class="ilcpill">⬆ 上傳宜蘭 Scratch</a></nav>
+  </div>
+  <div class="meta">
+    <span class="chip">建議 1–2 節課</span>
+    <span class="chip">沒有新積木・重點是先想再拼</span>
+    <button class="btn solid" id="presentBtn" type="button">投影模式（一次一步）</button>
+  </div>
+</header>
+<div class="tabbar" role="tablist"><button type="button" role="tab" data-k="lesson" aria-selected="true">教學步驟</button><button type="button" role="tab" data-k="skills" aria-selected="false">技能統整（累計）</button></div>
+<div id="tabLesson">
+<div class="hero">
+  <div class="stagebox">
+    <div class="stagebar">
+      <span class="ib" id="flagBtn" title="綠旗：開始" role="button" tabindex="0" aria-label="綠旗開始"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 22V3" stroke="#45993D" stroke-width="2.4" stroke-linecap="round"/><path d="M6 4c4-3 7 3 12 0v10c-5 3-8-3-12 0z" fill="#4CBF56" stroke="#45993D" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      <span class="ib" id="stopBtn" title="停止" role="button" tabindex="0" aria-label="停止"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 2h10l5 5v10l-5 5H7l-5-5V7z" fill="#EC5959"/></svg></span>
+      <span>按綠旗開始：輪流按 Z、X（手機按下面的按鈕）</span>
+    </div>
+    <div class="stage" id="stage"><div class="inner" id="inner">
+      <img class="bd" alt="" src="files/sports/bd_track.png">
+      <img class="sp" alt="終點" src="files/sports/finish.svg" style="left:436.2px;top:134.3px;width:5.6px;height:218.39999999999998px">
+      <img class="sp" id="boy" alt="男生"><div class="bub" id="boyB" hidden></div>
+      <div class="mon">男生要按 <b id="vBoy">不能跑</b></div>
+    </div></div>
+    <div class="keys"><button class="btn" type="button" data-k="Z">Z</button><button class="btn" type="button" data-k="X">X</button></div>
+    <div class="status" id="status">狀態：<b>還沒開始</b>（按綠旗）</div>
+    <div class="ctl"><label for="demoIf">示範</label><span><input id="demoIf" type="checkbox"> 拿掉 <b>如果 男生要按 = Z</b>，按住同一個鍵不放看看（作弊！）</span></div>
+  </div>
+  <div class="goals">
+    <h2>這一節學生會學到</h2>
+    <ol><li><b>先想再拼</b>：把遊戲用白話說出來、排出順序。</li><li>當<b>翻譯機</b>：白話 → 誰？什麼時候？做什麼？有沒有條件？→ 去哪一類找積木。</li><li>自己發現：要「<b>記住</b>輪到哪隻腳」→ 用 <b>變數</b>；「<b>輪到才可以</b>」→ 用 <b>如果</b>。</li><li>畫好<b>流程圖</b>，再照流程圖組積木。</li></ol>
+    <div class="time"><div class="timeline"><span class="mono">5 分</span><span>試玩、看示範</span><span>★</span><span class="mono">8 分</span><span>白話：排順序、想一想</span><span>步驟 1–2</span><span class="mono">8 分</span><span>翻譯：4 個問題、去哪一類找</span><span>步驟 3–4</span><span class="mono">8 分</span><span>流程圖：按 z、按 x</span><span>步驟 5–6</span><span class="mono">12 分</span><span>組積木、試玩</span><span>步驟 7–9</span><span class="mono">4 分</span><span>對答案、除錯、存檔</span><span>步驟 10–13</span></div>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">這一節<b>沒有新積木</b>，新的是「先想再拼」的方法：<b>白話 → 翻譯 → 流程圖 → 積木</b>。時間不夠可以分成 2 節：第 1 節做到流程圖，第 2 節組積木。</p>
+    </div>
+  </div>
+</div>
+<nav class="steps" id="nav"></nav>
+<section class="step quick" id="s0" data-t="開學生檔" data-g="開始">
+  <div class="shead"><span class="num">0</span><h2>打開老師給的學生檔</h2><span class="chip">2 分鐘</span><span class="chip old">學過</span></div>
+  <p class="goal">開啟 <b>scratch.mit.edu</b> → <span class="ui">創造</span> → <span class="ui">檔案</span> → <span class="ui">從你的電腦挑選</span>，選 <b class="mono">運動會賽跑_第1節_學生檔.sb3</b>。角色區有 <b>男生</b>（5 個走路造型）、<b>終點</b>、copyright 3 個角色；變數 <b>男生要按</b> 老師已經建立好了。<b>先不要寫程式</b>，跟著下面的步驟先想。</p>
+  <div class="note warn"><b class="h">要用網頁版 Scratch 開</b>角色的圖是 Scratch 角色庫的，用網頁版打開時才會自動載入。</div>
+</section><section class="step" id="sDemo" data-t="看示範" data-g="開始">
+  <div class="shead"><span class="num">★</span><h2>先看示範：男生怎麼跑？</h2><span class="chip">5 分鐘</span></div>
+  <p class="goal">按下面的按鈕看示範動畫，或在上面的舞台自己玩玩看。看完用<b>自己的話</b>說說看：按什麼鍵？男生會怎樣？什麼時候<b>不會</b>動？</p>
+  <div class="actbar left"><button type="button" class="btn solid" data-demo>▶ 看示範動畫</button></div><div class="note tip"><b class="h">老師提問（先不要說答案）</b>「一直按 z，男生會跑嗎？」「為什麼要左右輪流？」讓學生先猜，下面的步驟會自己找到答案。</div>
+</section><div class="part"><span class="tag">一、白話</span><h2>用自己的話說：發生了什麼事？</h2></div><section class="step" id="s1" data-t="排順序" data-g="白話">
+  <div class="shead"><span class="num">1</span><h2>排一排：按下綠旗以後，依序發生什麼事？</h2><span class="chip">5 分鐘</span></div>
+  <p class="goal">把卡片照順序排好，再按「驗證並模擬」。排對了，小跑道會照你的順序跑一次，看看「變數」怎麼變。</p>
+  <div class="act order" data-ans="f,g,mL,z,r,mR,x,r,mL" data-hint="想一想：起跑時右腳已經在前面，第一步要跨哪一隻腳？跨完一步以後，要先「記住」什麼？">
+  <div class="lbl">卡片（點一下放進下面）</div><div class="pool"><button type="button" class="tcard" data-k="f" data-do="flag">🟢 按下綠旗</button><button type="button" class="tcard" data-k="g" data-do="home">男生回到跑道最左邊（起跑位置）</button><button type="button" class="tcard" data-k="mL" data-do="varL">記住：下一步要跨「左腳」</button><button type="button" class="tcard" data-k="z" data-do="keyz">⌨️ 按 z（左腳）</button><button type="button" class="tcard" data-k="r" data-do="run">男生往前跑一步，腳動一下</button><button type="button" class="tcard" data-k="mR" data-do="varR">記住：下一步換「右腳」</button><button type="button" class="tcard" data-k="x" data-do="keyx">⌨️ 按 x（右腳）</button><button type="button" class="tcard" data-k="r" data-do="run">男生往前跑一步，腳動一下</button><button type="button" class="tcard" data-k="mL" data-do="varL">記住：下一步換「左腳」</button></div>
+  <div class="lbl">按下綠旗以後，依序發生的事</div><ol class="slots"></ol>
+  <div class="mini" aria-hidden="true"><div class="mtrack"><span class="runner">🏃</span><span class="mfin">🏁</span></div>
+    <div class="mrow"><span class="mvar">變數「男生要按」（下一步要跨的腳）：<b>？</b></span><span class="mkey"></span></div></div>
+  <div class="actbar"><button type="button" class="btn redo">再排一次</button><button type="button" class="btn solid check">驗證並模擬</button></div>
+  <div class="fb" aria-live="polite"></div>
+</div>
+</section><section class="step" id="s2" data-t="想一想" data-g="白話">
+  <div class="shead"><span class="num">2</span><h2>想一想：一直按 z 會怎樣？</h2><span class="chip">3 分鐘</span></div>
+  <p class="goal">先自己想，再點答案。</p>
+  <div class="act quiz"><div class="qq">男生剛用左腳（z）跑了一步。<b>如果再按一次 z</b>，會發生什麼事？</div><div class="qopts"><button type="button" class="qopt" data-fb="不對喔！這樣一直按 z 就能跑，不用輪流了。真正的跑步是左、右腳輪流。">再往前跑一步</button><button type="button" class="qopt" data-fb="答對了！左腳跑完，下一步輪到右腳；<b>要輪到才可以跑</b>，這就是「條件」。" data-ok=1>不會動，因為現在輪到右腳</button><button type="button" class="qopt" data-fb="不會喔，回起跑位置是按綠旗才會做的事。">跑回起跑位置</button></div><div class="fb" aria-live="polite"></div></div><div class="act quiz"><div class="qq">程式要怎麼知道「<b>現在輪到哪一隻腳</b>」？</div><div class="qopts"><button type="button" class="qopt" data-fb="造型會一直換，不好判斷是哪隻腳。">看男生現在的造型</button><button type="button" class="qopt" data-fb="答對了！白話裡出現「<b>記住</b>」，程式就要用 <b>變數</b>。老師已經幫你建好一個變數，叫「男生要按」。" data-ok=1>用一個變數把它<b>記住</b></button><button type="button" class="qopt" data-fb="按鍵只知道「被按了」，不知道上一步按了什麼。">按鍵自己會知道</button></div><div class="fb" aria-live="polite"></div></div><div class="note check"><b class="h">翻譯機的第一條規則</b>白話裡出現「<b>記住</b>」→ 程式要用 <b>變數</b>；出現「<b>要…才可以</b>」→ 程式要用 <b>如果</b>。</div>
+</section><div class="part"><span class="tag">二、翻譯</span><h2>翻譯機：把白話翻成程式要知道的事</h2></div><section class="step" id="s3" data-t="4個問題" data-g="翻譯">
+  <div class="shead"><span class="num">3</span><h2>翻譯機：誰？什麼時候？做什麼？有沒有條件？</h2><span class="chip">5 分鐘</span></div>
+  <p class="goal">每一句白話，都翻成程式要知道的 4 件事。選好以後按「驗證」。</p>
+  <div class="act tr" data-unlock="tr"><div class="tablewrap"><table class="trt"><tr><th>白話</th><th>誰？</th><th>什麼時候？</th><th>做什麼？</th><th>有沒有條件？</th></tr><tr><td class="say">「按綠旗，男生回到起跑位置，準備跨左腳」</td><td data-h="誰？"><select data-a="男生" aria-label="誰"><option value="">— 選 —</option><option>男生</option><option>舞台</option><option>終點</option></select></td><td data-h="什麼時候？"><select data-a="按下綠旗" aria-label="什麼時候"><option value="">— 選 —</option><option>按下綠旗</option><option>按下 z</option><option>按下 x</option></select></td><td data-h="做什麼？"><select data-a="回到起跑位置、記住下一步跨左腳" aria-label="做什麼"><option value="">— 選 —</option><option>回到起跑位置、記住下一步跨左腳</option><option>跑一步、腳動一下、記住下一步換右腳</option><option>跑一步、腳動一下、記住下一步換左腳</option><option>說出跑了幾秒</option></select></td><td data-h="有沒有條件？"><select data-a="沒有條件" aria-label="有沒有條件"><option value="">— 選 —</option><option>沒有條件</option><option>要輪到左腳（Z）才可以</option><option>要輪到右腳（X）才可以</option></select></td></tr><tr><td class="say">「按 z，男生跑一步」</td><td data-h="誰？"><select data-a="男生" aria-label="誰"><option value="">— 選 —</option><option>男生</option><option>舞台</option><option>終點</option></select></td><td data-h="什麼時候？"><select data-a="按下 z" aria-label="什麼時候"><option value="">— 選 —</option><option>按下綠旗</option><option>按下 z</option><option>按下 x</option></select></td><td data-h="做什麼？"><select data-a="跑一步、腳動一下、記住下一步換右腳" aria-label="做什麼"><option value="">— 選 —</option><option>回到起跑位置、記住下一步跨左腳</option><option>跑一步、腳動一下、記住下一步換右腳</option><option>跑一步、腳動一下、記住下一步換左腳</option><option>說出跑了幾秒</option></select></td><td data-h="有沒有條件？"><select data-a="要輪到左腳（Z）才可以" aria-label="有沒有條件"><option value="">— 選 —</option><option>沒有條件</option><option>要輪到左腳（Z）才可以</option><option>要輪到右腳（X）才可以</option></select></td></tr><tr><td class="say">「按 x，男生跑一步」</td><td data-h="誰？"><select data-a="男生" aria-label="誰"><option value="">— 選 —</option><option>男生</option><option>舞台</option><option>終點</option></select></td><td data-h="什麼時候？"><select data-a="按下 x" aria-label="什麼時候"><option value="">— 選 —</option><option>按下綠旗</option><option>按下 z</option><option>按下 x</option></select></td><td data-h="做什麼？"><select data-a="跑一步、腳動一下、記住下一步換左腳" aria-label="做什麼"><option value="">— 選 —</option><option>回到起跑位置、記住下一步跨左腳</option><option>跑一步、腳動一下、記住下一步換右腳</option><option>跑一步、腳動一下、記住下一步換左腳</option><option>說出跑了幾秒</option></select></td><td data-h="有沒有條件？"><select data-a="要輪到右腳（X）才可以" aria-label="有沒有條件"><option value="">— 選 —</option><option>沒有條件</option><option>要輪到左腳（Z）才可以</option><option>要輪到右腳（X）才可以</option></select></td></tr></table></div>
+  <div class="actbar"><button type="button" class="btn solid check">驗證</button></div><div class="fb" aria-live="polite"></div></div><div class="note tip"><b class="h">為什麼要問這 4 個問題？</b><b>誰</b> → 程式寫在哪個角色身上；<b>什麼時候</b> → 用哪一個黃色帽子積木；<b>做什麼</b> → 下面接什麼積木；<b>有沒有條件</b> → 要不要用「如果」。</div>
+</section><section class="step" id="s4" data-t="去哪找" data-g="翻譯">
+  <div class="shead"><span class="num">4</span><h2>去哪一類找？幫白話配上積木的顏色</h2><span class="chip">3 分鐘</span></div>
+  <p class="goal">每一句白話，點一個積木分類。不確定可以打開下面的「翻譯機對照卡」。</p>
+  <div class="act col"><div class="crow" data-a="event"><span class="say">「按下綠旗的時候」</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="event"><span class="say">「按下 z 的時候」</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="motion"><span class="say">「回到起跑位置」</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="motion"><span class="say">「往前跑一步」</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="looks"><span class="say">「腳動一下」（換下一個姿勢）</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="looks"><span class="say">「說一句加油的話」</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="control"><span class="say">「<b>如果</b>輪到左腳，<b>才</b>可以跑」</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="op"><span class="say">「是不是 Z？」（比一比一不一樣）</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div><div class="crow" data-a="data"><span class="say">「<b>記住</b>下一步要跨哪隻腳」</span><span class="chips"><button type="button" class="cchip c-event" data-c="event">事件</button><button type="button" class="cchip c-motion" data-c="motion">動作</button><button type="button" class="cchip c-looks" data-c="looks">外觀</button><button type="button" class="cchip c-control" data-c="control">控制</button><button type="button" class="cchip c-op" data-c="op">運算</button><button type="button" class="cchip c-data" data-c="data">變數</button></span></div>
+  <div class="actbar"><button type="button" class="btn solid check">驗證</button></div><div class="fb" aria-live="polite"></div></div>
+<details class="hintd"><summary>需要提示？打開「翻譯機對照卡」</summary><table class="debug"><tr><th>白話裡出現…</th><th>去哪一類找</th></tr><tr><td>「當…的時候」「按下…」</td><td><span class="cat c-event">事件（黃）</span></td></tr><tr><td>「走、跑、回到…位置」</td><td><span class="cat c-motion">動作（藍）</span></td></tr><tr><td>「說、換樣子、出現、消失」</td><td><span class="cat c-looks">外觀（紫）</span></td></tr><tr><td>「如果…就…」「要…才可以」「一直」「等到」</td><td><span class="cat c-control">控制（橘）</span></td></tr><tr><td>「比一比：一樣嗎？大於？」</td><td><span class="cat c-op">運算（綠）</span></td></tr><tr><td>「碰到…了嗎？」「計時」</td><td><span class="cat c-sensing">偵測（淺藍）</span></td></tr><tr><td>「記住、算幾次、輪到誰」</td><td><span class="cat c-data">變數（深橘）</span></td></tr></table></details>
+</section><div class="part"><span class="tag">三、流程圖</span><h2>把翻譯排成流程圖</h2></div><section class="step" id="s5" data-t="z 流程圖" data-g="流程圖">
+  <div class="shead"><span class="num">5</span><h2>按 z 的流程圖</h2><span class="chip">4 分鐘</span></div>
+  <p class="goal">把卡片放進流程圖的空格：◇ 要問「輪到左腳了嗎」，「是」的下面放 3 件要做的事。有幾張是<b>陷阱</b>，用不到！</p>
+  <div class="act fc" data-cond="cZ" data-acts="mv,nx,sX" data-unlock="fc1">
+  <div class="lbl">卡片（點一下就會放進流程圖；點流程圖裡的卡片會拿回來）</div><div class="bank"><button type="button" class="tcard" data-k="cZ" data-type="cond" data-cn="運算" style="--c:var(--op)">男生要按 ＝ Z ？</button><button type="button" class="tcard" data-k="cX" data-type="cond" data-cn="運算" style="--c:var(--op)">男生要按 ＝ X ？</button><button type="button" class="tcard" data-k="mv" data-type="act" data-cn="動作" style="--c:var(--motion)">往前移動 10 點</button><button type="button" class="tcard" data-k="nx" data-type="act" data-cn="外觀" style="--c:var(--looks)">造型換成下一個（腳動）</button><button type="button" class="tcard" data-k="sX" data-type="act" data-cn="變數" style="--c:var(--data)">記住：男生要按 設為 X</button><button type="button" class="tcard" data-k="sZ" data-type="act" data-cn="變數" style="--c:var(--data)">記住：男生要按 設為 Z</button><button type="button" class="tcard" data-k="say" data-type="act" data-cn="外觀" style="--c:var(--looks)">說出「我贏了！」</button></div>
+  <div class="chart">
+    <div class="node hat">⌨️ 按下 z 的時候</div><div class="ar">↓</div>
+    <div class="dia"><span class="dl">◇ 輪到這隻腳了嗎？</span><div class="slot" data-type="cond"></div></div>
+    <div class="branch"><div class="yes"><div class="ar">↓ 是</div><div class="slot" data-type="act"></div><div class="slot" data-type="act"></div><div class="slot" data-type="act"></div></div>
+      <div class="no"><div class="ar">→ 否</div><div class="node none">什麼都不做（不會動）</div></div></div>
+  </div>
+  <div class="actbar"><button type="button" class="btn redo">全部拿回來</button><button type="button" class="btn solid check">驗證</button></div>
+  <div class="fb" aria-live="polite"></div>
+</div>
+</section><section class="step" id="s6" data-t="x 流程圖" data-g="流程圖">
+  <div class="shead"><span class="num">6</span><h2>換你做：按 x 的流程圖</h2><span class="chip">4 分鐘</span></div>
+  <p class="goal">自己做做看。做完比一比：<b>跟 z 的流程圖，哪幾格不一樣？</b>那就是等一下要改的地方。</p>
+  <div class="act fc" data-cond="cX" data-acts="mv,nx,sZ" data-unlock="fc2">
+  <div class="lbl">卡片（點一下就會放進流程圖；點流程圖裡的卡片會拿回來）</div><div class="bank"><button type="button" class="tcard" data-k="cZ" data-type="cond" data-cn="運算" style="--c:var(--op)">男生要按 ＝ Z ？</button><button type="button" class="tcard" data-k="cX" data-type="cond" data-cn="運算" style="--c:var(--op)">男生要按 ＝ X ？</button><button type="button" class="tcard" data-k="mv" data-type="act" data-cn="動作" style="--c:var(--motion)">往前移動 10 點</button><button type="button" class="tcard" data-k="nx" data-type="act" data-cn="外觀" style="--c:var(--looks)">造型換成下一個（腳動）</button><button type="button" class="tcard" data-k="sX" data-type="act" data-cn="變數" style="--c:var(--data)">記住：男生要按 設為 X</button><button type="button" class="tcard" data-k="sZ" data-type="act" data-cn="變數" style="--c:var(--data)">記住：男生要按 設為 Z</button><button type="button" class="tcard" data-k="say" data-type="act" data-cn="外觀" style="--c:var(--looks)">說出「我贏了！」</button></div>
+  <div class="chart">
+    <div class="node hat">⌨️ 按下 x 的時候</div><div class="ar">↓</div>
+    <div class="dia"><span class="dl">◇ 輪到這隻腳了嗎？</span><div class="slot" data-type="cond"></div></div>
+    <div class="branch"><div class="yes"><div class="ar">↓ 是</div><div class="slot" data-type="act"></div><div class="slot" data-type="act"></div><div class="slot" data-type="act"></div></div>
+      <div class="no"><div class="ar">→ 否</div><div class="node none">什麼都不做（不會動）</div></div></div>
+  </div>
+  <div class="actbar"><button type="button" class="btn redo">全部拿回來</button><button type="button" class="btn solid check">驗證</button></div>
+  <div class="fb" aria-live="polite"></div>
+</div>
+</section><div class="part" data-sp="b"><span class="tag">四、組積木</span><h2>照流程圖組積木（全部寫在「男生」身上）</h2></div><section class="step" id="s7" data-sp="b" data-t="① 綠旗" data-g="男生">
+  <div class="shead"><span class="num">7</span><h2>① 綠旗：回到起跑位置、記住先跨左腳</h2><span class="chip">4 分鐘</span><span class="chip old">學過的積木</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>看翻譯表第 1 列：<b>誰</b>＝男生，所以先點 <b>男生</b>。</span></li><li><span>「按下綠旗的時候」→ 去 <span class="cat c-event">事件</span> 找帽子積木。</span></li><li><span>「回到起跑位置」→ 去 <span class="cat c-motion">動作</span> 找。位置是 <b>x: -202、y: 22</b>（看右邊的座標圖）。</span></li><li><span>「記住下一步跨左腳」→ 去 <span class="cat c-data">變數</span> 找。<b>男生要按</b> 要設成什麼？</span></li><li><span>（加分）說一句加油的話 → <span class="cat c-looks">外觀</span>。</span></li></ol><div class="note check"><b class="h">✔ 試試看</b>把男生拖到舞台中間，再按<b>綠旗</b> → 男生回到最左邊的起跑位置。</div></div><div class="fig"><div class="lock" data-need="tr"><div class="lockmsg">🔒 先完成<b>步驟 3 翻譯機</b>，按「驗證」通過，答案才會打開。<button type="button" class="teach">老師直接打開</button></div><details class="ansd"><summary>看答案（積木）</summary><figure class="blocks" data-who="b"><div data-script="b1a"></div><figcaption>男生 ①：回到起跑位置、先輪到 Z</figcaption></figure></details></div><figure><div data-fig="xy"></div><figcaption>x 是左右、y 是上下：起跑位置 x -202、y 22</figcaption></figure><figure><div data-fig="stance"></div><figcaption>右腳已經在前面了，下一步跨左腳 → 設 Z</figcaption></figure></div></div>
+</section><section class="step" id="s8" data-sp="b" data-t="② 按 z" data-g="男生">
+  <div class="shead"><span class="num">8</span><h2>② 照「按 z 的流程圖」組積木</h2><span class="chip">5 分鐘</span><span class="chip old">學過的積木</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>流程圖最上面「按下 z 的時候」→ <span class="cat c-event">事件</span>。</span></li><li><span>◇「輪到左腳了嗎？」→ 去 <span class="cat c-control">控制</span> 找「如果 ◇ 那麼」；◇ 裡的「比一比」→ 去 <span class="cat c-op">運算</span> 找「＝」，左邊放 <span class="cat c-data">男生要按</span>、右邊打 <b>Z</b>。</span></li><li><span>「是」下面 3 件事 → 分別去 <span class="cat c-motion">動作</span>、<span class="cat c-looks">外觀</span>、<span class="cat c-data">變數</span> 找，放進「如果」裡面。</span></li><li><span>「否」什麼都不做 → <b>不用拼</b>！</span></li></ol><div class="note check"><b class="h">✔ 試試看</b>按綠旗，按一下 <b>z</b> → 往前一步。<b>再按 z → 不會動</b>，跟你在步驟 2 想的一樣嗎？</div></div><div class="fig"><div class="lock" data-need="fc1"><div class="lockmsg">🔒 先完成<b>步驟 5 按 z 的流程圖</b>，按「驗證」通過，答案才會打開。<button type="button" class="teach">老師直接打開</button></div><details class="ansd"><summary>看答案（積木）</summary><figure class="blocks" data-who="b"><div data-script="bz"></div><figcaption>男生 ②：按 z</figcaption></figure></details></div><figure><div data-fig="turn"></div><figcaption>z＝左腳、x＝右腳：變數「男生要按」記住下一步該哪一隻腳</figcaption></figure></div></div>
+</section><section class="step" id="s9" data-sp="b" data-t="③ 按 x" data-g="男生">
+  <div class="shead"><span class="num">9</span><h2>③ 照「按 x 的流程圖」組積木</h2><span class="chip">3 分鐘</span><span class="chip old">學過的操作</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>小技巧：在 ② 的帽子積木按右鍵 → <b>複製</b>。</span></li><li><span>對照步驟 6：<b>x 的流程圖和 z 的流程圖哪幾格不一樣？</b>就改那幾個地方。</span></li></ol><div class="note check"><b class="h">✔ 試試看</b>按綠旗，<b>z、x、z、x</b> 輪流按 → 男生一直往前跑！一直按同一個鍵 → 不會動。</div></div><div class="fig"><div class="lock" data-need="fc2"><div class="lockmsg">🔒 先完成<b>步驟 6 按 x 的流程圖</b>，按「驗證」通過，答案才會打開。<button type="button" class="teach">老師直接打開</button></div><details class="ansd"><summary>看答案（積木）</summary><figure><div data-fig="diff"></div><figcaption>② 和 ③ 只差這 3 個地方</figcaption></figure><figure class="blocks" data-who="b"><div data-script="bx"></div><figcaption>男生 ③：按 x</figcaption></figure></details></div></div></div>
+</section><div class="part"><span class="tag">整合</span><h2>對答案、除錯、挑戰、存檔</h2></div><section class="step" id="s10" data-t="完整程式" data-g="收尾">
+  <div class="shead"><span class="num">10</span><h2>每個角色的完整程式</h2><span class="chip">2 分鐘</span></div>
+  <p class="goal">這一節只有 <b>男生</b> 有程式（3 段）。對照你的流程圖：每一格都變成一塊積木了嗎？</p>
+  <div class="lock" data-need="fc2"><div class="lockmsg">🔒 先完成<b>步驟 6 按 x 的流程圖</b>，按「驗證」通過，答案才會打開。<button type="button" class="teach">老師直接打開</button></div><details class="ansd"><summary>看答案（積木）</summary><div class="sprbox" data-spr="b"><div class="sprbody"><figure class="blocks"><div data-script="b1a"></div><figcaption>男生 ①</figcaption></figure><figure class="blocks"><div data-script="bz"></div><figcaption>男生 ②</figcaption></figure><figure class="blocks"><div data-script="bx"></div><figcaption>男生 ③</figcaption></figure></div></div></details></div>
+</section>
+<section class="step" id="s11" data-t="除錯" data-g="收尾">
+  <div class="shead"><span class="num">11</span><h2>測試與除錯：回去看流程圖</h2><span class="chip">2 分鐘</span></div>
+  <table class="debug"><tr><th>發生什麼事</th><th>可能原因</th><th>怎麼修</th></tr><tr><td>按 z 完全不會動</td><td>一開始沒有「記住先跨左腳」，或 ＝ 右邊打錯字</td><td>流程圖 ①：男生要按 設為 Z</td></tr><tr><td>按一下 z 就不會再動</td><td>按 x 的 ◇ 還是問「＝ Z」</td><td>x 流程圖的 ◇ 要問 ＝ X</td></tr><tr><td>一直按 z 也會跑</td><td>「是」下面少了「記住換右腳」</td><td>加上 男生要按 設為 X</td></tr><tr><td>開始時不在最左邊</td><td>定位到 的 x、y 打錯</td><td>定位到 x: -202　y: 22</td></tr></table>
+  <p style="margin-top:8px">☐ 一直按同一個鍵不會跑　☐ 輪流按會跑、腳會動　☐ 再按綠旗回到起跑位置</p>
+</section>
+<section class="step" id="s12" data-t="挑戰" data-g="收尾">
+  <div class="shead"><span class="num">12</span><h2>挑戰：先說白話，再改程式</h2><span class="chip">做完的同學</span></div>
+  <div class="cols"><div class="how stack"><ol><li><span>白話：「每一步跨更大」→ 要改哪一格？（提示：動作）</span></li><li><span>白話：「起跑前喊一句自己的口號」→ 要改哪一格？</span></li><li><span>白話：「跑到終點要停下來」→ 翻譯看看：誰？什麼時候？做什麼？（下一節會做）</span></li></ol></div><div class="fig"><figure class="blocks"><div data-script="ch1"></div><figcaption>挑戰 1 的答案</figcaption></figure></div></div>
+</section>
+<section class="step quick" id="sSave" data-t="存檔" data-g="收尾">
+  <div class="shead"><span class="num">13</span><h2>存檔</h2><span class="chip">2 分鐘</span><span class="chip old">學過</span></div>
+  <p class="goal"><span class="ui">檔案</span> → <span class="ui">下載到你的電腦</span>，檔名 <b class="mono">運動會賽跑_座號姓名.sb3</b>。<b>下一節會接著用這個檔案</b>，一定要存好。</p>
+</section>
+</div>
+<div id="tabSkills" hidden>
+  <section class="blk">
+    <div class="sumrow" id="sumrow"></div>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num re">◎</span><h2>學習歷程：每一課學了什麼</h2></div>
+    <div class="road" id="road"></div>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num">新</span><h2 id="newestTitle">最新一課新學的</h2></div>
+    <div class="kgrid" id="newGrid"></div>
+    <h3 class="sub">新的操作技能</h3>
+    <ul class="ops" id="newOps"></ul>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num re">全</span><h2>到目前為止學會的全部積木</h2></div>
+    <div class="filters" id="filters" role="group" aria-label="依課次篩選"></div>
+    <div id="allCats"></div>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="num re">技</span><h2>全部操作技能與觀念</h2></div>
+    <div class="two"><div class="list"><h3>操作技能</h3><ul id="allOps"></ul></div><div class="list"><h3>重要觀念</h3><ul id="allIdeas"></ul></div></div>
+  </section>
+</div>
+
+
+<footer><span>運動會賽跑 思考版 第1節：男生跑起來 教學步驟 · v3.0 · 2026-12-16</span><span>原作：王聖閔老師「大橋運動會」賽跑遊戲（Cona 老師 114 運動會版），改寫成四年級版</span></footer>
+</div>
+<div class="pbar" id="pbar" hidden>
+  <button class="btn" id="prev" type="button">← 上一步</button>
+  <span class="mono" id="pcount">1 / 12</span>
+  <button class="btn solid" id="next" type="button">下一步 →</button>
+  <button class="btn" id="exitP" type="button">離開投影</button>
+</div>
+
+<script src="assets/scratch-blocks.js"></script>
+<script>
+
+const HAT={t:'hat',c:'event',p:['當',{flag:1},'被點擊']};
+const KEYHAT=k=>({t:'hat',c:'event',p:['當',{dd:k},'鍵被按下']});
+const RECV=n=>({t:'hat',c:'event',p:['當收到訊息',{dd:n}]});
+const BCAST=n=>({t:'s',c:'event',p:['廣播訊息',{dd:n}]});
+const T=v=>({rep:{c:'data',p:[v]}});
+const EQ=(v,x)=>({bool:{c:'operators',p:[T(v),'=',{n:x}]}});
+const IF=(cond,inn)=>({t:'c',c:'control',p:['如果',cond,'那麼'],in:inn});
+const TOUCH=n=>({bool:{c:'sensing',p:['碰到',{dd:n},'？']}});
+const WAITU=c=>({t:'s',c:'control',p:['等待直到',c]});
+const GOTO=n=>({t:'s',c:'motion',p:['定位到',{dd:n},'位置']});
+const GOTOXY=(x,y)=>({t:'s',c:'motion',p:['定位到 x:',{n:String(x)},'y:',{n:String(y)}]});
+const MOVE=n=>({t:'s',c:'motion',p:['移動',{n:String(n)},'點']});
+const NEXT={t:'s',c:'looks',p:['造型換成下一個']};
+const SETV=(v,x)=>({t:'s',c:'data',p:['變數',{dd:v},'設為',{n:x}]});
+const RESET={t:'s',c:'sensing',p:['計時器重置']};
+const SAY=(m,s)=>({t:'s',c:'looks',p:['說出',{n:m},'持續',{n:String(s)},'秒']});
+const SAYT={t:'s',c:'looks',p:['說出',{rep:{c:'sensing',p:['計時器']}},'持續',{n:'3'},'秒']};
+const SOUND=n=>({t:'s',c:'sound',p:['播放音效',{dd:n}]});
+const STOP={t:'s',c:'control',cap:1,p:['停止',{dd:'全部'}]};
+const run1=(v,a,start)=>[HAT,GOTOXY(...start),SETV(v,a.toUpperCase()),RESET,SAY('輪流按 '+a+'、'+(a==='Z'?'X':'2')+'，跑到終點！',2)];
+const keyS=(v,a,b)=>[KEYHAT(a.toLowerCase()),IF(EQ(v,a),[MOVE(10),NEXT,SETV(v,b)])];
+const run2=(v,a,b,start)=>[HAT,GOTOXY(...start),SETV(v,'不能跑'),SAY('輪流按 '+a+'、'+b+'，跑到終點！',2)];
+const go2=(v,a)=>[RECV('開始'),SETV(v,a),WAITU(TOUCH('終點')),BCAST('比賽結束'),SAY('我贏了！',3)];
+const SCRIPTS={
+  b1:run1('男生要按','Z',[-202,22]), bz:keyS('男生要按','Z','X'), bx:keyS('男生要按','X','Z'),
+  b4:[HAT,WAITU(TOUCH('終點')),SAYT,STOP],
+  b1n:run2('男生要按','Z','X',[-202,22]), b4n:go2('男生要按','Z'), b5:[RECV('比賽結束'),SETV('男生要按','不能跑')],
+  g1:run2('女生要按','1','2',[-202,-80]), g1k:keyS('女生要按','1','2'), g2k:keyS('女生要按','2','1'), g4:go2('女生要按','1'), g5:[RECV('比賽結束'),SETV('女生要按','不能跑')],
+  r1:[HAT,SOUND('各就位'),SAY('各就位',2),SOUND('預備'),SAY('預備',2),SOUND('起跑槍聲'),SAY('GO！',0.5),RESET,BCAST('開始')],
+  r2:[RECV('比賽結束'),SAYT,STOP],
+  b1a:[HAT,GOTOXY(-202,22),SETV('男生要按','Z'),SAY('輪流按 Z、X，跑到終點！',2)],
+  g1a:run1('女生要按','1',[-202,-80]), g4a:[HAT,WAITU(TOUCH('終點')),SAYT,STOP],
+  ch1:[MOVE(15)], ch2:[SAY('大橋加油！',3)]
+};
+document.querySelectorAll('[data-script]').forEach(el=>{el.innerHTML=renderScript(SCRIPTS[el.dataset.script]);});
+
+/* ---------- 角色標示：程式寫在哪個角色身上 ---------- */
+const WHO={b:['男生','#B4532A','https://cdn.assets.scratch.mit.edu/internalapi/asset/d6cc9814f7a6640e4c2b1a4276987dc5.png/get/'],g:['女生','#C2416F','https://cdn.assets.scratch.mit.edu/internalapi/asset/dc6a584704c09a3fbafb9825635a9fd4.svg/get/'],rf:['裁判','#1F6F9C','https://cdn.assets.scratch.mit.edu/internalapi/asset/46dde2baba61a7e48463ae8e58441470.svg/get/'],
+fin:['終點','#3B4252','files/sports/finish.svg'],st:['舞台','#1F6F5C','files/sports/bd_track.png']};
+const IMG={bd:'files/sports/bd_track.png'};
+const thumb=(src)=>src?`<img alt="" src="${src}">`:'';
+document.querySelectorAll('.sprbox[data-spr]').forEach(el=>{const [n,c,src]=WHO[el.dataset.spr];el.style.setProperty('--sc',c);
+  const cnt=el.querySelectorAll('[data-script]').length;
+  el.insertAdjacentHTML('afterbegin',`<div class="sprhead">${thumb(src)}<span>角色：${n}</span><small>${cnt?cnt+' 段程式':'沒有程式'}</small></div>`);});
+document.querySelectorAll('figure[data-who]').forEach(el=>{const [n,c,src]=WHO[el.dataset.who];
+  el.insertAdjacentHTML('afterbegin',`<div class="who" style="--sc:${c}">${thumb(src)}寫在「${n}」身上</div>`);});
+
+/* ---------- 依角色上色：每一步驟的顏色＝要點的角色 ---------- */
+document.querySelectorAll('section.step[data-sp]').forEach(sec=>{const [n,c,src]=WHO[sec.dataset.sp];sec.classList.add('sprsec');sec.style.setProperty('--sc',c);
+  sec.querySelector('.num').style.background=c;
+  const msg=sec.dataset.sp==='st'?`先點右下角的 <b>舞台</b>，這一步做在舞台上`:`先在角色區點 <b>${n}</b>，這一步的程式都寫在它身上`;
+  sec.querySelector('.shead').insertAdjacentHTML('afterend',`<div class="sprban">${thumb(src)}<span>${msg}</span></div>`);});
+document.querySelectorAll('.part[data-sp]').forEach(p=>{p.querySelector('.tag').style.background=WHO[p.dataset.sp][1];});
+
+
+const TX=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-family="Noto Sans TC, sans-serif" ${o}>${s}</text>`;
+const ARW=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>`;
+const LN=1;const FIGS={};
+
+FIGS.turn=()=>{
+  // 腳印：L＝左腳（藍，按 z）、R＝右腳（橘，按 x）
+  const FOOT=(x,y,side,sc=1,op=1,rot=0)=>{const c=side==='L'?'#4C97FF':'#FF8C1A',m=side==='L'?-1:1;
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${m*sc} ${sc})" opacity="${op}"><ellipse cx="0" cy="8" rx="13" ry="22" fill="${c}"/><ellipse cx="2" cy="34" rx="9" ry="10" fill="${c}"/>`+
+      [[-9,-19,4.2],[-2,-22,4.6],[5,-21,4.2],[10,-17,3.6],[13,-11,3.2]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`).join('')+`</g>`;};
+  const KEY=(x,y,k,c)=>`<rect x="${x}" y="${y}" width="34" height="34" rx="6" fill="#fff" stroke="${c}" stroke-width="3"/>`+TX(x+17,y+24,k,`text-anchor="middle" font-size="18" font-weight="700" fill="${c}"`);
+  const PILL=(x,y,v)=>`<rect x="${x-46}" y="${y}" width="92" height="22" rx="11" fill="#FF8C1A"/>`+TX(x,y+16,'男生要按 '+v,'text-anchor="middle" font-size="12" font-weight="700" fill="#fff"');
+  let s=`<svg viewBox="0 0 660 500" role="img" aria-label="跑步要左腳右腳輪流：z 是左腳、x 是右腳"><rect width="660" height="500" rx="10" fill="#fff"/>`+ARW('ta','#9AA5B5');
+  s+=TX(330,30,'跑步要「左腳、右腳」輪流踏','text-anchor="middle" font-size="20" font-weight="700" fill="#2A231E"');
+  // 按鍵對照
+  s+=FOOT(170,70,'L',.75)+KEY(196,58,'Z','#4C97FF')+TX(240,82,'左腳','font-size="16" font-weight="700" fill="#4C97FF"');
+  s+=FOOT(400,70,'R',.75)+KEY(426,58,'X','#FF8C1A')+TX(470,82,'右腳','font-size="16" font-weight="700" fill="#FF8C1A"');
+  // 正確：跑道上的腳印
+  s+=`<rect x="20" y="112" width="620" height="196" rx="12" fill="#E8F5EC"/>`+TX(36,136,'✅ 輪流踏：左、右、左、右 → 一直往前跑','font-size="15" font-weight="700" fill="#2C7A4B"');
+  s+=`<rect x="40" y="148" width="580" height="104" rx="6" fill="#C96B4B"/><path d="M40 200H620" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>`;
+  const seq=[['L','z','X'],['R','x','Z'],['L','z','X'],['R','x','Z']];
+  seq.forEach(([f,k,next],i)=>{const x=105+i*125,y=f==='L'?172:208;s+=FOOT(x,y,f,.8,1,90);
+    s+=TX(x,272,'按 '+k+(f==='L'?'（左腳）':'（右腳）'),`text-anchor="middle" font-size="14" font-weight="700" fill="${f==='L'?'#4C97FF':'#FF8C1A'}"`)+PILL(x,278,next);});
+  s+=`<path d="M590 200h22" stroke="#fff" stroke-width="3" marker-end="url(#ta)"/>`+TX(600,186,'🏁','text-anchor="middle" font-size="18"');
+  // 錯誤：同一隻腳踏兩次
+  s+=`<rect x="20" y="322" width="620" height="160" rx="12" fill="#FDECEA"/>`+TX(36,346,'❌ 一直按 z ＝ 左腳踏了又踏？跑不動！','font-size="15" font-weight="700" fill="#B3261E"');
+  s+=FOOT(90,401,'L',.7,1,90)+FOOT(150,401,'L',.7,.45,90);
+  s+=`<path d="M132 378l36 46M168 378l-36 46" stroke="#E5323E" stroke-width="5" stroke-linecap="round"/>`;
+  s+=TX(90,446,'按 z','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"')+TX(150,446,'又按 z','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"');
+  s+=TX(210,382,'踏完左腳，變數已經變成','font-size="14" fill="#2A231E"')+PILL(420,367,'X');
+  s+=TX(210,410,'「如果 男生要按 ＝ Z」不成立 → 不會動','font-size="14" font-weight="700" fill="#B3261E"');
+  s+=TX(210,436,'按著不放也一樣：一定要換右腳（按 x）才會再往前。','font-size="13" fill="#6B5F55"');
+  s+=TX(210,460,'變數「男生要按」就是在記：下一步該哪一隻腳。','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+
+
+FIGS.map1=()=>{let s=`<svg viewBox="0 0 660 300" role="img" aria-label="遊戲怎麼玩"><rect width="660" height="300" rx="10" fill="#fff"/>`+ARW('ma','#B4532A');
+  s+=`<rect x="30" y="60" width="600" height="120" rx="8" fill="#C96B4B"/><path d="M30 120H630" stroke="#fff" stroke-width="2" stroke-dasharray="12 8" opacity=".6"/>`;
+  s+=TX(90,198,'起跑：x -202、y 22','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<rect x="574" y="62" width="8" height="116" fill="#111"/>`+TX(578,198,'終點（黑線）','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<image href="${WHO.b[2]}" x="62" y="70" width="56" height="90"/>`;
+  s+=`<path d="M130 120H560" stroke="#FFE08A" stroke-width="4" marker-end="url(#ma)"/>`;
+  const C=(n,x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}"/>`+TX(x,y+5,n,'text-anchor="middle" font-size="15" font-weight="700" fill="#fff"')+TX(x+20,y+5,t,'font-size="14" font-weight="700" fill="#2A231E"');
+  s+=C('①',60,30,LN===1?'綠旗：回到起跑位置':'綠旗：回到起跑位置、計時器歸零','#B4532A');
+  s+=C('②',250,230,'按 z（左腳）往前一步','#4C97FF');
+  s+=C('③',250,262,'按 x（右腳）往前一步','#FF8C1A');
+  s+=LN===1?C('④',440,30,'碰到終點說秒數（下一節）','#B9B2A8'):C('④',440,30,'碰到終點：說出跑了幾秒','#B4532A');
+  s+=TX(30,290,LN===1?'這一節先寫 ①②③，全部在「男生」身上':'4 段程式全部寫在「男生」身上','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+FIGS.stance=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="起跑姿勢：右腳在前、左腳在後，槍響後左腳先跨出"><rect width="660" height="330" rx="10" fill="#fff"/>`+ARW('sa','#4C97FF');
+  s+=TX(330,28,'起跑姿勢：右腳在前、左腳在後，「砰！」左腳先跨出去','text-anchor="middle" font-size="17" font-weight="700" fill="#2A231E"');
+  // 左半：側面小人（面向右）
+  s+=`<rect x="20" y="44" width="330" height="270" rx="12" fill="#F4F6FB"/>`+TX(36,68,'側面看','font-size="13" font-weight="700" fill="#6B5F55"');
+  s+=`<path d="M30 262H340" stroke="#9AA5B5" stroke-width="3"/><rect x="262" y="254" width="8" height="16" fill="#fff" stroke="#C0392B" stroke-width="1.5"/>`+TX(278,252,'起跑線','font-size="12" fill="#C0392B"');
+  // 身體前傾
+  s+=`<circle cx="232" cy="112" r="16" fill="#FFD9B3" stroke="#2A231E" stroke-width="3"/>`;
+  s+=`<path d="M222 128L190 190" stroke="#2A231E" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<path d="M214 145L250 160M214 145L176 150" stroke="#2A231E" stroke-width="5" stroke-linecap="round"/>`;
+  // 右腳（前，橘）、左腳（後，藍）
+  s+=`<path d="M190 190L232 214L244 258" stroke="#FF8C1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M236 260h22" stroke="#FF8C1A" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<path d="M190 190L150 222L110 250" stroke="#4C97FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M104 254h20" stroke="#4C97FF" stroke-width="8" stroke-linecap="round"/>`;
+  s+=TX(246,290,'右腳在前','text-anchor="middle" font-size="15" font-weight="700" fill="#FF8C1A"')+TX(114,290,'左腳在後','text-anchor="middle" font-size="15" font-weight="700" fill="#4C97FF"');
+  s+=`<path d="M100 244C90 60 320 50 318 240" fill="none" stroke="#4C97FF" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#sa)"/>`+TX(110,96,'砰！左腳先跨','font-size="15" font-weight="700" fill="#4C97FF"');
+  // 右半：腳印＋按鍵
+  const FT=(x,y,c,m,op=1)=>`<g transform="translate(${x} ${y}) rotate(90) scale(${m*.75} .75)" opacity="${op}"><ellipse cx="0" cy="8" rx="13" ry="22" fill="${c}"/><ellipse cx="2" cy="34" rx="9" ry="10" fill="${c}"/>`+[[-9,-19,4.2],[-2,-22,4.6],[5,-21,4.2],[10,-17,3.6],[13,-11,3.2]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`).join('')+`</g>`;
+  s+=`<rect x="366" y="44" width="274" height="270" rx="12" fill="#F4F6FB"/>`+TX(382,68,'從上面看（往右跑）','font-size="13" font-weight="700" fill="#6B5F55"');
+  s+=`<path d="M590 84V200" stroke="#fff" stroke-width="6"/><path d="M590 84V200" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s+=FT(540,165,'#FF8C1A',1)+TX(540,200,'右腳（前）','text-anchor="middle" font-size="12" font-weight="700" fill="#FF8C1A"');
+  s+=FT(430,115,'#4C97FF',-1)+TX(430,150,'左腳（後）','text-anchor="middle" font-size="12" font-weight="700" fill="#4C97FF"');
+  s+=FT(610,115,'#4C97FF',-1,.35)+`<path d="M462 112C500 86 560 86 592 108" fill="none" stroke="#4C97FF" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#sa)"/>`+TX(530,82,'第一步','text-anchor="middle" font-size="13" font-weight="700" fill="#4C97FF"');
+  s+=`<rect x="382" y="222" width="242" height="78" rx="10" fill="#fff" stroke="#FF8C1A" stroke-width="2"/>`;
+  s+=TX(503,244,'變數記的是「下一步要跨的腳」','text-anchor="middle" font-size="14" font-weight="700" fill="#C2660C"');
+  s+=TX(503,266,'右腳已經在前面了，下一步跨左腳','text-anchor="middle" font-size="13" fill="#2A231E"')+TX(503,286,'→ 所以設 Z','text-anchor="middle" font-size="14" font-weight="700" fill="#4C97FF"');
+  
+  return s+'</svg>';};
+FIGS.xy=()=>{let s=`<svg viewBox="0 0 660 330" role="img" aria-label="座標：x 一樣是 -202，男生 y 22、女生 y -80"><rect width="660" height="330" rx="10" fill="#fff"/>`+ARW('xa','#6B5F55');
+  const X=v=>90+(v+240)*1.0,Y=v=>165-v*0.8;
+  s+=`<rect x="90" y="21" width="480" height="288" rx="6" fill="#C96B4B" opacity=".9"/>`;
+  [60,-20,-100].forEach(v=>s+=`<path d="M90 ${Y(v)}H570" stroke="#fff" stroke-width="2" opacity=".6"/>`);
+  s+=`<path d="M90 ${Y(0)}H586" stroke="#fff" stroke-width="2" marker-end="url(#xa)"/>`+TX(596,Y(0)+5,'x','font-size="16" font-weight="700" fill="#2A231E"');
+  s+=`<path d="M${X(0)} 312V14" stroke="#fff" stroke-width="2" marker-end="url(#xa)"/>`+TX(X(0)+10,16,'y','font-size="16" font-weight="700" fill="#2A231E"');
+  s+=TX(X(-240)+4,Y(0)-6,'-240','font-size="11" fill="#fff"')+TX(X(240)-26,Y(0)-6,'240','font-size="11" fill="#fff"');
+  s+=`<path d="M${X(-202)} 24V306" stroke="#FFE08A" stroke-width="3" stroke-dasharray="8 6"/>`+TX(X(-202)+8,300,'x 都是 -202（同一條起跑線）','font-size="13" font-weight="700" fill="#FFE08A"');
+  const P=(y,c,t,sub)=>`<circle cx="${X(-202)}" cy="${Y(y)}" r="9" fill="${c}" stroke="#fff" stroke-width="3"/>`+`<rect x="${X(-202)+18}" y="${Y(y)-18}" width="210" height="36" rx="8" fill="#fff"/>`+TX(X(-202)+28,Y(y)+5,t,`font-size="15" font-weight="700" fill="${c}"`)+TX(X(-202)+152,Y(y)+5,sub,'font-size="12" fill="#6B5F55"');
+  s+=P(22,'#B4532A','男生 x -202，y 22','（第1節）')+P(-80,'#C2416F','女生 x -202，y -80','（第2節）');
+  s+=`<rect x="${X(199)-4}" y="30" width="8" height="250" fill="#111"/>`+TX(X(199)-8,46,'終點','text-anchor="end" font-size="13" font-weight="700" fill="#fff"');
+  s+=TX(20,Y(22)+5,'y 22','font-size="13" font-weight="700" fill="#B4532A"')+TX(16,Y(-80)+5,'y -80','font-size="13" font-weight="700" fill="#C2416F"');
+  return s+'</svg>';};
+FIGS.var1=()=>{let s=`<svg viewBox="0 0 640 170" role="img" aria-label="變數男生要按像一個盒子"><rect width="640" height="170" rx="10" fill="#fff"/>`;
+  s+=`<rect x="24" y="30" width="190" height="110" rx="12" fill="#FFF3E6" stroke="#FF8C1A" stroke-width="3"/>`+TX(119,58,'變數：男生要按','text-anchor="middle" font-size="16" font-weight="700" fill="#C2660C"');
+  s+=`<rect x="84" y="72" width="70" height="46" rx="8" fill="#FF8C1A"/>`+TX(119,104,'Z','text-anchor="middle" font-size="28" font-weight="700" fill="#fff"');
+  s+=TX(236,62,'像一個貼了名字的盒子，裡面放一個字：','font-size="15" fill="#2A231E"');
+  s+=TX(250,94,'Z ＝ 輪到左腳（按 z 才會走）','font-size="15" font-weight="700" fill="#4C97FF"');
+  s+=TX(250,124,'X ＝ 輪到右腳（按 x 才會走）','font-size="15" font-weight="700" fill="#FF8C1A"');
+  s+=TX(236,154,'綠旗一按就放 Z：第一步先踏左腳。','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+FIGS.diff=()=>{let s=`<svg viewBox="0 0 640 250" role="img" aria-label="按x的程式要改三個地方"><rect width="640" height="250" rx="10" fill="#fff"/>`+ARW('da','#E5323E');
+  s+=TX(170,30,'② 按 z（左腳）','text-anchor="middle" font-size="16" font-weight="700" fill="#4C97FF"')+TX(470,30,'③ 按 x（右腳）','text-anchor="middle" font-size="16" font-weight="700" fill="#FF8C1A"');
+  const row=(i,label,a,b)=>{const y=52+i*64;
+    return `<rect x="20" y="${y}" width="600" height="52" rx="10" fill="${i%2?'#FAFAFA':'#F4F6FB'}"/>`+`<circle cx="44" cy="${y+26}" r="14" fill="#E5323E"/>`+TX(44,y+31,String(i+1),'text-anchor="middle" font-size="14" font-weight="700" fill="#fff"')+
+      TX(66,y+31,label,'font-size="13" fill="#6B5F55"')+`<rect x="140" y="${y+10}" width="150" height="32" rx="16" fill="#FFBF00"/>`+TX(215,y+32,a,'text-anchor="middle" font-size="15" font-weight="700" fill="#fff"')+
+      `<path d="M300 ${y+26}H420" stroke="#E5323E" stroke-width="3" marker-end="url(#da)"/>`+TX(360,y+20,'改成','text-anchor="middle" font-size="12" font-weight="700" fill="#E5323E"')+
+      `<rect x="430" y="${y+10}" width="170" height="32" rx="16" fill="#FFF" stroke="#E5323E" stroke-width="3"/>`+TX(515,y+32,b,'text-anchor="middle" font-size="15" font-weight="700" fill="#E5323E"');};
+  s+=row(0,'哪個鍵','當 z 鍵被按下','當 x 鍵被按下')+row(1,'輪到誰','男生要按 = Z','男生要按 = X')+row(2,'下一步','設為 X','設為 Z');
+  return s+'</svg>';};
+FIGS.timer=()=>{let s=`<svg viewBox="0 0 640 200" role="img" aria-label="把計時器放進說出的格子"><rect width="640" height="200" rx="10" fill="#fff"/>`+ARW('tma','#5CB1D6');
+  s+=`<rect x="30" y="110" width="330" height="48" rx="8" fill="#9966FF"/>`+TX(50,141,'說出','font-size="16" font-weight="700" fill="#fff"');
+  s+=`<rect x="98" y="120" width="120" height="28" rx="14" fill="#fff" stroke="#E5323E" stroke-width="3" stroke-dasharray="5 4"/>`+TX(228,141,'持續 3 秒','font-size="16" font-weight="700" fill="#fff"');
+  s+=`<rect x="420" y="40" width="110" height="34" rx="17" fill="#5CB1D6"/>`+TX(475,63,'計時器','text-anchor="middle" font-size="16" font-weight="700" fill="#fff"');
+  s+=TX(475,28,'偵測類的橢圓形積木','text-anchor="middle" font-size="12" fill="#6B5F55"');
+  s+=`<path d="M440 76C380 100 260 92 172 118" fill="none" stroke="#5CB1D6" stroke-width="4" marker-end="url(#tma)"/>`+TX(330,92,'拖進白色格子','text-anchor="middle" font-size="14" font-weight="700" fill="#2B8EB8"');
+  s+=TX(30,186,'放好後，男生會說出跑了幾秒，例如「8.53」。','font-size="13" fill="#6B5F55"');
+  return s+'</svg>';};
+
+
+FIGS.bcast=()=>{let s=`<svg viewBox="0 0 640 220" role="img" aria-label="裁判廣播開始"><rect width="640" height="220" rx="10" fill="#fff"/>`+ARW('ba','#C88330');
+  s+=`<image href="${WHO.rf[2]}" x="18" y="40" width="80" height="110"/>`+TX(58,170,'裁判','text-anchor="middle" font-size="13" fill="#575E75"');
+  s+=`<rect x="110" y="72" width="140" height="40" rx="8" fill="#FFBF00"/>`+TX(180,98,'廣播訊息 開始','text-anchor="middle" font-size="14" font-weight="700" fill="#fff"');
+  s+=`<path d="M255 92H350" stroke="#C88330" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ba)"/>`+TX(302,82,'📢 預備…砰！','text-anchor="middle" font-size="12" font-weight="700" fill="#C88330"');
+  [['男生',40,'#B4532A'],['女生',125,'#C2416F']].forEach(([n,y,c])=>{s+=`<rect x="360" y="${y}" width="250" height="52" rx="26" fill="#FFBF00"/>`+TX(485,y+22,'當收到訊息 開始','text-anchor="middle" font-size="14" font-weight="700" fill="#fff"')+TX(485,y+42,n+'：變成可以跑','text-anchor="middle" font-size="12" fill="#fff"');});
+  return s+'</svg>';};
+
+document.querySelectorAll('[data-fig]').forEach(el=>{el.innerHTML=FIGS[el.dataset.fig]();});
+
+(function(){
+  const $=id=>document.getElementById(id);const LESSON=1;
+  const stage=$('stage'),inner=$('inner'),status=$('status');
+  let scale=1;function fit(){scale=stage.clientWidth/480;inner.style.transform=`scale(${scale})`;}new ResizeObserver(fit).observe(stage);fit();
+  const R=(id,imgs,res,size,x,y,key1,key2,label)=>({el:$(id),imgs,res,size,x,y,x0:x,c:0,k1:key1,k2:key2,v:'不能跑',label,bub:$(id+'B'),say:0});
+  const boy=R('boy',['https://cdn.assets.scratch.mit.edu/internalapi/asset/d6cc9814f7a6640e4c2b1a4276987dc5.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/7fb579a98d6db257f1b16109d3c4609a.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/5883bdefba451aaeac8d77c798d41eb0.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/4b9d2162e30dbb924840575ed35fddb0.png/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/63e56d28cc3e3d9b735e1f1d51248cc0.png/get/'],2,45,-202,22,'Z','X','男生'),girl=LESSON>=2?R('girl',['https://cdn.assets.scratch.mit.edu/internalapi/asset/dc6a584704c09a3fbafb9825635a9fd4.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/448e54fb14b13d492885fc247e76b7f4.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/3a935fe75ac999e22b93d06b3081a271.svg/get/','https://cdn.assets.scratch.mit.edu/internalapi/asset/8f439476a738251043d488d7a4bc6870.svg/get/'],1,45,-202,-80,'1','2','女生'):null,ref=LESSON>=3?{el:$('ref'),bub:$('refB'),say:0,x:163,y:-140,size:65,img:'https://cdn.assets.scratch.mit.edu/internalapi/asset/46dde2baba61a7e48463ae8e58441470.svg/get/'}:null;
+  const runners=[boy,girl].filter(Boolean);
+  function place(r){const im=r.el;if(!im.naturalWidth)return;const w=im.naturalWidth/r.res*r.size/100,h=im.naturalHeight/r.res*r.size/100;r.w=w;r.h=h;
+    im.style.width=w+'px';im.style.height=h+'px';im.style.left=(r.x+240-w/2)+'px';im.style.top=(180-r.y-h/2)+'px';
+    if(r.bub){const bw=r.bub.offsetWidth||60;r.bub.style.left=Math.min(r.x+240-8,474-bw)+'px';r.bub.style.top=(180-r.y-h/2-40)+'px';r.bub.hidden=!r.say;}}
+  function draw(){runners.forEach(place);if(ref)place(ref);
+    $('vBoy').textContent=boy.v;if(girl)$('vGirl').textContent=girl.v;if($('timeV'))$('timeV').textContent=(t0?((performance.now()-t0)/1000):0).toFixed(1);}
+  runners.forEach(r=>{r.el.addEventListener('load',()=>place(r));r.el.src=r.imgs[0];});if(ref){ref.res=ref.img.endsWith('.png')?2:1;ref.el.addEventListener('load',draw,{once:true});ref.el.src=ref.img;}
+  let running=false,t0=0,timers=[],tm=null,ended=false;
+  const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  function say(o,msg,ms){o.bub.textContent=msg;o.say=1;draw();if(ms)later(ms,()=>{o.say=0;draw();});}
+  function stopAll(why){running=false;timers.forEach(clearTimeout);timers=[];clearInterval(tm);tm=null;status.innerHTML=`狀態：<b>停止全部</b>（${why}）`;}
+  function step(r,key){if(!running)return;const k=key.toUpperCase();if(k!==r.k1&&k!==r.k2)return;
+    const demo=$('demoIf')&&$('demoIf').checked;
+    if(!demo&&r.v!==k)return;
+    r.x+=10;r.c=(r.c+1)%r.imgs.length;r.el.src=r.imgs[r.c];if(!demo)r.v=(k===r.k1?r.k2:r.k1);draw();check(r);}
+  function check(r){if(ended)return;if(LESSON===1){if(r.x>225){r.x=225;draw();}return;}if(r.x+ (r.w||40)/2 < 196)return;ended=true;
+    if(LESSON===2){const sec=((performance.now()-t0)/1000).toFixed(2);t0=0;say(r,sec,3000);draw();$('timeV').textContent=sec;later(3000,()=>stopAll(r.label+' 碰到終點，說出計時器'));return;}
+    const sec=((performance.now()-t0)/1000).toFixed(2);t0=0;
+    if(!$('demoEnd')||!$('demoEnd').checked)runners.forEach(x=>x.v='不能跑');
+    say(r,'我贏了！',3000);say(ref,sec,3000);draw();$('timeV').textContent=sec;later(3000,()=>stopAll(r.label+' 先碰到終點，廣播「比賽結束」'));}
+  function start(){stopAll('');running=true;ended=false;
+    runners.forEach(r=>{r.x=r.x0;r.c=0;r.el.src=r.imgs[0];r.say=0;});
+    if(LESSON<=2){runners.forEach(r=>{r.v=r.k1;say(r,'輪流按 '+r.k1+'、'+r.k2+'，跑到終點！',2000);});t0=LESSON===2?performance.now():0;status.innerHTML='狀態：<b>執行中</b>　'+(LESSON===1?'輪流按 Z、X':'男生輪流按 Z、X，女生輪流按 1、2')+'（手機按下面的按鈕）';}
+    else{const cheat=$('demoFalse')&&$('demoFalse').checked;runners.forEach(r=>{r.v=cheat?r.k1:'不能跑';say(r,'輪流按 '+r.k1+'、'+r.k2+'，跑到終點！',2000);});t0=0;
+      status.innerHTML='狀態：<b>執行中</b>　等裁判喊「GO！」';
+      say(ref,'各就位',2000);later(2000,()=>say(ref,'預備',2000));later(4000,()=>say(ref,'GO！',500));
+      later(4500,()=>{t0=performance.now();runners.forEach(r=>{if(!ended)r.v=r.k1;});status.innerHTML='狀態：<b>執行中</b>　廣播「開始」：男生輪流按 Z、X，女生輪流按 1、2';draw();});}
+    tm=setInterval(draw,100);draw();}
+  const act=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});};
+  act($('flagBtn'),start);act($('stopBtn'),()=>{if(running)stopAll('按了紅色停止');});
+  window.addEventListener('keydown',e=>{if(!running||document.body.classList.contains('present'))return;const k=e.key.toUpperCase();
+    if(e.repeat&&!($('demoIf')&&$('demoIf').checked))return;
+    runners.forEach(r=>{if(k===r.k1||k===r.k2){e.preventDefault();step(r,k);}});});
+  document.querySelectorAll('.keys [data-k]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const k=b.dataset.k;runners.forEach(r=>{if(k===r.k1||k===r.k2)step(r,k);});}));
+  draw();
+})();
+
+/* ---------- 步驟導覽＋投影模式 ---------- */
+(function(){
+  const secs=[...document.querySelectorAll('section.step')],nav=document.getElementById('nav');
+  let g='';
+  secs.forEach((s,i)=>{if(s.dataset.g!==g){g=s.dataset.g;const sp=document.createElement('span');sp.className='sep';sp.textContent=g;nav.appendChild(sp);}
+    const a=document.createElement('a');a.href='#'+s.id;a.innerHTML=`<b>${s.querySelector('.num').textContent}</b>${s.dataset.t}`;if(s.dataset.sp){a.style.borderLeft='6px solid '+WHO[s.dataset.sp][1];}nav.appendChild(a);});
+  const links=[...nav.querySelectorAll('a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',i===j));}})},{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>io.observe(s));
+  let cur=0;const pbar=document.getElementById('pbar'),pc=document.getElementById('pcount');
+  function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,j)=>s.classList.toggle('cur',j===cur));pc.textContent=`${cur+1} / ${secs.length}`;window.scrollTo(0,0);}
+  function enter(){document.body.classList.add('present');pbar.hidden=false;show(cur);}
+  function exit(){document.body.classList.remove('present');pbar.hidden=true;secs[cur].scrollIntoView();}
+  document.getElementById('presentBtn').onclick=enter;
+  document.getElementById('exitP').onclick=exit;
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('present'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);else if(e.key==='Escape')exit();});
+})();
+</script>
+<script>
+/* 思考版互動 v3.0 · 2026-12-16 */
+(function(){
+  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const unlock=k=>{if(!k)return;$$('.lock[data-need="'+k+'"]').forEach(el=>el.classList.add('open'));};
+  $$('.lock .teach').forEach(b=>b.addEventListener('click',()=>b.closest('.lock').classList.add('open')));
+  const shuffle=box=>{const c=[...box.children];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}c.forEach(x=>box.appendChild(x));};
+  const setFb=(fb,ok,html)=>{fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=html;};
+  /* 示範動畫：按綠旗，再自動輪流按 Z、X */
+  $$('[data-demo]').forEach(b=>b.addEventListener('click',()=>{
+    const st=document.getElementById('stage');st.scrollIntoView({behavior:'smooth',block:'center'});
+    document.getElementById('flagBtn').click();
+    const K=k=>document.querySelector('.keys [data-k="'+k+'"]');let i=0;
+    setTimeout(function t(){if(i>=36)return;(i%2?K('X'):K('Z')).dispatchEvent(new Event('pointerdown'));i++;setTimeout(t,230);},1600);}));
+  /* 1 排順序 */
+  $$('.act.order').forEach(act=>{
+    const pool=act.querySelector('.pool'),slots=act.querySelector('.slots'),fb=act.querySelector('.fb'),ans=act.dataset.ans.split(',');
+    const runner=act.querySelector('.runner'),mvar=act.querySelector('.mvar b'),mkey=act.querySelector('.mkey');
+    let pos=0,playing=false;
+    const mini=()=>{runner.style.left=Math.min(pos*11,86)+'%';};
+    const resetMini=()=>{pos=0;mini();mvar.textContent='？';mkey.textContent='';};
+    shuffle(pool);
+    act.addEventListener('click',e=>{const c=e.target.closest('.tcard');if(!c||playing)return;
+      $$('.tcard',act).forEach(x=>x.classList.remove('ok','bad','now'));fb.textContent='';
+      if(c.parentElement===pool){const li=document.createElement('li');li.appendChild(c);slots.appendChild(li);}
+      else{const li=c.parentElement;pool.appendChild(c);li.remove();}});
+    act.querySelector('.redo').addEventListener('click',()=>{if(playing)return;$$('.tcard',slots).forEach(c=>{c.classList.remove('ok','bad','now');pool.appendChild(c);});slots.innerHTML='';fb.textContent='';resetMini();shuffle(pool);});
+    act.querySelector('.check').addEventListener('click',()=>{if(playing)return;
+      const got=$$('.tcard',slots);
+      if(got.length<ans.length){setFb(fb,false,'還有 '+(ans.length-got.length)+' 張卡片沒排進來。');return;}
+      let bad=0;got.forEach((c,i)=>{const ok=c.dataset.k===ans[i];c.classList.toggle('ok',ok);c.classList.toggle('bad',!ok);if(!ok)bad++;});
+      if(bad){setFb(fb,false,'有 '+bad+' 張放錯了（紅色的）。'+(act.dataset.hint||''));return;}
+      setFb(fb,true,'全部正確！看小跑道照你的順序跑一次 ↓');playing=true;resetMini();let i=0;
+      (function tick(){if(i>0)got[i-1].classList.remove('now');if(i>=got.length){playing=false;setFb(fb,true,'排對了！這就是男生的程式要做的事。注意看：每跑一步，變數都要「記住」下一步換哪隻腳。');unlock(act.dataset.unlock);return;}
+        const c=got[i];c.classList.add('now');const d=c.dataset.do;
+        if(d==='flag'){resetMini();mkey.textContent='🟢 綠旗';}
+        else if(d==='home'){pos=0;mini();}
+        else if(d==='varL')mvar.textContent='左腳 Z';
+        else if(d==='varR')mvar.textContent='右腳 X';
+        else if(d==='keyz')mkey.textContent='⌨️ 按 z';
+        else if(d==='keyx')mkey.textContent='⌨️ 按 x';
+        else if(d==='run'){pos++;mini();}
+        i++;setTimeout(tick,900);})();
+    });
+  });
+  /* 2 想一想 */
+  $$('.act.quiz').forEach(q=>{const fb=q.querySelector('.fb');$$('.qopt',q).forEach(b=>b.addEventListener('click',()=>{
+    $$('.qopt',q).forEach(x=>x.classList.remove('ok','bad'));const ok=!!b.dataset.ok;b.classList.add(ok?'ok':'bad');setFb(fb,ok,b.dataset.fb);}));});
+  /* 3 翻譯機 */
+  $$('.act.tr').forEach(act=>{const fb=act.querySelector('.fb');
+    $$('select',act).forEach(s=>s.addEventListener('change',()=>s.classList.remove('ok','bad')));
+    act.querySelector('.check').addEventListener('click',()=>{let bad=0,empty=0;
+      $$('select',act).forEach(s=>{if(!s.value){empty++;s.classList.remove('ok');s.classList.add('bad');return;}const ok=s.value===s.dataset.a;s.classList.toggle('ok',ok);s.classList.toggle('bad',!ok);if(!ok)bad++;});
+      if(empty){setFb(fb,false,'還有 '+empty+' 格沒選。');return;}
+      if(bad){setFb(fb,false,'有 '+bad+' 格不對（紅色的）。想一想：按 z 跑完以後，下一步要記住哪一隻腳？要輪到哪一隻腳才可以跑？');return;}
+      setFb(fb,true,'翻譯完成！步驟 7 的積木答案打開了。');unlock(act.dataset.unlock);});});
+  /* 4 去哪一類找 */
+  $$('.act.col').forEach(act=>{const fb=act.querySelector('.fb');
+    $$('.crow',act).forEach(r=>$$('.cchip',r).forEach(b=>b.addEventListener('click',()=>{$$('.cchip',r).forEach(x=>x.classList.remove('on'));b.classList.add('on');r.classList.remove('ok','bad');})));
+    act.querySelector('.check').addEventListener('click',()=>{let bad=0;
+      $$('.crow',act).forEach(r=>{const on=r.querySelector('.cchip.on');const ok=!!on&&on.dataset.c===r.dataset.a;r.classList.toggle('ok',ok);r.classList.toggle('bad',!ok);if(!ok)bad++;});
+      if(bad){setFb(fb,false,'有 '+bad+' 句不對（紅色的）。打開下面的對照卡看看。');return;}
+      setFb(fb,true,'全部正確！等一下組積木，就照這些顏色去找。');});});
+  /* 5、6 流程圖 */
+  $$('.act.fc').forEach(act=>{
+    const bank=act.querySelector('.bank'),fb=act.querySelector('.fb'),cond=act.dataset.cond,acts=act.dataset.acts.split(',');
+    shuffle(bank);
+    const clear=()=>{act.classList.remove('passed');$$('.slot',act).forEach(s=>s.classList.remove('ok','bad'));fb.textContent='';};
+    act.addEventListener('click',e=>{const c=e.target.closest('.tcard');if(!c)return;clear();
+      if(c.parentElement===bank){const slot=$$('.slot[data-type="'+c.dataset.type+'"]',act).find(s=>!s.querySelector('.tcard'));
+        if(!slot){setFb(fb,false,c.dataset.type==='cond'?'◇ 只能放一張。先點掉裡面那張，再放新的。':'「是」下面的格子放滿了。先點掉一張，再放新的。');return;}
+        slot.appendChild(c);}
+      else bank.appendChild(c);});
+    act.querySelector('.redo').addEventListener('click',()=>{$$('.slot .tcard',act).forEach(c=>bank.appendChild(c));clear();shuffle(bank);});
+    act.querySelector('.check').addEventListener('click',()=>{
+      const cs=act.querySelector('.slot[data-type="cond"]'),cc=cs.querySelector('.tcard');
+      const as=$$('.slot[data-type="act"]',act),need=acts.slice();let bad=0,empty=0;
+      if(!cc){empty++;}else{const ok=cc.dataset.k===cond;cs.classList.toggle('ok',ok);cs.classList.toggle('bad',!ok);if(!ok)bad++;}
+      as.forEach(s=>{const c=s.querySelector('.tcard');if(!c){empty++;return;}const j=need.indexOf(c.dataset.k);const ok=j>=0;if(ok)need.splice(j,1);s.classList.toggle('ok',ok);s.classList.toggle('bad',!ok);if(!ok)bad++;});
+      if(empty){setFb(fb,false,'還有 '+empty+' 個空格。');return;}
+      if(bad){setFb(fb,false,'有 '+bad+' 格不對（紅框）。想一想：◇ 要問輪到哪一隻腳？跑完一步，下一步要記住哪隻腳？');return;}
+      act.classList.add('passed');setFb(fb,true,'流程圖正確！每一格旁邊出現了積木分類 → 照這些顏色去找積木。下面的答案也打開了。');unlock(act.dataset.unlock);});
+  });
+})();
+</script>
+<script src="assets/skills.js"></script>
+<style>.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.jump a:hover{background:var(--accent-soft)}
+#tabCode .sprbox{scroll-margin-top:16px}
+</style>
+<script>
+/* tabcode.js v1.0 · 2026-11-03：第三個分頁「完整程式（查閱）」— 學生隨時查這一節每個角色的完整程式（內容取自「完整程式」步驟） */
+(function(){
+  const bar=document.querySelector('.tabbar');const src=[...document.querySelectorAll('section.step')].find(s=>s.dataset.t==='完整程式');
+  if(!bar||!src)return;
+  const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');btn.dataset.k='code';btn.setAttribute('aria-selected','false');btn.textContent='完整程式（查閱）';
+  bar.insertBefore(btn,bar.children[1]);
+  const box=document.createElement('div');box.id='tabCode';box.hidden=true;
+  const names=[...src.querySelectorAll('.sprbox .sprhead span')].map(s=>s.textContent.replace('角色：',''));
+  box.innerHTML=`<section class="blk" style="padding-block:20px"><div class="shead"><span class="num re">程</span><h2>這一節做完：每個角色的完整程式</h2></div>
+    <p class="goal" style="margin-bottom:10px">卡住了就來這裡查。<b>先在角色區點那個角色</b>，再對照它的程式。點下面的角色名字可以直接跳過去。</p>
+    <div class="jump">${names.map((n,i)=>`<a href="#cbox${i}">${n}</a>`).join('')}</div></section>`;
+  [...src.querySelectorAll('.sprbox')].forEach((b,i)=>{const c=b.cloneNode(true);c.id='cbox'+i;box.appendChild(c);});
+  const warn=src.querySelector('.note.warn');if(warn)box.appendChild(warn.cloneNode(true));
+  const skills=document.getElementById('tabSkills');skills.parentNode.insertBefore(box,skills);
+  const tabs=[...bar.querySelectorAll('button')],P={lesson:document.getElementById('tabLesson'),code:box,skills};
+  function go(k){for(const key in P)P[key].hidden=key!==k;tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.k===k)));window.scrollTo(0,0);}
+  tabs.forEach(t=>t.onclick=()=>go(t.dataset.k));
+  if(location.hash==='#code')go('code');
+})();
+</script>
+</body></html>
